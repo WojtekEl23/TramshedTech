@@ -1,0 +1,36 @@
+<head>
+  <title>Co-working Spaces</title>
+</head>
+
+<body onload = 'getSpaces()'>
+  <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h3>
+  <main class = 'spaces'></main>
+
+  <script>
+    var spacesArray = []
+    function getSpaces() {
+      var xhttp = new XMLHttpRequest();
+      xhttp.open('GET', '/Locations',true)
+      xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+      xhttp.onreadystatechange = function(){
+        if (xhttp.readyState === 4) {
+          if (xhttp.status === 200) {
+            document.getElementById('spaces').innerHTML = assembleSpaceHTML(xhttp.responseText);
+          } else {
+            console.error(xhttp.statusText);
+          }
+        }
+      };
+      xhttp.send();
+    }
+
+    function assembleSpaceHTML(response){
+      var spacesHTML = "";
+      spacesArray = JSON.parse(response);
+      for (var key in spacesArray){
+        spacesHTML += ""
+      }
+    }
+  </script>
+
+  </body>
