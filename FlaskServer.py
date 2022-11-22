@@ -1,15 +1,24 @@
-from flask import Flask, redirect, request, render_template, Response
+from flask import Flask, redirect, request, render_template, Response, url_for
 app = Flask(__name__)
 import sqlite3
 from Location import Location
 import json
+import os
 
 DATABASE = "data/database.db"
 
+
+@app.route("/")
+def Show_Home():
+    return render_template("home.html")
+
+@app.route("/Details")
+def Show_Details():
+    return render_template("Locations.html")
 # Route to accept bulk location uploads
 @app.route("/locations", methods=['POST'])
 def MultipleLocationUpload():
-    
+
     # Flask parses the JSON for us, returning HTTP 400 if invalid or empty
     locations_dict_list = request.json
 
@@ -54,7 +63,7 @@ def MultipleLocationUpload():
 # Route to accept single location uploads
 @app.route("/locations/<location>", methods=['POST'])
 def SingleLocationUpload(location):
-    
+
     location = request.json
 
     return "Success"
