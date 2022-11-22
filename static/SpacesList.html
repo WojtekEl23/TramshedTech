@@ -1,0 +1,60 @@
+<head>
+  <title>Co-working Spaces</title>
+</head>
+
+<body>
+  <style>
+    * {
+      padding: 0px;
+      margin: 0px;
+    }
+    ul {
+      display: block;
+      width: 180px;
+      border-style: solid;
+      border-width: 1px;
+    }
+  </style>
+  <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
+  <main class = 'spaces'>
+    {%for row in data%}
+      <ul>{{row[1]}}
+        <li>{{row[4]}}</li>
+        <li>{{row[5]}}</li>
+        <li>{{row[7]}}</li>
+        <li>{{row[6]}}</li>
+        <li>{{row[9]}}</li>
+      </ul>
+    {%endfor%}
+
+  </main>
+  <script>
+    var spacesArray = []
+    function getSpaces() {
+      var xhttp = new XMLHttpRequest();
+      xhttp.open('GET', '/locations',true)
+      xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+      xhttp.onreadystatechange = function(){
+        if (xhttp.readyState === 4) {
+          if (xhttp.status === 200) {
+            document.getElementById('spaces').innerHTML = assembleSpaceHTML(xhttp.responseText);
+          } else {
+            console.error(xhttp.statusText);
+          }
+        }
+      };
+      xhttp.send();
+    }
+
+    function assembleSpaceHTML(response){
+      var spacesHTML = "";
+      spacesArray = JSON.parse(response);
+      for (var item in spacesArray){
+        spacesHTML += "<ul>" + item[1] + "<li>" + item[4] +"</li> <li>" + item[5] +
+          "</li> <li>" + item[7] + "</li> <li>" + item[6] + "</li> <li>" + item[9] + "</li> </ul>"
+      }
+      return spacesHTML
+    }
+  </script>
+
+  </body>

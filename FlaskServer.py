@@ -6,8 +6,8 @@ DATABASE = "data/database.db"
 
 @app.route("/", methods=['GET', 'POST'])
 def myRedirect():
-    return redirect("/Locations")
-    
+    return redirect("/static/spacesList.html")
+
 #Route to accept bulk location uploads
 @app.route("/locations", methods=['GET','POST'])
 def MultipleLocationUpload():
@@ -22,14 +22,15 @@ def MultipleLocationUpload():
             print("An error has occured", data)
         finally:
             conn.close()
-            return render_template("spacesList.html", data = data)
+            return data
 
     elif request.method == 'POST':
         location_json = request.json
+        return "Success"
 
     """For James to add... Return a more sensible response. Maybe could list locations
     # added successfully and those that weren't. (naming conflicts, etc)"""
-        return "Success"
+
 
 #Route to accept single location uploads
 @app.route("/locations/<location>", methods=['POST'])
