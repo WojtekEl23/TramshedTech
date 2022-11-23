@@ -12,6 +12,11 @@ DATABASE = "data/database.db"
 def Show_Home():
     return render_template("home.html")
 
+@app.route("/locations/<location>")
+def ReturnLocation(location):
+    location = database.GetLocation(location)
+    return render_template("Locations.html", name = location.name)
+
 @app.route("/Details")
 def Show_Details():
     return render_template("Locations.html")
