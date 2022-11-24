@@ -1,6 +1,81 @@
-{% extends "layout.html"%}{% block title %}{{location_obj}}{% endblock%}
+{% extends "layout.html"%}{% block title %}{{location.name}}{% endblock%}
 {% block content %}
+<!--details from test server-->
+<div class = details-container>
+  <h1 class="heading">{{location.name}}</h1>
+  <p class= "details">{{location.description}}</p>
+  <p class="details">{{location.phone}}</p>
+  <p class="details">{{location.address}}</p>
+  <p class="details">Opening Hours: {{location.opening_hours}}</p>
+</div>
+<!--book now collapse-->
+<div class="book-now-box">
+  <p>
+    <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+      Book Now
+    </a>
+  </p>
+  <div class="collapse" id="collapseExample">
+    <div class="card card-body">
+      <h4>Booking instructions</h4>
+      <p><a href="mailto:contact@tramshedtech.co.uk?cc=Booking&subject=%3Clocation%20name%3E">{{location.checkin_instructions}}<a/></p>
+    </div>
+  </div>
+</div>
+<!--carousel-->
+<div class="container">
+  <div class="col-sm  rounded ms-1 me-1 pt-3 pb-3">
+    <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+          {% for key in location.photos %}
+          <div class="carousel-item {% if loop.index == 1 %}active{% endif %}">
+            <img class="d-block w-100" src="{{location.photos[loop.index-1]}}" alt="">
+          </div>
+          {% endfor %}
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+  </div>
+</div>
+<!--flexbox of facilities at location-->
+<div class="main">
+		<div class="col-a col">
+			<h3>Our facilities in this Location:</h3>
+    </div>
+    <div class="col-b col">
+      <p><strong>Wifi</strong><img class="facility-icon" src="{{url_for("static", filename="images/wifi.png")}}"></img></p>
+    </div>
+		<div class="col-c col">
+			<p>
+				<strong>Coffee</strong><img class="facility-icon" src="{{url_for("static", filename="images/coffee.png")}}"></img>
+			</p>
+		</div>
+		<div class="col-c col">
+			<p>
+				<strong>Parking</strong><img class="facility-icon" src="{{url_for("static", filename="images/parking.png")}}"></img>
+			</p>
+		</div>
+    <div class="col-d col">
+      <p>
+        <strong>Breakout spaces<strong><img class="facility-icon" src="{{url_for("static", filename="images/breakout.png")}}"></img>
+      </p>
+    </div>
+	</div>
+  <!--temporary map-->
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158950.57484024283!2d-3.3451324261542283!3d51.502157324012934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486e02d434ec53f5%3A0x143406db6586670e!2sCardiff!5e0!3m2!1sen!2suk!4v1669233729482!5m2!1sen!2suk" width="400px" height="400px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
 
 {% endblock %}
-
-<h1>{{name}}</h1>

@@ -73,5 +73,21 @@ def SingleLocationUpload(location):
 
     return "Success"
 
+#test data
+@app.route("/testing", methods=["GET"])
+def testing():
+    location = Location("Cardiff")
+    location.address = "Colum Hall, Colum Road"
+    location.photos = ["https://th.bing.com/th/id/OIP.krXgDcts2hh2AT61oGCDrgHaE8?pid=ImgDet&rs=1", "https://th.bing.com/th/id/OIP.yq2bJZuTLQft8VH64qWKugHaE9?pid=ImgDet&rs=1", "https://live.staticflickr.com/2064/2269286507_57e8277025.jpg"]
+    location.description = "Nice and tidy area to work in"
+    location.website = "https://cardiff.ac.uk"
+    location.email = "colum@cardiff.ac.uk"
+    location.phone = "07770000000"
+    location.opening_hours = "9:00 - 17:00"
+    location.checkin_instructions = "Email Bob"
+
+    return render_template("Locations.html", location = location)
+
+
 if __name__ == "__main__":
     app.run(debug=True)
