@@ -2,11 +2,8 @@
   <title>Co-working Spaces</title>
 </head>
 
-<<<<<<< HEAD
 <body>
-=======
 <body onload="getSpaces()">
->>>>>>> 6870ad6 (added stuff to get all locations to the database module and server)
   <style>
     * {
       padding: 0px;
@@ -20,20 +17,8 @@
     }
   </style>
   <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
-<<<<<<< HEAD
-  <main class = 'spaces'>
-    {%for row in data%}
-      <ul>{{row[1]}}
-        <li>{{row[4]}}</li>
-        <li>{{row[5]}}</li>
-        <li>{{row[7]}}</li>
-        <li>{{row[6]}}</li>
-        <li>{{row[9]}}</li>
-      </ul>
-    {%endfor%}
-=======
+
   <main id = 'spaces'>
->>>>>>> 6870ad6 (added stuff to get all locations to the database module and server)
 
   </main>
   <script>
@@ -58,14 +43,9 @@
       var spacesHTML = "";
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
-<<<<<<< HEAD
-        spacesHTML += "<ul>" + item[1] + "<li>" + item[4] +"</li> <li>" + item[5] +
-          "</li> <li>" + item[7] + "</li> <li>" + item[6] + "</li> <li>" + item[9] + "</li> </ul>"
-=======
         loadedSpace = spacesArray[item];
         spacesHTML += "<ul>" + loadedSpace [0] + "<li>"+ loadedSpace[1] + "</li> <li>" + loadedSpace[4] +"</li> <li>"
            + loadedSpace[5] +  "</li> <li>" + loadedSpace[6] + "</li> <li>" + loadedSpace[7] + "</li> </ul>";
->>>>>>> 6870ad6 (added stuff to get all locations to the database module and server)
       }
       return spacesHTML
     }
