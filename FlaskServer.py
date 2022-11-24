@@ -7,41 +7,26 @@ import json
 
 DATABASE = "data/database.db"
 
-<<<<<<< HEAD
 database = Database(DATABASE)
 database.CreateTables()
 # Route to accept bulk location uploads
-@app.route("/locations", methods=['POST'])
-=======
+
 @app.route("/", methods=['GET', 'POST'])
 def myRedirect():
     return redirect("/static/spacesList.html")
 
 #Route to accept bulk location uploads
-@app.route("/locations", methods=['GET','POST'])
->>>>>>> 2653100 (tweaked things to serve the page as static rather than template)
+
+@app.route("/locations", methods=['POST', 'GET'])
 def MultipleLocationUpload():
-    if request.method == 'GET':
-        try:
-            conn = sqlite3.connect(DATABASE)
-            cur = conn.cursor()
-            cur.execute("SELECT * FROM Spaces")
-            data = cur.fetchall()
-
-        except:
-            print("An error has occured", data)
-        finally:
-            conn.close()
-            return data
-
-    elif request.method == 'POST':
+    if request.method == 'POST':
     # Flask parses the JSON for us, returning HTTP 400 if invalid or empty
         locations_dict_list = request.json
 
         errorLog = []
         locations_obj_list = []
 
-        # For each location in the given list, create a new Location object and append to list
+    # For each location in the given list, create a new Location object and append to list
         for location_dict in locations_dict_list:
             try:
                 location_obj = None
@@ -69,12 +54,15 @@ def MultipleLocationUpload():
                     # Creates log if the location was provided without any other key
                     errorLog.append({location_obj.name:str(e)})
 
-        # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
+    # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
         if len(errorLog) > 0:
             return Response(response=json.dumps(errorLog), status=500, mimetype='application/json')
         else:
             database.AddLocations(locations_obj_list)
             return Response(status=200)
+
+    elif request.method == 'GET':
+        return database.RetrieveAllLocations()
 
 # Just for testing.
 @app.route("/locations/<location>", methods=["GET"])
