@@ -7,10 +7,19 @@ import json
 
 DATABASE = "data/database.db"
 
+<<<<<<< HEAD
 database = Database(DATABASE)
 database.CreateTables()
 # Route to accept bulk location uploads
 @app.route("/locations", methods=['POST'])
+=======
+@app.route("/", methods=['GET', 'POST'])
+def myRedirect():
+    return redirect("/static/spacesList.html")
+
+#Route to accept bulk location uploads
+@app.route("/locations", methods=['GET','POST'])
+>>>>>>> 2653100 (tweaked things to serve the page as static rather than template)
 def MultipleLocationUpload():
     if request.method == 'GET':
         try:
@@ -23,7 +32,7 @@ def MultipleLocationUpload():
             print("An error has occured", data)
         finally:
             conn.close()
-            return render_template("spacesList.html", data = data)
+            return data
 
     elif request.method == 'POST':
     # Flask parses the JSON for us, returning HTTP 400 if invalid or empty
