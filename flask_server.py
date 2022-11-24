@@ -26,7 +26,7 @@ def MultipleLocationUpload():
     # Flask parses the JSON for us, returning HTTP 400 if invalid or empty
         locations_dict_list = request.json
 
-        errorLog = []
+        accumulated_errors = []
         locations_obj_list = []
 
     # For each location in the given list, create a new Location object and append to list
@@ -55,11 +55,11 @@ def MultipleLocationUpload():
                 if location_obj == None:
 
                     # Creates log if the location was provided without a name
-                    errorLog.append({"Unknown location":str(e)})
+                    accumulated_errors.append({"Unknown location":str(e)})
                 else:
 
                     # Creates log if the location was provided without any other key
-                    errorLog.append({location_obj.name:str(e)})
+                    accumulated_errors.append({location_obj.name:str(e)})
 
     # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
         if len(errorLog) > 0:
