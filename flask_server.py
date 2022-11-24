@@ -49,17 +49,17 @@ def MultipleLocationUpload():
 
                 locations_obj_list.append(location_obj)
 
-            except KeyError as e:
+            except KeyError as exception:
 
                 # If a key is missing we need to notify the user their data is invalid
                 if location_obj == None:
 
                     # Creates log if the location was provided without a name
-                    accumulated_errors.append({"Unknown location":str(e)})
+                    accumulated_errors.append({"Unknown location":str(exception)})
                 else:
 
                     # Creates log if the location was provided without any other key
-                    accumulated_errors.append({location_obj.name:str(e)})
+                    accumulated_errors.append({location_obj.name:str(exception)})
 
     # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
         if len(errorLog) > 0:
