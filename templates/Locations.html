@@ -80,8 +80,8 @@
   <script type="text/javascript">
 
     function initMap() {
-      // produces a JSON string so it becomes valid JavaScript with the corect type.
-      const {{location.name}} = { lat: 51.47524, lng: -3.18594 };//<will need to find way of using templating for lat/lng for each location
+
+      const {{location.name}} = { lat: 51.47524, lng: -3.18594 };//will need to find way of using templating for lat/lng for each location
 
       const map = new google.maps.Map(document.getElementById("map-container"), {
         zoom: 10,
@@ -105,7 +105,5 @@
   <script async
     src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
 </script>
-
-
 
 {% endblock %}
