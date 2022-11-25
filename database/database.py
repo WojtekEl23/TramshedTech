@@ -129,6 +129,17 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
+    def try_Read_All_Locations(self):
+        try:
+            command = "SELECT * FROM LOCATIONS;"
+            self.cursor.execute(command)
+            data = self.cursor.fetchall()
+        except:
+            return 'An error has occured.'
+        finally:
+            return data
+            conn.close()
+
 
     def update_location(self, location: Location):
         """

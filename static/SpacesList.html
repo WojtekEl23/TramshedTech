@@ -2,7 +2,8 @@
   <title>Co-working Spaces</title>
 </head>
 
-<body onload="getSpaces">
+<body>
+<body onload="getSpaces()">
   <style>
     * {
       padding: 0px;
@@ -10,13 +11,14 @@
     }
     ul {
       display: block;
-      width: 180px;
+      width: 450px;
       border-style: solid;
       border-width: 1px;
     }
   </style>
   <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
-  <main class = 'spaces'>
+
+  <main id = 'spaces'>
 
   </main>
   <script>
@@ -42,8 +44,8 @@
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
-        spacesHTML += "<ul>" + loadedSpace[1] + "<li>" + loadedSpace[4] +"</li> <li>" + loadedSpace[5] +
-          "</li> <li>" + loadedSpace[7] + "</li> <li>" + loadedSpace[6] + "</li> <li>" + loadedSpace[9] + "</li> </ul>"
+        spacesHTML += "<ul>" + loadedSpace [0] + "<li>"+ loadedSpace[1] + "</li> <li>" + loadedSpace[4] +"</li> <li>"
+           + loadedSpace[5] +  "</li> <li>" + loadedSpace[6] + "</li> <li>" + loadedSpace[7] + "</li> </ul>";
       }
       return spacesHTML
     }
