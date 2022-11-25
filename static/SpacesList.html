@@ -49,7 +49,7 @@
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
-        spacesHTML += "<div class = \"sep-container\"><a href=\"google.com\">" + loadedSpace [0] + loadedSpace[1] + loadedSpace[4] + loadedSpace[5] + loadedSpace[6] + loadedSpace[7] + "</a> </div>";
+        spacesHTML += "<div class = \"sep-container\"><a href=\"/locations/" + loadedSpace[0] + "\">" + loadedSpace[0] + loadedSpace[1] + loadedSpace[4] + loadedSpace[5] + loadedSpace[6] + loadedSpace[7] + "</a> </div>";
       }
       return spacesHTML
     }
