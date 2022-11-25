@@ -129,9 +129,11 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
-    def try_Read_All_Locations(self):
+    def try_Read_Multiple_Locations(self, searchQuery):
+        if searchQuery != ';':
+            searchQuery = 'WHERE NAME LIKE %' + searchQuery + '%;'
+        command = "SELECT * FROM LOCATIONS" + searchQuery
         try:
-            command = "SELECT * FROM LOCATIONS;"
             self.cursor.execute(command)
             data = self.cursor.fetchall()
         except:
