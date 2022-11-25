@@ -73,9 +73,6 @@ def MultipleLocationUpload():
 
 @app.route("/locations/<location>", methods=["GET"])
 def read_location(location):
-    """
-    WOJCIECH TO ADD JINJER HERE
-    """
     found, location_obj = database.try_read_location(location)
     if found == False:
         return "not found"
