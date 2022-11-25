@@ -132,13 +132,12 @@ class Database:
     def try_Read_All_Locations(self):
         try:
             command = "SELECT * FROM LOCATIONS;"
-            self.cursor.execute(command)
-            data = self.cursor.fetchall()
+            self.__cursor.execute(command)
+            data = self.__cursor.fetchall()
         except:
             return 'An error has occured.'
         finally:
             return data
-            conn.close()
 
 
     def update_location(self, location: Location):
