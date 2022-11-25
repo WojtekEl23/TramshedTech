@@ -9,18 +9,19 @@
       padding: 0px;
       margin: 0px;
     }
-    ul {
+    div {
       display: block;
       width: 450px;
       border-style: solid;
       border-width: 1px;
+      margin: 10px 0 0 0;
     }
   </style>
   <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
-
-  <main id = 'spaces'>
-
-  </main>
+  <div id="spaces-container">
+    <main id = 'spaces'>
+    </main>
+  </div>
   <script>
     var spacesArray = []
     function getSpaces() {
@@ -44,8 +45,7 @@
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
-        spacesHTML += "<ul>" + loadedSpace [0] + "<li>"+ loadedSpace[1] + "</li> <li>" + loadedSpace[4] +"</li> <li>"
-           + loadedSpace[5] +  "</li> <li>" + loadedSpace[6] + "</li> <li>" + loadedSpace[7] + "</li> </ul>";
+        spacesHTML += "<div><a href=\"google.com\">" + loadedSpace [0] + loadedSpace[1] + loadedSpace[4] + loadedSpace[5] + loadedSpace[6] + loadedSpace[7] + "</a> </div>";
       }
       return spacesHTML
     }

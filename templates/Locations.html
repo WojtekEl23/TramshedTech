@@ -18,7 +18,7 @@
   <div class="collapse" id="collapseExample">
     <div class="card card-body">
       <h4>Booking instructions</h4>
-      <p><a href="mailto:contact@tramshedtech.co.uk?cc=Booking&subject=%3Clocation%20name%3E">{{location.checkin_instructions}}<a/></p>
+      <p><a href="mailto:contact@tramshedtech.co.uk?subject=Booking%20for%20{{location.name}}">{{location.checkin_instructions}}<a/></p>
     </div>
   </div>
 </div>
@@ -84,7 +84,7 @@
       const {{location.name}} = { lat: 51.47524, lng: -3.18594 };//will need to find way of using templating for lat/lng for each location
 
       const map = new google.maps.Map(document.getElementById("map-container"), {
-        zoom: 10,
+        zoom: 13,
         center: {{location.name}},
       });
 
