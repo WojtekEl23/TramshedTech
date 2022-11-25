@@ -11,7 +11,7 @@
 <!--book now collapse-->
 <div class="book-now-box">
   <p>
-    <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+    <a class="btn btn-primary bg-dark" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
       Book Now
     </a>
   </p>
@@ -74,8 +74,38 @@
     </div>
 	</div>
   <!--temporary map-->
-  <div class="map-container">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158950.57484024283!2d-3.3451324261542283!3d51.502157324012934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486e02d434ec53f5%3A0x143406db6586670e!2sCardiff!5e0!3m2!1sen!2suk!4v1669233729482!5m2!1sen!2suk" width="400px" height="400px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div id="map-container">
+    <!--<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158950.57484024283!2d-3.3451324261542283!3d51.502157324012934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486e02d434ec53f5%3A0x143406db6586670e!2sCardiff!5e0!3m2!1sen!2suk!4v1669233729482!5m2!1sen!2suk" width="400px" height="400px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>-->
   </div>
+  <script type="text/javascript">
+
+    function initMap() {
+      // produces a JSON string so it becomes valid JavaScript with the corect type.
+      const {{location.name}} = { lat: 51.47524, lng: -3.18594 };//<will need to find way of using templating for lat/lng for each location
+
+      const map = new google.maps.Map(document.getElementById("map-container"), {
+        zoom: 10,
+        center: {{location.name}},
+      });
+
+      const marker = new google.maps.Marker({
+        position: {{location.name}},
+        map: map,
+      });
+
+      const newWindow = new google.maps.InfoWindow({
+        content:"<h3>This is where we are located</h3>"
+      });
+      marker.addListener("click", function(){
+        InfoWindow.open(map, marker);
+      });
+    }
+    window.initMap = initMap;
+  </script>
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
+</script>
+
+
 
 {% endblock %}

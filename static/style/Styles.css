@@ -55,14 +55,16 @@ right: -10px;
 .main{
   width: 50%;
   height: 40%;
-  position: absolute;
+  position: relative;
   top: 90%;
   left: 5px;
 }
-.map-container{
+#map-container{
+  height: 500px;
+  width: 500px;
   position: absolute;
   right: 5px;
-  top: 90%;
+  top: 100%;
 }
 .details-container{
   padding-bottom: 50px;
