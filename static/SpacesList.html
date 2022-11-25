@@ -1,4 +1,11 @@
+<!doctype HTML>
+<html>
 <head>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+    crossorigin="anonymous">
   <title>Co-working Spaces</title>
 </head>
 
@@ -9,11 +16,8 @@
       padding: 0px;
       margin: 0px;
     }
-    div {
-      display: block;
-      width: 450px;
-      border-style: solid;
-      border-width: 1px;
+    .sep-container{
+      border: 1px solid black;
       margin: 10px 0 0 0;
     }
   </style>
@@ -45,10 +49,11 @@
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
-        spacesHTML += "<div><a href=\"google.com\">" + loadedSpace [0] + loadedSpace[1] + loadedSpace[4] + loadedSpace[5] + loadedSpace[6] + loadedSpace[7] + "</a> </div>";
+        spacesHTML += "<div class = \"sep-container\"><a href=\"google.com\">" + loadedSpace [0] + loadedSpace[1] + loadedSpace[4] + loadedSpace[5] + loadedSpace[6] + loadedSpace[7] + "</a> </div>";
       }
       return spacesHTML
     }
   </script>
 
   </body>
+  </html>
