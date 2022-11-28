@@ -80,5 +80,23 @@ def read_location(location):
 
     return render_template("Locations.html", location = location_obj)
 
+
+@app.route("/locations/<location>", methods=["POST"])
+def modify_location(location):
+    user_input = request.json
+    try:
+        location_obj = Location(user_input["Name"])
+        location_obj.address = user_input["Address"]
+        location_obj.description = user_input["Description"]
+        location_obj.website = user_input["Website"]
+        location_obj.phone_number = user_input["Phone_Number"]
+        location_obj.opening_hours = user_input["Opening_Hours"]
+        location_obj.checkin_instructions = user_input["Checkin_Instructions"]
+
+        database.update_location(location_obj)
+    except KeyError:
+        print("Error")
+
+    return "Success"
 if __name__ == "__main__":
     app.run(debug=True)
