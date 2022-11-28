@@ -42,10 +42,7 @@
       fileUpload(fileText);
     }, false);
 
-
-
-    function getSpaces(searchQuery) {
-      params = 'query='+searchQuery;
+    function getSpaces() {
       var xhttp = new XMLHttpRequest();
       xhttp.open('GET', '/locations',true)
       xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
@@ -58,7 +55,7 @@
           }
         }
       };
-      xhttp.send(params);
+      xhttp.send();
     }
 
     function assembleSpaceHTML(response){
@@ -66,7 +63,9 @@
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
-        spacesHTML += "<div class = \"sep-container\"><a href=\"/locations/" + loadedSpace[0] + "\">" + loadedSpace[0] + loadedSpace[1] + loadedSpace[4] + loadedSpace[5] + loadedSpace[6] + loadedSpace[7] + "</a> </div>";
+        spacesHTML += "<ul class = \"sep-container\">" + "<li>" + "<a href=\"/locations/" + loadedSpace[0] + "\">"
+        + loadedSpace[0]+ "</a></li><li>" + loadedSpace[1] + "</li><li>" + loadedSpace[4] + "</li><li>" + loadedSpace[5]
+        + "</li><li>" + loadedSpace[6] + "</li><li>" + loadedSpace[7] + "</li> </ul>";
       }
       return spacesHTML
     }

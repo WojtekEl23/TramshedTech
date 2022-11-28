@@ -69,8 +69,7 @@ def MultipleLocationUpload():
             return Response(status=200)
 
     elif request.method == 'GET':
-        searchQuery = request.form['query']
-        return database.try_Read_Multiple_Locations(searchQuery)
+        return database.try_Read_Multiple_Locations()
 @app.route("/locations/<location>", methods=["GET"])
 def read_location(location):
     found, location_obj = database.try_read_location(location)
