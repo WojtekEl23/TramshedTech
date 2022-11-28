@@ -63,7 +63,7 @@ def MultipleLocationUpload():
 
     # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
         if len(accumulated_errors) > 0:
-            return Response(response=json.dumps(errorLog), status=500, mimetype='application/json')
+            return Response(response=json.dumps(accumulated_errors), status=500, mimetype='application/json')
         else:
             database.create_locations(locations_obj_list)
             return Response(status=200)
@@ -79,6 +79,31 @@ def read_location(location):
 
 
     return render_template("Locations.html", location = location_obj)
+
+@app.route("/admin", methods=["GET"])
+def administrator_portal():
+
+    locations_list = database.try_read_locations(10)
+
+    return render_template("admin.html", locations = locations_list)
+
+@app.route("/locations/<location>", methods=["POST"])
+def modify_location(location):
+    user_input = request.json
+    try:
+        location_obj = Location(user_input["Name"])
+        location_obj.address = user_input["Address"]
+        location_obj.description = user_input["Description"]
+        location_obj.website = user_input["Website"]
+        location_obj.phone_number = user_input["Phone_Number"]
+        location_obj.opening_hours = user_input["Opening_Hours"]
+        location_obj.checkin_instructions = user_input["Checkin_Instructions"]
+        database.update_location(location_obj)
+
+    except KeyError:
+        print("Error")
+
+    return "Success"
 
 if __name__ == "__main__":
     app.run(debug=True)

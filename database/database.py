@@ -129,6 +129,24 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
+    def try_read_locations(self, maximum_records: int = -1) -> list[Location]:
+        command = "SELECT * FROM LOCATIONS"
+        if maximum_records >= 1:
+            command = command + f" LIMIT {maximum_records}"
+        self.__cursor.execute(command)
+        data = self.__cursor.fetchall()
+
+        locations = []
+        for tuple in data:
+            location = self.parse_sql_tuple(tuple)
+            if location is not None:
+                locations.append(location)
+
+        return locations
+        
+        
+
+    # Can we deprecate this with try_read_locations?
     def try_Read_All_Locations(self):
         try:
             command = "SELECT * FROM LOCATIONS;"
@@ -140,12 +158,16 @@ class Database:
             return data
 
 
+
+
     def update_location(self, location: Location):
         """
         Still to implement
         """
-
-        pass
+        command = f"UPDATE LOCATIONS SET NAME = \"{location.name}\", ADDRESS = \"{location.address}\", DESCRIPTION = \"{location.description}\", WEBSITE = \"{location.website}\", EMAIL = \"{location.email}\", PHONE = \"{location.phone_number}\", OPENINGHOURS = \"{location.opening_hours}\", INSTRUCTIONS = \"{location.checkin_instructions}\" WHERE NAME=\"{location.name}\";"
+        print(command)
+        self.__cursor.execute(command)
+        self.__connection.commit()
 
     def delete_location(self, location: Location):
         """
@@ -171,3 +193,21 @@ class Database:
         """
 
         self.__connection.close()
+
+    # Private helper methods
+    def parse_sql_tuple(self, record: tuple) -> Location:
+        try:
+            location = Location(record[0])
+            location.address = record[1]
+            location.description = record[2]
+            location.website = record[3]
+            location.email = record[4]
+            location.phone_number = record[5]
+            location.opening_hours = record[6]
+            location.checkin_instructions = record[7]
+            return location
+
+        except IndexError:
+
+            # If a value is missing in the DB, return nothing
+            return None
