@@ -140,7 +140,6 @@ class Database:
             return 'An error has occured.'
         finally:
             return data
-            conn.close()
 
 
     def update_location(self, location: Location):

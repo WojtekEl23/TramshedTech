@@ -2,7 +2,7 @@
 Defines the logic behind our Flask server
 """
 import json
-from flask import Flask, request, Response
+from flask import Flask, request, Response, redirect, render_template
 from database.database import Location
 from database.database import Database
 app = Flask(__name__)
@@ -16,7 +16,7 @@ database.create_tables()
 
 @app.route("/", methods=['GET', 'POST'])
 def myRedirect():
-    return redirect("/static/spacesList.html")
+    return redirect("/static/SpacesList.html")
 
 #Route to accept bulk location uploads
 
@@ -62,10 +62,10 @@ def MultipleLocationUpload():
                     accumulated_errors.append({location_obj.name:str(exception)})
 
     # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
-        if len(errorLog) > 0:
+        if len(accumulated_errors) > 0:
             return Response(response=json.dumps(errorLog), status=500, mimetype='application/json')
         else:
-            database.AddLocations(locations_obj_list)
+            database.create_locations(locations_obj_list)
             return Response(status=200)
 
     elif request.method == 'GET':
@@ -73,11 +73,12 @@ def MultipleLocationUpload():
         return database.try_Read_Multiple_Locations(searchQuery)
 @app.route("/locations/<location>", methods=["GET"])
 def read_location(location):
-    """
-    WOJCIECH TO ADD JINJER HERE
-    """
+    found, location_obj = database.try_read_location(location)
+    if found == False:
+        return "not found"
 
-    return ""
+
+    return render_template("Locations.html", location = location_obj)
 
 if __name__ == "__main__":
     app.run(debug=True)

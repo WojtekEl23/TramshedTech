@@ -1,0 +1,79 @@
+.search-icon{
+  position: relative;
+  float: right;
+  width: 30px;
+  height: 30px;
+  top: -38px;
+  right: 10px;
+}
+/*Resize the wrap to move search bar*/
+.wrap{
+  width: 30%;
+  position: absolute;
+  top: 25%;
+  left: 17%;
+  transform: translate(-50%, -50%);
+}
+.search-container{
+  width: 490px;
+  display: block;
+  margin: 0 auto;
+}
+.container{
+width: 450px;
+height: 400px;
+position: absolute;
+top: 10%;
+right: -10px;
+}
+.heading{
+  text-align: left;
+  padding: 25px 0 15px 50px;
+  margin-bottom: 20px;
+
+}
+.details{
+  text-align: left;
+  padding: 10px 0 0 70px;
+  margin: 0;
+
+}
+.facility-icon{
+  position relative;
+  width:25px;
+  height: 25px;
+  margin: 2px;
+  float: right;
+}
+.col {
+	margin: 25px 3px 5px 5px;
+  padding-top: 5px;
+	border: 2px solid rgba(45,74,95,.9);
+	border-radius: 5px;
+	background: rgba(255,255,255,.8);
+}
+.main{
+  width: 50%;
+  height: 40%;
+  position: relative;
+  top: 90%;
+  left: 5px;
+}
+#map-container{
+  height: 500px;
+  width: 500px;
+  position: absolute;
+  right: 5px;
+  top: 100%;
+}
+.details-container{
+  padding-bottom: 50px;
+  width: 50%;
+}
+.book-now-box{
+  padding-left: 50px;
+}
+.sep-container{
+  border: 1px solid black;
+  margin: 10px 0 0 0;
+}

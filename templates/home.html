@@ -1,0 +1,9 @@
+{% extends "layout.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<div class="wrap">
+<form class="search-container">
+  <input type="text" id="search-bar" placeholder="Search for a location">
+  <a href="#"><img class="search-icon" src="{{ url_for('static', filename='images/search.png')}}"></a>
+</form>
+</div>
+  {% endblock %}
