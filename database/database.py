@@ -63,7 +63,7 @@ class Database:
         :return: Nothing
         """
 
-        command = """INSERT INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
+        command = """REPLACE INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
             WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS)
             VALUES (?,?,?,?,?,?,?,?)"""
 

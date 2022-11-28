@@ -24,8 +24,26 @@
   <main id = 'spaces'>
 
   </main>
+  <label>Want to upload some more locations? Submit the file for their details here: <input type = 'file' id='file-select' accept = '.json'></label>
+
   <script>
     var spacesArray = []
+
+    const fileSelector = document.getElementById('file-select');
+    fileSelector.addEventListener('change', event => {
+      const fileList = event.target.files;
+      reader.readAsArrayBuffer(fileList[0]);
+    });
+
+    const reader = new FileReader();
+    var fileText = ''
+    reader.addEventListener("load", () => {
+      fileText = reader.result;
+      fileUpload(fileText);
+    }, false);
+
+
+
     function getSpaces(searchQuery) {
       params = 'query='+searchQuery;
       var xhttp = new XMLHttpRequest();
@@ -52,6 +70,22 @@
       }
       return spacesHTML
     }
+
+    function fileUpload(fileText){
+      var xhttp = new XMLHttpRequest();
+      xhttp.open('POST', '/locations',true)
+      xhttp.setRequestHeader("Content-type", "application/json");
+      xhttp.onreadystatechange = function(){
+        if (xhttp.readyState === 4) {
+          if (xhttp.status === 200) {
+            alert('Submitted successfully!');
+          } else {
+            console.error(xhttp.statusText);
+          }
+        }
+      };
+      xhttp.send(fileText);
+    }
   </script>
   </body>
-  </html>
+</html>
