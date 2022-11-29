@@ -17,15 +17,35 @@
     }
   </style>
   <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
-  <div id="spaces-container">
-    <main id = 'spaces'>
-    </main>
-  </div>
+  <header>
+    <label>Search for a specific location: <input id = 'search' type = 'text'> </label>
+    <button type = 'submit' onclick = "getSpaces(document.getElementById('search').value)">Search</button>
+  </header>
+  <main id = 'spaces'>
+
+  </main>
+  <label>Want to upload some more locations? Submit the file for their details here: <input type = 'file' id='file-select' accept = '.json'></label>
+
   <script>
     var spacesArray = []
-    function getSpaces() {
+
+    const fileSelector = document.getElementById('file-select');
+    fileSelector.addEventListener('change', event => {
+      const fileList = event.target.files;
+      reader.readAsArrayBuffer(fileList[0]);
+    });
+
+    const reader = new FileReader();
+    var fileText = ''
+    reader.addEventListener("load", () => {
+      fileText = reader.result;
+      fileUpload(fileText);
+    }, false);
+
+    function getSpaces(searchQuery= ' ') {
+      params = 'query='+searchQuery
       var xhttp = new XMLHttpRequest();
-      xhttp.open('GET', '/locations',true)
+      xhttp.open('POST', '/locations/search',true)
       xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
       xhttp.onreadystatechange = function(){
         if (xhttp.readyState === 4) {
@@ -36,7 +56,7 @@
           }
         }
       };
-      xhttp.send();
+      xhttp.send(params);
     }
 
     function assembleSpaceHTML(response){
@@ -44,10 +64,28 @@
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
-        spacesHTML += "<div class = \"sep-container\"><a href=\"/locations/" + loadedSpace[0] + "\">" + loadedSpace[0] + loadedSpace[1] + loadedSpace[4] + loadedSpace[5] + loadedSpace[6] + loadedSpace[7] + "</a> </div>";
+        spacesHTML += "<ul class = \"sep-container\">" + "<li>" + "<a href=\"/locations/" + loadedSpace[0] + "\">"
+        + loadedSpace[0]+ "</a></li><li>" + loadedSpace[1] + "</li><li>" + loadedSpace[4] + "</li><li>" + loadedSpace[5]
+        + "</li><li>" + loadedSpace[6] + "</li><li>" + loadedSpace[7] + "</li> </ul>";
       }
       return spacesHTML
     }
+
+    function fileUpload(fileText){
+      var xhttp = new XMLHttpRequest();
+      xhttp.open('POST', '/locations',true)
+      xhttp.setRequestHeader("Content-type", "application/json");
+      xhttp.onreadystatechange = function(){
+        if (xhttp.readyState === 4) {
+          if (xhttp.status === 200) {
+            alert('Submitted successfully!');
+          } else {
+            console.error(xhttp.statusText);
+          }
+        }
+      };
+      xhttp.send(fileText);
+    }
   </script>
   </body>
-  </html>
+</html>

@@ -63,7 +63,7 @@ class Database:
         :return: Nothing
         """
 
-        command = """INSERT INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
+        command = """REPLACE INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
             WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS)
             VALUES (?,?,?,?,?,?,?,?)"""
 
@@ -129,10 +129,10 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
-    def try_Read_All_Locations(self):
+    def try_Locations_Search(self, searchQuery: str):
+        command = "SELECT * FROM LOCATIONS WHERE NAME LIKE ?;"
         try:
-            command = "SELECT * FROM LOCATIONS;"
-            self.__cursor.execute(command)
+            self.__cursor.execute(command,['%'+searchQuery+'%'])
             data = self.__cursor.fetchall()
         except:
             return 'An error has occured.'
