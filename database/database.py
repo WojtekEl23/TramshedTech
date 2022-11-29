@@ -141,9 +141,7 @@ class Database:
 
 
     def update_location(self, location: Location):
-        """
-        Still to implement
-        """
+        #functional via manual input
         command = f"UPDATE LOCATIONS SET NAME = \"{location.name}\", ADDRESS = \"{location.address}\", DESCRIPTION = \"{location.description}\", WEBSITE = \"{location.website}\", EMAIL = \"{location.email}\", PHONE = \"{location.phone_number}\", OPENINGHOURS = \"{location.opening_hours}\", INSTRUCTIONS = \"{location.checkin_instructions}\" WHERE NAME=\"{location.name}\";"
         print(command)
         self.__cursor.execute(command)
