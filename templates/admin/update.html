@@ -1,0 +1,49 @@
+{%extends 'admin/navigation_base.html'%}
+{% block content %}
+<div id="locations-list" class="col-3 list-group list-group-flush border-bottom scrollarea">
+    {% for location in locations %}
+    <a onclick="getLocation('{{location.name}}')" class="list-group-item list-group-item-action py-3 lh-tight">
+        <div class="d-flex w-100 align-items-center justify-content-between">
+            <strong class="mb-1">{{location.name}}</strong>
+        </div>
+        <div class="col-10 mb-1 small">{{location.address}}</div>
+    </a>
+    {% endfor %}
+    {% if locations|length <= 0 %}
+    <a href="/admin?view=add" class="list-group-item list-group-item-action py-3 lh-tight">
+        <div class="d-flex w-100 align-items-center justify-content-between">
+            <strong class="mb-1">Click to add a location</strong>
+        </div>
+    </a>
+    {% endif %}
+</div>
+<div class="col">
+    <form onsubmit="return false;">
+        <div class="form-group">
+            <label for="formWebsiteURL">Website URL</label>
+            <input type="email" class="form-control" id="formWebsiteURL">
+        </div>
+        <div class="form-group">
+            <label for="formEmailAddress">Contact email address</label>
+            <input type="email" class="form-control" id="formEmailAddress">
+        </div>
+        <div class="form-group">
+            <label for="formPhoneNumber">Phone number</label>
+            <input type="tel" class="form-control" id="formPhoneNumber">
+        </div>
+        <div class="form-group">
+            <label for="formOpeningHours">Opening hours</label>
+            <input type="tel" class="form-control" id="formOpeningHours">
+        </div>
+        <div class="form-group">
+            <label for="formAddress">Address</label>
+            <textarea class="form-control" id="formAddress" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="formDescription">Description</label>
+            <textarea class="form-control" id="formDescription" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary my-1">Submit</button>
+    </form>
+</div>
+{% endblock %}
