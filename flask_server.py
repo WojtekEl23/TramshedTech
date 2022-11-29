@@ -76,14 +76,17 @@ def read_location(location):
     found, location_obj = database.try_read_location(location)
     if found == False:
         return "not found"
-
+    
+    format = request.args.get("format")
+    if format == "json":
+        return location_obj.toJSON()
 
     return render_template("Locations.html", location = location_obj)
 
 @app.route("/admin", methods=["GET"])
 def administrator_portal():
 
-    locations_list = database.try_read_locations(10)
+    locations_list = database.try_read_locations(7)
 
     return render_template("admin.html", locations = locations_list)
 

@@ -3,6 +3,7 @@ This module contains the classes used for database interaction
 """
 
 import sqlite3
+import json
 
 class Location:
     """
@@ -19,6 +20,10 @@ class Location:
         self.phone_number = None
         self.opening_hours = None
         self.checkin_instructions = None
+
+    # https://pynative.com/make-python-class-json-serializable/
+    def toJSON(self):
+        return json.dumps(self, default=lambda o: o.__dict__)
 
 class Database:
     """
