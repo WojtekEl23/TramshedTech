@@ -129,7 +129,7 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
-    def try_Read_Multiple_Locations(self, searchQuery: str):
+    def try_Locations_Search(self, searchQuery: str):
         command = "SELECT * FROM LOCATIONS WHERE NAME LIKE ?;"
         try:
             self.__cursor.execute(command,['%'+searchQuery+'%'])
