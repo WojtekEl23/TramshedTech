@@ -129,13 +129,11 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
-    def try_Read_Multiple_Locations(self, searchQuery = ';'):
-        if searchQuery != ';':
-            searchQuery = 'WHERE NAME LIKE %' + searchQuery + '%;'
-        command = "SELECT * FROM LOCATIONS" + searchQuery
+    def try_Read_Multiple_Locations(self, searchQuery: str):
+        command = "SELECT * FROM LOCATIONS WHERE NAME LIKE ?;"
         try:
-            self.cursor.execute(command)
-            data = self.cursor.fetchall()
+            self.__cursor.execute(command,['%'+searchQuery+'%'])
+            data = self.__cursor.fetchall()
         except:
             return 'An error has occured.'
         finally:

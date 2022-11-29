@@ -19,7 +19,7 @@
   <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
   <header>
     <label>Search for a specific location: <input id = 'search' type = 'text'> </label>
-    <button type = 'submit' onclick = "getSpaces(getElementById('search').text+;'')">Search</button>
+    <button type = 'submit' onclick = "getSpaces(document.getElementById('search').value)">Search</button>
   </header>
   <main id = 'spaces'>
 
@@ -42,9 +42,10 @@
       fileUpload(fileText);
     }, false);
 
-    function getSpaces() {
+    function getSpaces(searchQuery= ' ') {
+      params = 'query='+searchQuery
       var xhttp = new XMLHttpRequest();
-      xhttp.open('GET', '/locations',true)
+      xhttp.open('POST', '/locations/search',true)
       xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
       xhttp.onreadystatechange = function(){
         if (xhttp.readyState === 4) {
@@ -55,7 +56,7 @@
           }
         }
       };
-      xhttp.send();
+      xhttp.send(params);
     }
 
     function assembleSpaceHTML(response){
