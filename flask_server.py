@@ -70,7 +70,7 @@ def MultipleLocationUpload():
 @app.route("/locations/search", methods=['POST'])
 def locationSearch():
     searchQuery = request.form['query']
-    return database.try_Read_Multiple_Locations(searchQuery)
+    return database.try_Locations_Search(searchQuery)
 
 @app.route("/locations/<location>", methods=["GET"])
 def read_location(location):
