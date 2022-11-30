@@ -2,10 +2,11 @@
 Defines the logic behind our Flask server
 """
 import json
-from flask import Flask, request, Response, redirect, render_template
+from flask import Flask, request, Response, redirect, render_template, url_for, flash
 from database.database import Location
 from database.database import Database
 app = Flask(__name__)
+app.config["SECRET_KEY"] = "lololololol"
 
 # Constant. Path to the database
 DATABASE = "database/data/database.db"
@@ -98,5 +99,15 @@ def modify_location(location):
         print("Error")
 
     return "Success"
+
+@app.route("/Login", methods=["POST", "GET"])
+def login_User():
+    if request.method == 'POST':
+        if request.form['username'] != 'admin' or request.form['password'] != 'admin':
+            flash('Invalid Credentials. Please try again.', category="error")
+        else:
+            return redirect("/static/SpacesList.html")
+    return render_template("Login.html")
+
 if __name__ == "__main__":
     app.run(debug=True)

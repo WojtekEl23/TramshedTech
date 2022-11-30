@@ -54,6 +54,9 @@ class Database:
         FOREIGN KEY(NAME) REFERENCES LOCATIONS(NAME));"""
 
         self.__cursor.execute(schema)
+        schema = """CREATE TABLE IF NOT EXISTS ADMIN
+        (USERNAME TEXT PRIMARY KEY, PASSWORD TEXT)"""
+        self.__cursor.execute(schema)
         self.__connection.commit()
 
     def create_location(self, location: Location):
