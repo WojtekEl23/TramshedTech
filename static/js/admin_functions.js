@@ -14,3 +14,16 @@ function getLocation(location) {
         $("#formDescription").val(locations_json["description"]);
     })
 }
+
+function showFileBrowseDialog() {
+    $("#fileInput").trigger("click");
+}
+
+function suppressDragEvent(event) {
+    event.preventDefault();
+}
+
+function dropEvent(event) {
+    event.preventDefault();
+    console.log(JSON.parse(event.dataTransfer.files[0]))
+}
