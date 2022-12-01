@@ -170,6 +170,8 @@
           var checkPosition = positions[position];
           if (google.maps.geometry.spherical.computeDistanceBetween(userPos, checkPosition[1]) <= 350000){ //if within 5km
             geocodeRequestSend(checkPosition[0]);
+            //need to send them in a separate function or the requests overwrite each other
+            //almost definitely a better way of doing this but i can't think of it rn
           };
         };
     }
