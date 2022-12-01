@@ -15,6 +15,17 @@
       padding: 0px;
       margin: 0px;
     }
+  #map {
+    height: 50%;
+    width: 50%;
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+</style>
+
   </style>
   <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
   <header>
@@ -24,6 +35,7 @@
   <main id = 'spaces'>
 
   </main>
+  <div id = 'map'></div>
   <label>Want to upload some more locations? Submit the file for their details here: <input type = 'file' id='file-select' accept = '.json'></label>
 
   <script>
@@ -42,7 +54,7 @@
       fileUpload(fileText);
     }, false);
 
-    function getSpaces(searchQuery= ' ') {
+    function getSpaces(searchQuery= '') {
       params = 'query='+searchQuery
       var xhttp = new XMLHttpRequest();
       xhttp.open('POST', '/locations/search',true)
@@ -65,8 +77,9 @@
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
         spacesHTML += "<ul class = \"sep-container\">" + "<li>" + "<a href=\"/locations/" + loadedSpace[0] + "\">"
-        + loadedSpace[0]+ "</a></li><li>" + loadedSpace[1] + "</li><li>" + loadedSpace[4] + "</li><li>" + loadedSpace[5]
-        + "</li><li>" + loadedSpace[6] + "</li><li>" + loadedSpace[7] + "</li> </ul>";
+        + loadedSpace[0]+ "</a></li><li>Address: " + loadedSpace[1] + "</li><li>Website: <a href =" + loadedSpace[3] +
+        ">"+ loadedSpace[3] + "</a></li><li>Email: "+ loadedSpace[4] + "</li><li>Phone: " + loadedSpace[5]
+        + "</li><li>Opening Hours: " + loadedSpace[6] + "</li><li>Booking Instructions: " + loadedSpace[7] + "</li> </ul>";
       }
       return spacesHTML
     }
@@ -86,6 +99,22 @@
       };
       xhttp.send(fileText);
     }
+
+    function initMap(){
+      const newport = {lat:51.5894617,lng:-2.9976626,}
+      const map =  new google.maps.Map(document.getElementById('map'), {
+        center: newport,
+        zoom: 10,
+      });
+      const marker = new google.maps.Marker({
+        position: newport,
+        map: map,
+      });
+    }
+
+    window.initMap = initMap;
+  </script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAS6MPQH30Ad4IiDaA-iHAtr6vgS552psE&callback=initMap&libraries=geometry">
   </script>
   </body>
 </html>
