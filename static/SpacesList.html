@@ -39,7 +39,8 @@
   <label>Want to upload some more locations? Submit the file for their details here: <input type = 'file' id='file-select' accept = '.json'></label>
 
   <script>
-    var spacesArray = []
+    var spacesArray = [];
+    var map;
 
     const fileSelector = document.getElementById('file-select');
     fileSelector.addEventListener('change', event => {
@@ -80,6 +81,7 @@
         + loadedSpace[0]+ "</a></li><li>Address: " + loadedSpace[1] + "</li><li>Website: <a href =" + loadedSpace[3] +
         ">"+ loadedSpace[3] + "</a></li><li>Email: "+ loadedSpace[4] + "</li><li>Phone: " + loadedSpace[5]
         + "</li><li>Opening Hours: " + loadedSpace[6] + "</li><li>Booking Instructions: " + loadedSpace[7] + "</li> </ul>";
+        geocodeMarker(loadedSpace[1]);
       }
       return spacesHTML
     }
@@ -99,10 +101,11 @@
       };
       xhttp.send(fileText);
     }
-
+    //following code sections adapted from the Google Maps JS API tutorials found in the JS API Documentation
+    //https://developers.google.com/maps/documentation/javascript/tutorials
     function initMap(){
       const newport = {lat:51.5894617,lng:-2.9976626,}
-      const map =  new google.maps.Map(document.getElementById('map'), {
+      map =  new google.maps.Map(document.getElementById('map'), {
         center: newport,
         zoom: 10,
       });
@@ -113,8 +116,26 @@
     }
 
     window.initMap = initMap;
+
+    function geocodeMarker(address){
+      const geocoder = new google.maps.Geocoder()
+      geocoder.geocode({'address': address}), function(results, status){
+        if (status == 'OK'){
+          var newMarker = new google.maps.Marker({
+            map: map,
+            position: results[0].geometry.location,
+          });
+        } else {
+            alert('Geocode was not successful for the following reason: ' + status);
+          };
+        }
+      }
+
+
+      //Adapted code ends here
   </script>
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAS6MPQH30Ad4IiDaA-iHAtr6vgS552psE&callback=initMap&libraries=geometry">
+  //separate script tag so that the function initMap exists when the API tries to call it; breaks otherwise
   </script>
   </body>
 </html>
