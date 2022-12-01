@@ -108,15 +108,11 @@
     //following code sections adapted from the Google Maps JS API tutorials found in the JS API Documentation
     //https://developers.google.com/maps/documentation/javascript/tutorials
     function initMap(){
-      const newport = {lat:51.5894617,lng:-2.9976626,}
       map =  new google.maps.Map(document.getElementById('map'), {
-        center: newport,
+        center: {lat:51.5894617,lng:-2.9976626,},
         zoom: 10,
       });
-      const marker = new google.maps.Marker({
-        position: newport,
-        map: map,
-      });
+
       map.controls[google.maps.ControlPosition.TOP_CENTER].push(document.getElementById('locationSubmit'));
     }
 
@@ -138,6 +134,7 @@
       }
 
       function locationSubmission(){
+        initMap();
         var currentMarker;
         if (navigator.geolocation){
           navigator.geolocation.getCurrentPosition(
