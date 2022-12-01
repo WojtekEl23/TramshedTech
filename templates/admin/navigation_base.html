@@ -4,6 +4,7 @@
         <title>Admin portal</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+        <script src="static/js/csvToArray.v2.1.min.js"></script>
         <script src="static/js/admin_functions.js"></script>
         <style>
             /* IN-DOCUMENT STYLING TEMPORARY, DUE TO MOVE TO SEPERATE CSS FILE */
@@ -25,13 +26,13 @@
         </style>
     </head>
     <body>
-        <main>
+        <main style="height: 100vh;">
             <section class="container-fluid h-100">
                 <div class="row h-100">
                     <div class="col-2 px-0 d-flex flex-column flex-shrink-0 p-3 text-white bg-dark h-100">
                         <h4>Admin portal</h4>
                         <hr>
-                        <ul class="nav nav-pills flex-column mb-auto h-100">
+                        <ul class="nav nav-pills flex-column mb-auto">
                             <li>
                                 <a class="nav-link link-dark text-white" href="/">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-fill" viewBox="0 0 16 16">

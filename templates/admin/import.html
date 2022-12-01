@@ -1,11 +1,26 @@
 {%extends 'admin/navigation_base.html'%}
 {% block content %}
 <div class="col container-fluid">
-    <div class="row m-3">
+    <div class="card m-3">
+        <div class="card-header">
+          Import from file
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">Instructions</h5>
+          <p class="card-text">To upload a dataset to the system, choose a CSV or JSON file and follow the steps below to validate it.</p>
+        </div>
+      </div>
+    <div id="accordion" class="m-3">
         <div class="card">
-            <div class="card-header">
-                Upload
-            </div>
+          <div class="card-header" id="headingOne">
+            <h5 class="mb-0">
+              <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Select file
+              </button>
+            </h5>
+          </div>
+      
+          <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
             <div class="card-body container-fluid">
                 <div class="row">
                     <div class="col-7">
@@ -14,7 +29,7 @@
                     </div>
                     <div class="col">
                         <!-- The input element must be outside the drop zone because of event bubbling -->
-                        <input id="fileInput" type="file" class="d-none"/>
+                        <input id="fileInput" type="file" class="d-none" oninput="manualSubmissionEvent(event);"/>
                         <div id="drop_zone" class="container-fluid text-secondary text-center" onclick="showFileBrowseDialog();" style="cursor: pointer" ondragover="suppressDragEvent(event);" ondrop="dropEvent(event);">
                             <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="#6c757d" class="bi bi-cloud-arrow-up" viewBox="0 0 16 16">
                                 <path fill-rule="evenodd" d="M7.646 5.146a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 6.707V10.5a.5.5 0 0 1-1 0V6.707L6.354 7.854a.5.5 0 1 1-.708-.708l2-2z"/>
@@ -25,75 +40,106 @@
                     </div>
                 </div>
             </div>
+          </div>
         </div>
-    </div>
-    <div class="row m-3">
-        <div class="card" style="width:100%;">
-            <div class="card-header">
-                Confirm
-            </div>
-            <div class="card-body container-fluid">
-                <table class="table">
-                    <thead class="thead-dark">
-                      <tr>
-                        <th>Name</th>
-                        <th>Address</th>
-                        <th>Ready to upload</th>
-                        <th>Visiblity</th>
-                        <th></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Tramshed</td>
-                        <td>Colum Hall, Colum Road</td>
-                        <td>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="red" class="bi bi-x-lg" viewBox="0 0 16 16">
-                                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
-                            </svg>
-                        </td>
-                        <td>
-                            <button class="btn btn-default btn-xs">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
-                                    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
-                                    <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
-                                </svg>
-                            </button>
-                        </td>
-                        <td>
-                            <button class="btn btn-default btn-xs" data-toggle="collapse" data-target="#demo1" class="accordion-toggle">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
-                                </svg>
-                            </button>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td colspan="5" style="padding:0;">
-                            <div class="accordian-body collapse" id="demo1">
-                                <table class="table table-sm">
-                                    <thead>
-                                        <tr>
-                                            <th>Description</th>
-                                            <th>Website</th>
-                                            <th>Email</th>
-                                            <th>Photos</th>
-                                            <th>Phone number</th>
-                                            <th>Opening hours</th>
-                                            <th>Check-in instructions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
 
-                                    </tbody>
-                                </table>
-                            </div>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+        <div class="card">
+          <div class="card-header" id="headingTwo">
+            <h5 class="mb-0">
+              <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                Review data
+              </button>
+            </h5>
+          </div>
+          <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+            <div class="card-body container-fluid">
+                <h5 class="card-title">Review data for errors</h5>
+                <p class="card-text">A red cross displayed next to a location indicates that a value is missing and the upload is blocked.</p>
+                <div class="overflow-auto">
+                    <table class="table">
+                        <thead class="thead-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Address</th>
+                            <th>Visibility</th>
+                            <th>Ready to upload</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody id="confirmationTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                  <h5 class="card-title mt-3">Upload to server</h5>
+                  <p class="card-text">If you are satisfied, click confirm to complete the upload.</p>
+                  <button id="confirm" type="button" class="btn btn-primary disabled" onclick="postJSON();">Confirm</button>
             </div>
+          </div>
         </div>
-    </div>
+      </div>
+      <template id="confirmationTableRow">
+        <tr>
+            <td id="confirmationTableRowName"></td>
+            <td id="confirmationTableRowAddress"></td>
+            <td style="text-align: center;">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" checked>
+                </div>
+            </td>
+            <td style="text-align: center;" id="confirmationTableRowState" data-toggle="tooltip" title=""></td>
+            <td>
+                <button id="expandButton" class="btn btn-default btn-xs" data-toggle="collapse" data-target="#target" class="accordion-toggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
+                    </svg>
+                </button>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="5" style="padding:0;">
+                <div class="accordian-body collapse" id="target">
+                    <table class="table table-sm" style="background-color: #ececec;">
+                        <tbody>
+                            <tr style="font-size: 12px; font-weight:bold;">
+                                <td>Description</td>
+                                <td>Website</td>
+                                <td>Email</td>
+                                <td>Photos</td>
+                                <td>Phone number</td>
+                                <td>Opening hours</td>
+                                <td>Check-in instructions</td>
+                            </tr>
+                            <tr>
+                                <td data-toggle="tooltip" title="" id="Description"></td>
+                                <td data-toggle="tooltip" title="" id="Website"></td>
+                                <td data-toggle="tooltip" title="" id="Email"></td>
+                                <td data-toggle="tooltip" title="" id="Main_Photo"></td>
+                                <td data-toggle="tooltip" title="" id="Phone_Number"></td>
+                                <td data-toggle="tooltip" title="" id="Opening_Hours"></td>
+                                <td data-toggle="tooltip" title="" id="Checkin_Instructions"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+          </tr>
+    </template>
+    <template id="confirmationTableTick">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="Green" class="bi bi-check-lg" viewBox="0 0 16 16">
+            <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
+        </svg>
+    </template>
+    <template id="confirmationTableCross">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="Red" class="bi bi-x-lg" viewBox="0 0 16 16">
+            <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+        </svg>
+    </template>
+    <template id="confirmationTableUnknown">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="Orange" class="bi bi-question-circle" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+            <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z"/>
+        </svg>
+    </template>
 </div>
 {% endblock %}
