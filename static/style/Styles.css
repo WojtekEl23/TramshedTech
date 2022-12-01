@@ -42,7 +42,7 @@ right: -10px;
   height: 500px;
   width: 500px;
   position: relative;
-  right: 5px;
+  float: right;
   top: 100%;
 }
 .details-container{
@@ -182,4 +182,7 @@ label {
 
 .loginbttm {
     padding: 0px;
+}
+#alert-container{
+  height: 25px;
 }

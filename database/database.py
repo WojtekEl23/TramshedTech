@@ -20,6 +20,12 @@ class Location:
         self.opening_hours = None
         self.checkin_instructions = None
 
+class User:
+
+    def __init__(self, username: str, password):
+        self.username = username
+        self.password = password
+
 class Database:
     """
     Exposes methods for standard database CRUD ops
@@ -148,6 +154,18 @@ class Database:
         command = f"UPDATE LOCATIONS SET NAME = \"{location.name}\", ADDRESS = \"{location.address}\", DESCRIPTION = \"{location.description}\", WEBSITE = \"{location.website}\", EMAIL = \"{location.email}\", PHONE = \"{location.phone_number}\", OPENINGHOURS = \"{location.opening_hours}\", INSTRUCTIONS = \"{location.checkin_instructions}\" WHERE NAME=\"{location.name}\";"
         self.__cursor.execute(command)
         self.__connection.commit()
+
+    def try_read_user(self, username, password):
+        command = f"SELECT * FROM ADMIN WHERE USERNAME=\"{username}\" AND PASSWORD=\"{password}\";"
+        self.__cursor.execute(command)
+        data = self.__cursor.fetchone()
+
+        if data == None:
+            return False
+
+        return True
+
+
 
     def delete_location(self, location: Location):
         """

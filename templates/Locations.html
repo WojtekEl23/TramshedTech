@@ -81,18 +81,18 @@
 
     function initMap() {
 
-      const {{location.name}} = { lat: 51.47524, lng: -3.18594 };//will need to find way of using templating for lat/lng for each location
+      const {{location.name.split(" ")[0]}} = { lat: 51.47524, lng: -3.18594 };//will need to find way of using templating for lat/lng for each location
 
       const map = new google.maps.Map(document.getElementById("map-container"), {
         zoom: 13,
-        center: {{location.name}},
+        center: {{location.name.split(" ")[0]}},
       });
 
       const marker = new google.maps.Marker({
-        position: {{location.name}},
+        position: {{location.name.split(" ")[0]}},
         map: map,
       });
-      
+
       const newWindow = new google.maps.InfoWindow({
         content:"<h3>This is where we are located</h3>"
       });

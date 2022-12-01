@@ -6,7 +6,7 @@ from flask import Flask, request, Response, redirect, render_template, url_for, 
 from database.database import Location
 from database.database import Database
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "lololololol"
+app.config["SECRET_KEY"] = "wuviuvbiuwb"
 
 # Constant. Path to the database
 DATABASE = "database/data/database.db"
@@ -103,7 +103,7 @@ def modify_location(location):
 @app.route("/Login", methods=["POST", "GET"])
 def login_User():
     if request.method == 'POST':
-        if request.form['username'] != 'admin' or request.form['password'] != 'admin':
+        if database.try_read_user(request.form["username"], request.form["password"]) == False:
             flash('Invalid Credentials. Please try again.', category="error")
         else:
             return redirect("/static/SpacesList.html")
