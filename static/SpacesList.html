@@ -28,6 +28,7 @@
   <main id = 'spaces'>
 
   </main>
+  <button id = 'locationSubmit' onclick = 'locationSubmission()'>Submit current location</button>
 
   <script>
     var spacesArray = [];
@@ -78,7 +79,7 @@
         geocodeMarker(loadedSpace[0],loadedSpace[1]);
       }
     }
-    
+
     //following code sections adapted from the Google Maps JS API tutorials found in the JS API Documentation
     //https://developers.google.com/maps/documentation/javascript/tutorials
     function initMap(){
