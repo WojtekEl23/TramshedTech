@@ -6,7 +6,8 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
     integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
     crossorigin="anonymous">
-    <link rel="stylesheet" href="style/Styles.css">
+  <link rel="stylesheet" href="style/Styles.css">
+  <link rel="icon" type="image/x-icon" href="images/TT Icon Black.svg">
   <title>Co-working Spaces</title>
 </head>
 <body onload="getSpaces()">
@@ -33,7 +34,9 @@
   <script>
     var spacesArray = [];
     var positions = [];
+    var markers = [];
     var map;
+    var infoWindow;
 
     const reader = new FileReader();
     var fileText = ''
@@ -43,6 +46,7 @@
     }, false);
 
     function getSpaces(searchQuery= '') {
+      positions = [];
       document.getElementById('spaces').innerHTML = "";
       params = 'query='+searchQuery;
       var xhttp = new XMLHttpRequest();
@@ -80,6 +84,7 @@
         zoom: 4, //zoomed out this far for demonstration purposes
       });
 
+      infoWindow = new google.maps.InfoWindow();
       map.controls[google.maps.ControlPosition.TOP_CENTER].push(document.getElementById('locationSubmit'));
     }
 
@@ -93,7 +98,18 @@
           var newMarker = new google.maps.Marker({
             map: map,
             position: results[0].geometry.location,
+            title: name,
+            optimized: false,
           });
+
+          newMarker.addListener("click", () => {
+            infoWindow.close();
+            infoWindow.setContent(newMarker.getTitle());
+            infoWindow.open(newMarker.getMap(), newMarker);
+            map.setZoom(10);
+            map.panTo(newMarker.getPosition());
+          });
+          markers.push(newMarker);
         } else {
             alert('Geocode was not successful for the following reason: ' + status);
           }
@@ -101,7 +117,6 @@
       }
 
       function locationSubmission(){
-        initMap();
         var currentMarker;
         if (navigator.geolocation){
           navigator.geolocation.getCurrentPosition(
@@ -124,10 +139,14 @@
         } else {
           handleLocationError(false, infoWindow, map.getCenter());
         }
+
       }
 
       //Adapted code ends here
       function spacesDistance(userPos){
+        markers.forEach((marker) => {
+          marker.setMap(null);
+        });
         var nearSpaces = [];
         document.getElementById('spaces').innerHTML = "";
         for (var position in positions){ //uses the position array to get the coordinates of every location#
@@ -138,6 +157,7 @@
             //almost definitely a better way of doing this but i can't think of it rn
           };
         };
+        positions = [];
     }
 
     function geocodeRequestSend(query){
