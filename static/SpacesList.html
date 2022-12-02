@@ -15,16 +15,7 @@
       padding: 0px;
       margin: 0px;
     }
-  #map {
-    margin: auto;
-    height: 50%;
-    width: 50%;
-  }
-  html, body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-  }
+
 </style>
 
   </style>
@@ -165,7 +156,7 @@
         document.getElementById('spaces').innerHTML = "";
         for (var position in positions){ //uses the position array to get the coordinates of every location#
           var checkPosition = positions[position];
-          if (google.maps.geometry.spherical.computeDistanceBetween(userPos, checkPosition[1]) <= 350000){ //if within 5km
+          if (google.maps.geometry.spherical.computeDistanceBetween(userPos, checkPosition[1]) <= 350000){ //deliberately high value for now because otherwise there's just nothing in range
             geocodeRequestSend(checkPosition[0]);
             //need to send them in a separate function or the requests overwrite each other
             //almost definitely a better way of doing this but i can't think of it rn
