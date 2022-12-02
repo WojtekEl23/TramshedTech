@@ -46,6 +46,9 @@
     }, false);
 
     function getSpaces(searchQuery= '') {
+      markers.forEach((marker) => {
+        marker.setMap(null);
+      });
       positions = [];
       document.getElementById('spaces').innerHTML = "";
       params = 'query='+searchQuery;
@@ -125,10 +128,16 @@
                 lat: position.coords.latitude,
                 lng: position.coords.longitude,
               };
-              map.setCenter(pos);
+              map.panTo(pos);
               currentMarker = new google.maps.Marker({
                 map:map,
                 position: pos,
+                title: 'Current Location'
+              });
+              currentMarker.addListener("click", () => {
+                infoWindow.close();
+                infoWindow.setContent(currentMarker.getTitle());
+                infoWindow.open(currentMarker.getMap(), currentMarker);
               });
               spacesDistance(pos);
             },
