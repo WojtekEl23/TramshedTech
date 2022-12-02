@@ -16,14 +16,12 @@
       padding: 0px;
       margin: 0px;
     }
-
-</style>
-
   </style>
   <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
   <header>
     <label>Search for a specific location: <input id = 'search' type = 'text'> </label>
     <button type = 'submit' onclick = "getSpaces(document.getElementById('search').value)">Search</button>
+    <button type = 'submit' onclick = "initMap(); getSpaces();">Reset</button>
   </header>
   <div id = 'map'></div>
   <main id = 'spaces'>
