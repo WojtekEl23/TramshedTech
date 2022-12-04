@@ -86,17 +86,9 @@ def read_location(location):
 @app.route("/admin", methods=["GET"])
 def administrator_portal():
 
-    view = request.args.get("view")
+    locations_list = database.try_read_locations(5)
 
-    if view == "add":
-        return render_template("/admin/add.html", view = "add")
-
-    if view == "import":
-        return render_template("/admin/import.html", view = "import")
-
-    locations_list = database.try_read_locations(7)
-
-    return render_template("/admin/update.html", locations = locations_list, view = "update")
+    return render_template("/admin/single_page_admin.html", locations = locations_list, view = "update")
 
 @app.route("/locations/<location>", methods=["POST"])
 def modify_location(location):
