@@ -15,6 +15,22 @@ function getLocation(location) {
     })
 }
 
+function deleteLocation(locationName){
+    var modal = $('#exampleModalCenter');
+    $(modal).find("#modalDeleteMessage").text(`${locationName} will be deleted permanently.`);
+    modal.modal('show');
+}
+
+function toggleVisibility(element) {
+    
+    var icon = $(element).find("i");
+    if ($(icon).attr("class") == "bi bi-eye-fill"){
+        $(icon).attr("class", "bi bi-eye-slash-fill")
+    } else {
+        $(icon).attr("class", "bi bi-eye-fill")
+    }
+}
+
 function showFileBrowseDialog() {
     $("#fileInput").trigger("click");
 }
