@@ -1,3 +1,60 @@
+/* Global variable to hold the instance for the modal presently displayed */
+var currentModal;
+
+/* Modal helper functions */
+function modalShowLocationDelete(strLocationName) {
+
+    currentModal = $("#modalLocationDelete");
+    $(currentModal).find("#modalDeleteMessage").text(`${strLocationName} will be deleted permanently.`);
+    $(currentModal).find("#modalDeleteButton").text("Delete");
+    $(currentModal).find("#modalCancelButton").removeClass("disabled");
+    $(currentModal).find("#modalDeleteButton").attr("onclick", `modalExecuteLocationDelete('${strLocationName}')`);
+    $("#alertContainer").text("");
+    currentModal.modal("show");
+}
+
+function modalExecuteLocationDelete(strLocationName) {
+    $(currentModal).find("#modalDeleteButton").text("");
+    $(currentModal).find("#modalDeleteButton").append(`<div class="spinner-border text-light spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>`);
+    $(currentModal).find("#modalCancelButton").addClass("disabled");
+    var result = ajaxDeleteLocation(strLocationName);
+    currentModal.modal("hide");
+
+    console.log(result);
+
+    if (result == 200) {
+        showAlert("Location deleted successfully!", "success");
+    } else {
+        showAlert("Failed to delete location!", "danger");
+    }
+}
+
+/* Misc UI helper functions */
+function showAlert(message, type){
+    var innerHTML = [
+        `<div class="alert alert-${type} alert-dismissible m-3" role="alert">`,
+        `   <div>${message}</div>`,
+        '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+        '</div>'
+      ].join('')
+
+    $("#alertContainer").html(innerHTML);
+
+    setInterval(hideAlert, 2000);
+}
+
+function hideAlert() {
+    clearInterval();
+    $("#alertContainer").text("");
+}
+
+/* AJAX request functions */
+function ajaxDeleteLocation(strLocationName) {
+    /* Yes, synchronous requests are bad. This is just for testing.*/
+    return $.ajax({url: `/locations/${strLocationName}`, type: 'DELETE', async: false, timeout:100}).status;
+}
+
+
 function getLocation(location) {
     $.get(`/locations/${location}?format=json`, function(data, status){
         if (status != "success"){
@@ -15,10 +72,13 @@ function getLocation(location) {
     })
 }
 
-function deleteLocation(locationName){
-    var modal = $('#exampleModalCenter');
-    $(modal).find("#modalDeleteMessage").text(`${locationName} will be deleted permanently.`);
-    modal.modal('show');
+function requestLocationDelete(locationName){
+
+    $("#modalDeleteButton").text("");
+    $("#modalDeleteButton").append(`<div class="spinner-border text-light spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>`);
+    $("#modalCancelButton").addClass("disabled");
+
+    
 }
 
 function toggleVisibility(element) {

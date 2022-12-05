@@ -108,5 +108,12 @@ def modify_location(location):
 
     return "Success"
 
+@app.route("/locations/<location>", methods=["DELETE"])
+def delete_location(location):
+    database.delete_location(Location(location))
+    
+    # Temp value for testing
+    return "success"
+
 if __name__ == "__main__":
     app.run(debug=True)
