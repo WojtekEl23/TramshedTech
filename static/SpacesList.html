@@ -19,9 +19,10 @@
   </style>
   <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
   <header>
-    <label>Search for a specific location: <input id = 'search' type = 'text'> </label>
-    <button type = 'submit' onclick = "getSpaces(document.getElementById('search').value)">Search</button>
-    <button type = 'submit' onclick = "initMap(); getSpaces();">Reset</button>
+    <label>Search for locations near an area: <input id = 'search' type = 'text'> </label>
+    <button type = 'submit' onclick = "locationSearch(document.getElementById('search').value)">Search</button>
+    <button type = 'submit' onclick = "getSpaces();">Reset</button><br>
+    <label id = 'warning' style = "visibility: hidden">Please enter a location.</label>
   </header>
   <div id = 'map'></div>
   <main id = 'spaces'>
@@ -35,19 +36,12 @@
     var markers = [];
     var map;
     var infoWindow;
+    var geocoder;
 
-    const reader = new FileReader();
-    var fileText = ''
-    reader.addEventListener("load", () => {
-      fileText = reader.result;
-      fileUpload(fileText);
-    }, false);
-
-    function getSpaces(searchQuery= '') {
+    function getSpaces(searchQuery = '') {
       markers.forEach((marker) => {
         marker.setMap(null);
       });
-      positions = [];
       document.getElementById('spaces').innerHTML = "";
       params = 'query='+searchQuery;
       var xhttp = new XMLHttpRequest();
@@ -66,6 +60,7 @@
     }
 
     function assembleSpaceHTML(response){
+
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
@@ -75,27 +70,36 @@
         + "</li><li>Opening Hours: " + loadedSpace[6] + "</li><li>Booking Instructions: " + loadedSpace[7] + "</li> </ul>";
         geocodeMarker(loadedSpace[0],loadedSpace[1]);
       }
+      console.log(positions);
     }
 
     //following code sections adapted from the Google Maps JS API tutorials found in the JS API Documentation
     //https://developers.google.com/maps/documentation/javascript/tutorials
     function initMap(){
       map =  new google.maps.Map(document.getElementById('map'), {
-        center: {lat:51.5894617,lng:-2.9976626,},
-        zoom: 4, //zoomed out this far for demonstration purposes
+        center: {lat:54,lng:-2,},
+        zoom: 5, //zoomed out this far for demonstration purposes
       });
 
       infoWindow = new google.maps.InfoWindow();
       map.controls[google.maps.ControlPosition.TOP_CENTER].push(document.getElementById('locationSubmit'));
+      geocoder = new google.maps.Geocoder();
     }
 
     window.initMap = initMap;
 
     function geocodeMarker(name, address){ //creates markers for each location based on geocoding
-      const geocoder = new google.maps.Geocoder()
       geocoder.geocode({'address': address}, function(results, status){
+        var check = true;
         if (status == 'OK'){
-          positions.push([name, results[0].geometry.location]); //appends to the position array the name and coordinates of every location
+          for (item in positions) {
+            var checkPosition = positions[item];
+            if (checkPosition[0] == name) {check = false};
+          };
+          if (check){positions.push([name, results[0].geometry.location])};
+          //appends to the position array the name and coordinates of every location
+          //also ensures it only ever gets pushed in once
+
           var newMarker = new google.maps.Marker({
             map: map,
             position: results[0].geometry.location,
@@ -107,7 +111,6 @@
             infoWindow.close();
             infoWindow.setContent(newMarker.getTitle());
             infoWindow.open(newMarker.getMap(), newMarker);
-            map.setZoom(10);
             map.panTo(newMarker.getPosition());
           });
           markers.push(newMarker);
@@ -138,6 +141,7 @@
                 infoWindow.open(currentMarker.getMap(), currentMarker);
               });
               spacesDistance(pos);
+              markers.push(currentMarker);
             },
             () => {
               handleLocationError(true, infoWindow, map.getCenter());
@@ -146,7 +150,34 @@
         } else {
           handleLocationError(false, infoWindow, map.getCenter());
         }
+      }
 
+      function locationSearch(searchedAddress){
+        if (searchedAddress == ''){
+          document.getElementById('warning').style.visibility = 'visible';
+          return;
+        }
+        geocoder.geocode({'address': searchedAddress, 'region': 'GB'}, function(results, status){
+          if (status == 'OK'){
+            document.getElementById('warning').style.visibility = 'hidden';
+            var newMarker = new google.maps.Marker({
+              map: map,
+              position: results[0].geometry.location,
+              title: 'Searched Location',
+              optimized: false,
+            });
+            newMarker.addListener("click", () => {
+              infoWindow.close();
+              infoWindow.setContent(newMarker.getTitle());
+              infoWindow.open(newMarker.getMap(), newMarker);
+              map.panTo(newMarker.getPosition());
+            });
+            spacesDistance(results[0].geometry.location);
+            markers.push(newMarker);
+          } else {
+              alert('Geocode was not successful for the following reason: ' + status);
+          }
+        })
       }
 
       //Adapted code ends here
@@ -156,7 +187,7 @@
         });
         var nearSpaces = [];
         document.getElementById('spaces').innerHTML = "";
-        for (var position in positions){ //uses the position array to get the coordinates of every location#
+        for (var position in positions){ //uses the position array to get the coordinates of every location
           var checkPosition = positions[position];
           if (google.maps.geometry.spherical.computeDistanceBetween(userPos, checkPosition[1]) <= 350000){ //deliberately high value for now because otherwise there's just nothing in range
             geocodeRequestSend(checkPosition[0]);
@@ -164,7 +195,6 @@
             //almost definitely a better way of doing this but i can't think of it rn
           };
         };
-        positions = [];
     }
 
     function geocodeRequestSend(query){
