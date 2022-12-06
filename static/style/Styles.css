@@ -184,5 +184,18 @@ label {
     padding: 0px;
 }
 #alert-container{
-  height: 25px;
+  height: 55px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+#msg{
+  position:relative;
+}
+#close{
+  position: relative;
+}
+.carousel-inner > .carousel-item > img {
+  width: 500px;
+  height: 250px;
 }

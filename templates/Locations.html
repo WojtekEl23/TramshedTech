@@ -1,7 +1,7 @@
 {% extends "layout.html"%}{% block title %}{{location.name}}{% endblock%}
 {% block content %}
 <!--details from test server-->
-<div class = details-container>
+<div class = "details-container container-xxl">
   <h1 class="heading">{{location.name}}</h1>
   <p class= "details">{{location.description}}</p>
   <p class="details">{{location.phone}}</p>
@@ -9,7 +9,7 @@
   <p class="details">Opening Hours: {{location.opening_hours}}</p>
 </div>
 <!--book now collapse-->
-<div class="book-now-box">
+<div class="book-now-box container-xxl">
   <p>
     <a class="btn btn-primary bg-dark" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
       Book Now
@@ -23,8 +23,8 @@
   </div>
 </div>
 <!--carousel-->
-<div class="container">
-  <div class="col-sm  rounded ms-1 me-1 pt-3 pb-3">
+
+  <div class="col-sm  rounded ms-1 me-1 pt-3 pb-3 container container-xxl">
     <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
         <ol class="carousel-indicators">
             <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
@@ -48,7 +48,7 @@
         </a>
     </div>
   </div>
-</div>
+
 <!--flexbox of facilities at location-->
 <div class="main">
 		<div class="col-a col">

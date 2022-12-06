@@ -2,9 +2,13 @@
 Defines the logic behind our Flask server
 """
 import json
-from flask import Flask, request, Response, redirect, render_template, url_for, flash
+from flask import Flask, request, Response, redirect, render_template, url_for, flash, session
 from database.database import Location
 from database.database import Database
+from flask_login import LoginManager, UserMixin, login_required, login_user, logout_user, current_user
+from functools import wraps
+import gc
+
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "wuviuvbiuwb"
 
@@ -13,7 +17,6 @@ DATABASE = "database/data/database.db"
 
 database = Database(DATABASE)
 database.create_tables()
-
 
 @app.route("/", methods=['GET', 'POST'])
 def myRedirect():
@@ -100,14 +103,30 @@ def modify_location(location):
 
     return "Success"
 
-@app.route("/Login", methods=["POST", "GET"])
-def login_User():
-    if request.method == 'POST':
-        if database.try_read_user(request.form["username"], request.form["password"]) == False:
-            flash('Invalid Credentials. Please try again.', category="error")
+@app.route('/Login', methods=['GET', 'POST'])
+def login():
+    message = ''
+
+    if request.method == 'POST' and 'username' in request.form and 'password' in request.form:
+
+        username = request.form['username']
+        password = request.form['password']
+        account = database.try_read_user(username, password)
+
+        if account:
+
+            session['loggedin'] = True
+            session['username'] = username
+            session['password'] = password
+
+            return render_template("Admin/single_page_admin.html")
         else:
-            return redirect("/static/SpacesList.html")
-    return render_template("Login.html")
+
+            message = 'Incorrect username/password!'
+            print(message)
+            flash(message, category="error")
+
+    return render_template('Login.html', message=message)
 
 if __name__ == "__main__":
     app.run(debug=True)

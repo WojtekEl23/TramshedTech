@@ -4,9 +4,9 @@
 {% if messages %}
   {% for message in messages %}
   <div class="alert alert-danger alter-dismissable fade show" role="alert" id="alert-container">
-    <p>{{message[1]}}</p>
-      <button type="button" class="close" data-dismiss="alert">x
-      </button>
+    <div id="msg"><p>{{message[1]}}</p></div>
+      <div id="close"<button type="button" class="close" data-dismiss="alert">x
+      </button></div>
   </div>
   {% endfor %}
 {% endif %}
@@ -24,14 +24,14 @@
 
             <div class="col-lg-12 login-form">
                 <div class="col-lg-12 login-form">
-                    <form action="" method="post" onsubmit="returnValidate()">
+                    <form action="" method="post" onsubmit="return !!(validateForm() & returnValidate());" name="myForm">
                         <div class="form-group">
                             <label class="form-control-label" for="username">Username</label>
-                            <input type="text" class="form-control" name="username" value="{{request.form.username }}">
+                            <input type="text" autocomplete="off" class="form-control" name="username" value="{{request.form.username }}">
                         </div>
                         <div class="form-group">
                             <label class="form-control-label">Password</label>
-                            <input type="password" class="form-control" i name="password" value="{{request.form.password}}">
+                            <input type="password" autocomplete="off" class="form-control" i name="password" value="{{request.form.password}}">
                         </div>
 
                         <div class="col-lg-12 loginbttm">
@@ -47,6 +47,7 @@
         </div>
     </div>
     <script type="text/javascript">
+
       function returnValidate() {
         var xhr = new XMLHttpRequest();
         xhr.open("POST", '/Login', true);
@@ -64,5 +65,19 @@
         xhttp.send();
         return false
       }
+
+
+    function validateForm() {
+      let x = document.forms["myForm"]["username"].value;
+      let y = document.forms["myForm"]["password"].value;
+      if (x == "") {
+        alert("Field must be filled out");
+        return false;
+      }
+      if (y == "") {
+        alert("Field must be filled out");
+        return false;
+      }
+    }
     </script>
 {% endblock %}

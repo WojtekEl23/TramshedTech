@@ -20,11 +20,21 @@ class Location:
         self.opening_hours = None
         self.checkin_instructions = None
 
-class User:
+class User():
 
-    def __init__(self, username: str, password):
-        self.username = username
-        self.password = password
+    def __init__(self, username, password):
+         self.username = username
+         self.password = password
+         self.authenticated = False
+
+
+    def retrieveUsers():
+        con = sql.connect("database.db")
+        cur = con.cursor()
+        cur.execute("SELECT username, password FROM users")
+        users = cur.fetchall()
+        con.close()
+        return users
 
 class Database:
     """
