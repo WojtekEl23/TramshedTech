@@ -5,29 +5,76 @@ var currentModal;
 function modalShowLocationDelete(strLocationName) {
 
     currentModal = $("#modalLocationDelete");
-    $(currentModal).find("#modalDeleteMessage").text(`${strLocationName} will be deleted permanently.`);
-    $(currentModal).find("#modalDeleteButton").text("Delete");
-    $(currentModal).find("#modalCancelButton").removeClass("disabled");
-    $(currentModal).find("#modalDeleteButton").attr("onclick", `modalExecuteLocationDelete('${strLocationName}')`);
+    $(currentModal).find("#modalLocationDeleteMessage").text(`${strLocationName} will be deleted permanently.`);
+    /*$(currentModal).find("#modalLocationDeleteExecuteButton").text("Delete");*/
+    $(currentModal).find("#modalLocationDeleteCancelButton").removeClass("disabled");
+    $(currentModal).find("#modalLocationDeleteExecuteButton").removeClass("disabled");
+    $(currentModal).find("#modalLocationDeleteExecuteButton").attr("onclick", `modalExecuteLocationDelete('${strLocationName}')`);
     $("#alertContainer").text("");
     currentModal.modal("show");
 }
 
 function modalExecuteLocationDelete(strLocationName) {
-    $(currentModal).find("#modalDeleteButton").text("");
-    $(currentModal).find("#modalDeleteButton").append(`<div class="spinner-border text-light spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>`);
-    $(currentModal).find("#modalCancelButton").addClass("disabled");
+    /*$(currentModal).find("#modalLocationDeleteExecuteButton").text("");*/
+    /*$(currentModal).find("#modalLocationDeleteExecuteButton").append(`<div class="spinner-border text-light spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>`);*/
+    $(currentModal).find("#modalLocationDeleteCancelButton").addClass("disabled");
+    $(currentModal).find("#modalLocationDeleteExecuteButton").addClass("disabled");
     var result = ajaxDeleteLocation(strLocationName);
     currentModal.modal("hide");
-
-    console.log(result);
-
     if (result == 200) {
         showAlert("Location deleted successfully!", "success");
     } else {
         showAlert("Failed to delete location!", "danger");
     }
 }
+
+function modalExecuteDeleteAll() {
+    $(currentModal).find("#modalDeleteAllCancelButton").addClass("disabled");
+    $(currentModal).find("#modalDeleteAllExecuteButton").addClass("disabled");
+    var result = ajaxDeleteAll();
+    currentModal.modal("hide");
+    if (result == 200) {
+        showAlert("All locations deleted successfully!", "success");
+    } else {
+        showAlert("Failed to delete all locations!", "danger");
+    }
+}
+
+function modalShowDeleteAll() {
+    currentModal = $("#modalDeleteAll");
+    $(currentModal).find("#modalDeleteAllExecuteButton").removeClass("disabled");
+    $(currentModal).find("#modalDeleteAllCancelButton").removeClass("disabled");
+    currentModal.modal("show");
+}
+
+/*function modalShowConfirmUpload() {
+    var fileInputElement = $("#fileInput");
+
+    if ($(fileInputElement).prop("files").length <= 0) {
+        $(fileInputElement).addClass("is-invalid");
+        return;
+    }
+
+    var file = $(fileInputElement).prop("files")[0];
+
+    var fileType = file.name.split(".").at(-1).toLowerCase();
+    
+    if (fileType != "csv" && fileType != "json") {
+        $(fileInputElement).addClass("is-invalid");
+        console.log("is invalid");
+        return;
+    }
+
+    $(fileInputElement).removeClass("is-invalid");
+
+    readFileAsync(file, fileType);
+
+    currentModal = $("#modalConfirmUpload");
+    $(currentModal).find("#modalConfirmUploadEmptyMessage").hide();
+    $(currentModal).find("#modalConfirmUploadTable").hide();
+    currentModal.modal("show");
+}*/
+
 
 /* Misc UI helper functions */
 function showAlert(message, type){
@@ -43,6 +90,15 @@ function showAlert(message, type){
     setInterval(hideAlert, 2000);
 }
 
+function filterKeyUp(textbox) {
+    var value = textbox.value.toLowerCase();
+
+    $("#locationsTable tbody tr").filter(function() {
+        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+      });
+    
+}
+
 function hideAlert() {
     clearInterval();
     $("#alertContainer").text("");
@@ -54,102 +110,55 @@ function ajaxDeleteLocation(strLocationName) {
     return $.ajax({url: `/locations/${strLocationName}`, type: 'DELETE', async: false, timeout:100}).status;
 }
 
-
-function getLocation(location) {
-    $.get(`/locations/${location}?format=json`, function(data, status){
-        if (status != "success"){
-            return;
-        }
-
-        locations_json = JSON.parse(data);
-
-        $("#formWebsiteURL").val(locations_json["website"]);
-        $("#formEmailAddress").val(locations_json["email"]);
-        $("#formPhoneNumber").val(locations_json["phone_number"]);
-        $("#formOpeningHours").val(locations_json["opening_hours"]);
-        $("#formAddress").val(locations_json["address"]);
-        $("#formDescription").val(locations_json["description"]);
-    })
+function ajaxDeleteAll() {
+    /* Yes, synchronous requests are bad. This is just for testing.*/
+    return $.ajax({url: `/locations`, type: 'DELETE', async: false, timeout:100}).status;
 }
 
-function requestLocationDelete(locationName){
-
-    $("#modalDeleteButton").text("");
-    $("#modalDeleteButton").append(`<div class="spinner-border text-light spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>`);
-    $("#modalCancelButton").addClass("disabled");
-
-    
+function ajaxUploadFromFile(locationsData) {
+    /* Yes, synchronous requests are bad. This is just for testing.*/
+    return $.ajax({url: `/locations`, type: 'POST', async: false, timeout:100, data: locationsData, contentType: 'application/json'}).status;
 }
 
-function toggleVisibility(element) {
-    
-    var icon = $(element).find("i");
-    if ($(icon).attr("class") == "bi bi-eye-fill"){
-        $(icon).attr("class", "bi bi-eye-slash-fill")
-    } else {
-        $(icon).attr("class", "bi bi-eye-fill")
-    }
-}
+/* File upload functions */
+function parseFile() {
 
-function showFileBrowseDialog() {
-    $("#fileInput").trigger("click");
-}
+    var fileInputElement = $("#fileInput");
 
-function suppressDragEvent(event) {
-    event.stopPropagation();
-    event.preventDefault();
-}
-
-function dropEvent(event) {
-    event.stopPropagation();
-    event.preventDefault();
-    event.dataTransfer.dropEffect = "copy";
-    readFile(event.dataTransfer.files[0]);
-}
-
-function manualSubmissionEvent(event) {
-    readFile(event.target.files[0]);
-}
-
-function convertCSVToJSON(data) {
-    let result_dict_list = new Array();
-    let parsed_csv = data.csvToArray();
-    let keys = parsed_csv[0];
-    for (let i = 1; i < parsed_csv.length; i++) {
-        let dict = new Map();
-        for (let b = 0; b < parsed_csv[i].length; b++){
-            dict[keys[b]] = parsed_csv[i][b];
-        }
-        result_dict_list.push(dict);
+    if ($(fileInputElement).prop("files").length <= 0) {
+        $(fileInputElement).addClass("is-invalid");
+        return;
     }
 
-    return JSON.stringify(result_dict_list);
-}
+    var file = $(fileInputElement).prop("files")[0];
 
-function postJSON() {
-    $.ajax({
-        url: '/locations',
-        type: 'post',
-        contentType: 'application/json',
-        data: global_data,
-        processData: false,
-        success: function(response){
-            console.log("success");
-            var confirm = $("#confirm");
-            $(confirm).addClass("disabled");
-            $(confirm).text("Success");
-            $(confirm).removeClass("btn-primary");
-            $(confirm).addClass("btn-success");
-        }});
+    var fileType = file.name.split(".").at(-1).toLowerCase();
     
+    if (fileType != "csv" && fileType != "json") {
+        $(fileInputElement).addClass("is-invalid");
+        console.log("is invalid");
+        return;
+    }
+
+    $(fileInputElement).removeClass("is-invalid");
+
+    let reader = new FileReader();
+    reader.onload = function() {
+        data = reader.result;
+        if (fileType === "csv") {
+            data = convertCSVToJSON(data);
+        }
+        ajaxUploadFromFile(data);
+
+        showAlert("Data imported successfully!", "success")
+
+    }
+    reader.readAsText(file);
 }
 
-function processFile(data, fileType) {
+/*function validateFile(data, fileType) {
 
     let template = document.querySelector("#confirmationTableRow");
-    let tickSVG = document.querySelector("#confirmationTableTick");
-    let crossSVG = document.querySelector("#confirmationTableCross");
-    let unknownSVG = document.querySelector("#confirmationTableUnknown");
     const knownKeys = ["Name", "Address", "Main_Photo", "Additional_Photos", "Description", "Website", "Email", "Phone_Number", "Opening_Hours", "Checkin_Instructions"];
 
     if (fileType === "csv") {
@@ -157,7 +166,13 @@ function processFile(data, fileType) {
     }
 
     data_parsed = JSON.parse(data)
-    global_data = data;
+    
+    if (data_parsed.length <= 0) {
+        $("#modalConfirmUploadEmptyMessage").show();
+        return;
+    } else {
+        $("#modalConfirmUploadTable").show();
+    }
 
     var error = false;
     for (let i = 0; i < data_parsed.length; i++) {
@@ -165,7 +180,6 @@ function processFile(data, fileType) {
 
         let clone = template.content.cloneNode(true);
         $(clone).find("#confirmationTableRowName").text(location_element["Name"]);
-        $(clone).find("#confirmationTableRowAddress").text(location_element["Address"]);
 
         var escapedName = location_element["Name"].replace(/ /g,"_");
         $(clone).find("#target").attr("id", escapedName);
@@ -210,11 +224,47 @@ function processFile(data, fileType) {
         $("#confirm").removeClass("disabled");
     }
 
+}*/
+
+function toggleVisibility(element) {
+    
+    var icon = $(element).find("i");
+    if ($(icon).attr("class") == "bi bi-eye-fill"){
+        $(icon).attr("class", "bi bi-eye-slash-fill")
+    } else {
+        $(icon).attr("class", "bi bi-eye-fill")
+    }
 }
 
-function readFile(file) {
-    let fileType = file.name.split(".").at(-1);
-    let reader = new FileReader();
-    reader.onload = function() { processFile(reader.result, fileType); };
-    reader.readAsText(file);
+function convertCSVToJSON(data) {
+    let result_dict_list = new Array();
+    let parsed_csv = data.csvToArray();
+    let keys = parsed_csv[0];
+    for (let i = 1; i < parsed_csv.length; i++) {
+        let dict = new Map();
+        for (let b = 0; b < parsed_csv[i].length; b++){
+            dict[keys[b]] = parsed_csv[i][b];
+        }
+        result_dict_list.push(dict);
+    }
+
+    return JSON.stringify(result_dict_list);
+}
+
+function postJSON() {
+    $.ajax({
+        url: '/locations',
+        type: 'post',
+        contentType: 'application/json',
+        data: global_data,
+        processData: false,
+        success: function(response){
+            console.log("success");
+            var confirm = $("#confirm");
+            $(confirm).addClass("disabled");
+            $(confirm).text("Success");
+            $(confirm).removeClass("btn-primary");
+            $(confirm).addClass("btn-success");
+        }});
+    
 }

@@ -162,8 +162,14 @@ class Database:
         finally:
             return data
 
+    def delete_all_locations(self):
+        """
+        Still to implement
+        """
 
-
+        command = "DELETE FROM LOCATIONS;"
+        self.__cursor.execute(command)
+        self.__connection.commit()
 
     def update_location(self, location: Location):
         """

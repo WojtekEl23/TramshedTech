@@ -19,7 +19,6 @@ def myRedirect():
     return redirect("/static/SpacesList.html")
 
 #Route to accept bulk location uploads
-
 @app.route("/locations", methods=['POST', 'GET'])
 def MultipleLocationUpload():
     if request.method == 'POST':
@@ -107,6 +106,13 @@ def modify_location(location):
         print("Error")
 
     return "Success"
+
+@app.route("/locations", methods=["DELETE"])
+def delete_all_locations():
+    database.delete_all_locations()
+    
+    # Temp value for testing
+    return "success"
 
 @app.route("/locations/<location>", methods=["DELETE"])
 def delete_location(location):
