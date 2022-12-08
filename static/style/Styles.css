@@ -1,9 +1,12 @@
+body{
+  margin: 0px;
+}
 .container{
 width: 450px;
 height: 400px;
 position: absolute;
 top: 10%;
-right: -10px;
+right: 1px;
 }
 .heading{
   text-align: left;
@@ -27,23 +30,21 @@ right: -10px;
 .col {
 	margin: 25px 3px 5px 5px;
   padding-top: 5px;
-	border: 2px solid rgba(45,74,95,.9);
-	border-radius: 5px;
+	border-bottom: 2px solid rgba(45,74,95,.9);
 	background: rgba(255,255,255,.8);
 }
 .main{
   width: 50%;
   height: 40%;
   position: relative;
-  top: 90%;
-  left: 5px;
+  left: 10px;
+
 }
 #map-container{
-  height: 500px;
-  width: 500px;
+  height: 400px;
+  width: 400px;
   position: relative;
   float: right;
-  top: 100%;
 }
 .details-container{
   padding-bottom: 50px;
@@ -198,4 +199,22 @@ label {
 .carousel-inner > .carousel-item > img {
   width: 500px;
   height: 250px;
+}
+.facility-txt{
+  color: #838383;
+}
+.footer-container{
+  padding-top: 25px;
+}
+
+.map-flex{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.details-flex{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
