@@ -17,9 +17,10 @@ class Location:
         self.description = None
         self.website = None
         self.email = None
-        self.phone_number = None
-        self.opening_hours = None
-        self.checkin_instructions = None
+        self.phone = None
+        self.openinghours = None
+        self.instructions = None
+        self.visibility = None
 
     # https://pynative.com/make-python-class-json-serializable/
     def toJSON(self):
@@ -51,7 +52,7 @@ class Database:
         schema = """CREATE TABLE IF NOT EXISTS LOCATIONS
         (NAME TEXT PRIMARY KEY, ADDRESS TEXT, DESCRIPTION TEXT,
         WEBSITE TEXT, EMAIL TEXT, PHONE TEXT, OPENINGHOURS TEXT,
-        INSTRUCTIONS TEXT);"""
+        INSTRUCTIONS TEXT, VISIBILITY INTEGER);"""
 
         self.__cursor.execute(schema)
 
@@ -69,8 +70,8 @@ class Database:
         """
 
         command = """INSERT INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
-            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS)
-            VALUES (?,?,?,?,?,?,?,?)"""
+            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY)
+            VALUES (?,?,?,?,?,?,?,?,1)"""
 
         try:
             self.__cursor.execute(command, (location.name, location.address,
@@ -119,9 +120,10 @@ class Database:
             location.description = data[2]
             location.website = data[3]
             location.email = data[4]
-            location.phone_number = data[5]
-            location.opening_hours = data[6]
-            location.checkin_instructions = data[7]
+            location.phone = data[5]
+            location.openinghours = data[6]
+            location.instructions = data[7]
+            location.visibility = data[8]
 
         except IndexError:
 
@@ -135,9 +137,8 @@ class Database:
         return (True, location)
 
     def try_read_locations(self, maximum_records: int = -1) -> list[Location]:
-        command = "SELECT * FROM LOCATIONS"
-        if maximum_records >= 1:
-            command = command + f" LIMIT {maximum_records}"
+        
+        command = "SELECT * FROM LOCATIONS{limit};".format(limit=f" LIMIT {maximum_records}" if maximum_records >= 1 else "")
         self.__cursor.execute(command)
         data = self.__cursor.fetchall()
 
@@ -175,9 +176,18 @@ class Database:
         """
         Still to implement
         """
-        command = f"UPDATE LOCATIONS SET NAME = \"{location.name}\", ADDRESS = \"{location.address}\", DESCRIPTION = \"{location.description}\", WEBSITE = \"{location.website}\", EMAIL = \"{location.email}\", PHONE = \"{location.phone_number}\", OPENINGHOURS = \"{location.opening_hours}\", INSTRUCTIONS = \"{location.checkin_instructions}\" WHERE NAME=\"{location.name}\";"
+
+        attributes = [(attribute, value) for attribute, value in location.__dict__.items() if value != None]
+
+        command = "UPDATE LOCATIONS SET "
+        attributes_length = len(attributes)
+        for i in range(0, attributes_length):
+            command += "{value}=?{comma}".format(value=attributes[i][0], comma=", " if i<attributes_length-1 else "")
+        command += f" WHERE NAME='{location.name}';"
         print(command)
-        self.__cursor.execute(command)
+
+
+        self.__cursor.execute(command, [value[1] for value in attributes])
         self.__connection.commit()
 
     def delete_location(self, location: Location):
@@ -213,9 +223,9 @@ class Database:
             location.description = record[2]
             location.website = record[3]
             location.email = record[4]
-            location.phone_number = record[5]
-            location.opening_hours = record[6]
-            location.checkin_instructions = record[7]
+            location.phone = record[5]
+            location.openinghours = record[6]
+            location.instructions = record[7]
             return location
 
         except IndexError:

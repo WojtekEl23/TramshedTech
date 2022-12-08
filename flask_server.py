@@ -42,9 +42,9 @@ def MultipleLocationUpload():
                 location_obj.description = location_dict["Description"]
                 location_obj.website = location_dict["Website"]
                 location_obj.email = location_dict["Email"]
-                location_obj.phone_number = location_dict["Phone_Number"]
-                location_obj.opening_hours = location_dict["Opening_Hours"]
-                location_obj.checkin_instructions = location_dict["Checkin_Instructions"]
+                location_obj.phone = location_dict["Phone_Number"]
+                location_obj.openinghours = location_dict["Opening_Hours"]
+                location_obj.instructions = location_dict["Checkin_Instructions"]
 
                 locations_obj_list.append(location_obj)
 
@@ -87,7 +87,7 @@ def administrator_portal():
 
     locations_list = database.try_read_locations(5)
 
-    return render_template("/admin/single_page_admin.html", locations = locations_list, view = "update")
+    return render_template("/admin/single_page_admin.html", locations = locations_list)
 
 @app.route("/locations/<location>", methods=["POST"])
 def modify_location(location):
@@ -97,15 +97,24 @@ def modify_location(location):
         location_obj.address = user_input["Address"]
         location_obj.description = user_input["Description"]
         location_obj.website = user_input["Website"]
-        location_obj.phone_number = user_input["Phone_Number"]
-        location_obj.opening_hours = user_input["Opening_Hours"]
-        location_obj.checkin_instructions = user_input["Checkin_Instructions"]
+        location_obj.phone = user_input["Phone_Number"]
+        location_obj.email = user_input["Email"]
+        location_obj.openinghours = user_input["Opening_Hours"]
+        location_obj.instructions = user_input["Checkin_Instructions"]
         database.update_location(location_obj)
 
     except KeyError:
         print("Error")
 
     return "Success"
+
+@app.route("/locations/<location>/visibility", methods=["GET, POST"])
+def location_visibility(location):
+    if (request.method == "GET"):
+        location_obj = database.try_read_location(location)
+
+    elif (request.method == "POST"):
+        pass
 
 @app.route("/locations", methods=["DELETE"])
 def delete_all_locations():
