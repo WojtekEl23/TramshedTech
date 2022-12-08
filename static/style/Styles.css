@@ -1,11 +1,11 @@
 body{
-  margin: 0px;
+  margin: auto;
+  padding: 0;
 }
 .container{
 width: 450px;
 height: 400px;
-position: absolute;
-top: 10%;
+position: relative;
 right: 1px;
 }
 .heading{
@@ -38,7 +38,6 @@ right: 1px;
   height: 40%;
   position: relative;
   left: 10px;
-
 }
 #map-container{
   height: 400px;
@@ -48,10 +47,10 @@ right: 1px;
 }
 .details-container{
   padding-bottom: 50px;
-  width: 50%;
 }
 .book-now-box{
   padding-left: 50px;
+  width: auto;
 }
 .sep-container{
   border: 1px solid black;
@@ -197,14 +196,17 @@ label {
   position: relative;
 }
 .carousel-inner > .carousel-item > img {
-  width: 500px;
-  height: 250px;
+  max-width: 500px;
+  max-height: 250px;
+  min-width: 100px;
+  min-height: 50px;
 }
 .facility-txt{
   color: #838383;
 }
 .footer-container{
   padding-top: 25px;
+  overflow: hidden;
 }
 
 .map-flex{

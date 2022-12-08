@@ -1,7 +1,7 @@
 {% extends "layout.html"%}{% block title %}{{location.name}}{% endblock%}
 {% block content %}
 <!--details from test server-->
-<div class = "details-container container-xxl">
+<div class = "details-container">
   <h1 class="heading">{{location.name}}</h1>
   <p class= "details">{{location.description}}</p>
   <p class="details">{{location.phone}}</p>
@@ -24,7 +24,7 @@
 </div>
 <!--carousel-->
 
-  <div class="col-sm  rounded ms-1 me-1 pt-3 pb-3 container container-xxl">
+  <div class="col-sm  rounded ms-1 me-1 pt-3 pb-3 container">
     <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
         <ol class="carousel-indicators">
             <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
