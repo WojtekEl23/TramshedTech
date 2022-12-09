@@ -20,6 +20,22 @@ class Location:
         self.opening_hours = None
         self.checkin_instructions = None
 
+class User():
+
+    def __init__(self, username, password):
+         self.username = username
+         self.password = password
+         self.authenticated = False
+
+
+    def retrieveUsers():
+        con = sql.connect("database.db")
+        cur = con.cursor()
+        cur.execute("SELECT username, password FROM users")
+        users = cur.fetchall()
+        con.close()
+        return users
+
 class Database:
     """
     Exposes methods for standard database CRUD ops
@@ -53,6 +69,9 @@ class Database:
         schema = """CREATE TABLE IF NOT EXISTS PHOTOS (NAME TEXT, URL TEXT,
         FOREIGN KEY(NAME) REFERENCES LOCATIONS(NAME));"""
 
+        self.__cursor.execute(schema)
+        schema = """CREATE TABLE IF NOT EXISTS ADMIN
+        (USERNAME TEXT PRIMARY KEY, PASSWORD TEXT)"""
         self.__cursor.execute(schema)
         self.__connection.commit()
 
@@ -145,6 +164,18 @@ class Database:
         command = f"UPDATE LOCATIONS SET NAME = \"{location.name}\", ADDRESS = \"{location.address}\", DESCRIPTION = \"{location.description}\", WEBSITE = \"{location.website}\", EMAIL = \"{location.email}\", PHONE = \"{location.phone_number}\", OPENINGHOURS = \"{location.opening_hours}\", INSTRUCTIONS = \"{location.checkin_instructions}\" WHERE NAME=\"{location.name}\";"
         self.__cursor.execute(command)
         self.__connection.commit()
+
+    def try_read_user(self, username, password):
+        command = f"SELECT * FROM ADMIN WHERE USERNAME=\"{username}\" AND PASSWORD=\"{password}\";"
+        self.__cursor.execute(command)
+        data = self.__cursor.fetchone()
+
+        if data == None:
+            return False
+
+        return True
+
+
 
     def delete_location(self, location: Location):
         """
