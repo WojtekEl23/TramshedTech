@@ -1,0 +1,110 @@
+{% extends 'layout.html'%}{% block title %}Login{% endblock%}
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-danger alter-dismissable fade show" role="alert" id="alert-container">
+    <div id="msg"><p>{{message[1]}}</p></div>
+      <div id="close"<button type="button" class="close" data-dismiss="alert">x
+      </button></div>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endwith %}
+<div class="login-container">
+    <div class="row">
+        <div class="col-lg-3 col-md-2"></div>
+        <div class="col-lg-6 col-md-8 login-box">
+            <div class="col-lg-12 login-key">
+                <i class="fa fa-key" aria-hidden="true"></i>
+            </div>
+            <div class="col-lg-12 login-title">
+                Admin Login
+            </div>
+
+            <div class="col-lg-12 login-form">
+                <div class="col-lg-12 login-form">
+                    <form action="" method="post" onsubmit="return !!(validate(e) & returnValidate());" name="myForm">
+                        <div class="form-group">
+                            <label class="form-control-label" for="username">Username</label>
+                            <input type="text" autocomplete="off" class="form-control" name="username" value="{{request.form.username }}" id="username">
+                            <!--
+                            <span role="alert" id="usernameError" aria-hidden="true">
+                              Please enter a valid username
+                            </span>
+                            -->
+                        </div>
+                        <div class="form-group">
+                            <label class="form-control-label">Password</label>
+                            <input type="password" autocomplete="off" class="form-control" i name="password" value="{{request.form.password}}">
+                        </div>
+                        <div class="col-lg-12 loginbttm">
+                            <div class="col-lg-6 login-btm login-text">
+                            </div>
+                            <div class="col-lg-6 login-btm login-button">
+                                <button type="submit" class="btn btn-outline-primary" id="submit">LOGIN</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+
+      function returnValidate() {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", '/Login', true);
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhr. onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+              var flash = xhr.responseText;
+              document.getElementById("flash_container").innerHTML = flash;
+            } else {
+              console.error(xhr.statusText);
+            }
+          }
+        };
+        xhttp.send();
+        return false
+      }
+
+/*
+    function validateForm() {
+      let x = document.forms["myForm"]["username"].value;
+      let y = document.forms["myForm"]["password"].value;
+      if (x == "") {
+        alert("Field must be filled out");
+        return false;
+      }
+      if (y == "") {
+        alert("Field must be filled out");
+        return false;
+      }
+    }
+    */
+
+/*
+    const submit = document.getElementById("submit");
+
+    submit.addEventListener("click", validate);
+
+    function validate(e) {
+      e.preventDefault();
+
+      const userNameField = document.getElementById("username");
+      let valid = true;
+
+      if (!userNameField.value) {
+        const usernameError = document.getElementById("usernameError");
+        usernameError.classList.add("visible");
+        userNameField.classList.add("invalid");
+        usernameError.setAttribute("aria-hidden", false);
+        usernameError.setAttribute("aria-invalid", true);
+      }
+      return valid;
+    }
+*/
+    </script>
+{% endblock %}
