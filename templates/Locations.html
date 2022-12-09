@@ -6,7 +6,7 @@
   <p class= "details">{{location.description}}</p>
   <p class="details">{{location.phone}}</p>
   <p class="details">{{location.address}}</p>
-  <p class="details">Opening Hours: {{location.opening_hours}}</p>
+  <p class="details">Opening Hours: {{location.openinghours}}</p>
 </div>
 <!--book now collapse-->
 <div class="book-now-box container-xxl">
@@ -18,7 +18,7 @@
   <div class="collapse" id="collapseExample">
     <div class="card card-body">
       <h4>Booking instructions</h4>
-      <p><a href="mailto:contact@tramshedtech.co.uk?subject=Booking%20for%20{{location.name}}">{{location.checkin_instructions}}<a/></p>
+      <p><a href="mailto:contact@tramshedtech.co.uk?subject=Booking%20for%20{{location.name}}">{{location.instructions}}<a/></p>
     </div>
   </div>
 </div>
@@ -34,7 +34,7 @@
         <div class="carousel-inner">
           {% for key in location.photos %}
           <div class="carousel-item {% if loop.index == 1 %}active{% endif %}">
-            <img class="d-block w-100" src="{{location.photos[loop.index-1]}}" alt="">
+            <img class="d-block w-100 img-fluid" src="{{location.photos[loop.index-1]}}" alt="">
           </div>
           {% endfor %}
         </div>

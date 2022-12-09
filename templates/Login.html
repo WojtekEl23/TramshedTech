@@ -24,11 +24,15 @@
 
             <div class="col-lg-12 login-form">
                 <div class="col-lg-12 login-form">
-                    <form action="" method="post" onsubmit="return !!(validateForm() & returnValidate());" name="myForm">
+                    <form action="" method="post" onsubmit="return !!(validate(e) & returnValidate());" name="myForm">
                         <div class="form-group">
                             <label class="form-control-label" for="username">Username</label>
-                            <input type="text" autocomplete="off" class="form-control" name="username" value="{{request.form.username }}">
-                            <div class="invalid-tooltip">Please choose a username</div>
+                            <input type="text" autocomplete="off" class="form-control" name="username" value="{{request.form.username }}" id="username">
+                            <!--
+                            <span role="alert" id="usernameError" aria-hidden="true">
+                              Please enter a valid username
+                            </span>
+                            -->
                         </div>
                         <div class="form-group">
                             <label class="form-control-label">Password</label>
@@ -38,7 +42,7 @@
                             <div class="col-lg-6 login-btm login-text">
                             </div>
                             <div class="col-lg-6 login-btm login-button">
-                                <button type="submit" class="btn btn-outline-primary">LOGIN</button>
+                                <button type="submit" class="btn btn-outline-primary" id="submit">LOGIN</button>
                             </div>
                         </div>
                     </form>
@@ -66,7 +70,7 @@
         return false
       }
 
-
+/*
     function validateForm() {
       let x = document.forms["myForm"]["username"].value;
       let y = document.forms["myForm"]["password"].value;
@@ -79,5 +83,28 @@
         return false;
       }
     }
+    */
+
+/*
+    const submit = document.getElementById("submit");
+
+    submit.addEventListener("click", validate);
+
+    function validate(e) {
+      e.preventDefault();
+
+      const userNameField = document.getElementById("username");
+      let valid = true;
+
+      if (!userNameField.value) {
+        const usernameError = document.getElementById("usernameError");
+        usernameError.classList.add("visible");
+        userNameField.classList.add("invalid");
+        usernameError.setAttribute("aria-hidden", false);
+        usernameError.setAttribute("aria-invalid", true);
+      }
+      return valid;
+    }
+*/
     </script>
 {% endblock %}

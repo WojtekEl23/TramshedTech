@@ -3,11 +3,14 @@ body{
   padding: 0;
 }
 .container{
-width: 450px;
-height: 400px;
+max-width: 40%;
+max-height: 20%;
+min-width: 20%;
+min-height: 5%;
 position: relative;
 right: 1px;
 }
+
 .heading{
   text-align: left;
   padding: 25px 0 15px 50px;
@@ -168,6 +171,10 @@ label {
     float: right;
 }
 
+.login-container{
+  overflow: hidden;
+}
+
 .login-button {
     padding-right: 0px;
     text-align: right;
@@ -196,10 +203,8 @@ label {
   position: relative;
 }
 .carousel-inner > .carousel-item > img {
-  max-width: 500px;
-  max-height: 250px;
-  min-width: 100px;
-  min-height: 50px;
+  width: 500px;
+  height: 250px;
 }
 .facility-txt{
   color: #838383;
@@ -219,4 +224,16 @@ label {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+}
+#nameError {
+  display: none;
+  font-size: 0.8em;
+}
+
+#nameError.visible {
+  display: block;
+}
+
+input.invalid {
+  border-color: red;
 }
