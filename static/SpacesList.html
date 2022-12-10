@@ -11,27 +11,23 @@
   <title>Co-working Spaces</title>
 </head>
 <body onload="getSpaces()">
-  <style>
-    * {
-      padding: 0px;
-      margin: 0px;
-    }
-  </style>
+
   <nav class="navbar navbar-light bg-light">
     <a class="navbar-brand" href="/">
       <img src="images/Tramshed-Logo-Main-Black.png" width="100" height="30" alt="logo"></a>
   </nav>
-  <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
+  <h2 class = 'explanationText'>Find a basic overview of our spaces here; click through to find more details on a specific one.</h2>
   <header>
-    <label>Search for locations near an area: <input id = 'search' type = 'text'> </label>
+    <label class = 'explanationText'>Search for locations near an area: <input id = 'search' type = 'text'> </label>
     <button type = 'submit' onclick = "locationSearch(document.getElementById('search').value)">Search</button>
-    <button type = 'submit' onclick = "getSpaces();">Reset</button><br>
-    <label id = 'warning' style = "visibility: hidden">Please enter a location.</label>
+    <button type = 'submit' onclick = "hardReset();">Reset</button><br>
+    <label id = 'warning' class = 'explanationText' style = "display: none;">Please enter a location.</label>
   </header>
-  <div id = 'map'></div>
-  <main id = 'spaces'>
-
-  </main>
+  <main id = 'mapAndItems'>
+    <div id = 'map'></div>
+    <section id = 'spaces' class= 'spaces'>
+    </section>
+  <main>
   <button id = 'locationSubmit' onclick = 'locationSubmission()'>Submit current location</button>
 
   <script>
@@ -46,7 +42,6 @@
       markers.forEach((marker) => {
         marker.setMap(null);
       });
-      document.getElementById('spaces').innerHTML = "";
       params = 'query='+searchQuery;
       var xhttp = new XMLHttpRequest();
       xhttp.open('POST', '/locations/search',true)
@@ -54,7 +49,7 @@
       xhttp.onreadystatechange = function(){
         if (xhttp.readyState === 4) {
           if (xhttp.status === 200) {
-            assembleSpaceHTML(xhttp.responseText);
+            document.getElementById('spaces').innerHTML = assembleSpaceHTML(xhttp.responseText);
           } else {
             console.error(xhttp.statusText);
           }
@@ -64,17 +59,16 @@
     }
 
     function assembleSpaceHTML(response){
-
+      spacesHTML = "";
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
-        document.getElementById('spaces').innerHTML += "<ul class = \"sep-container\">" + "<li>" + "<a target = \"_blank\" href=\"/locations/" + loadedSpace[0] + "\">"
-        + loadedSpace[0]+ "</a></li><li>Address: " + loadedSpace[1] + "</li><li>Website: <a target = \"_blank\" href =" + loadedSpace[3] +
-        ">"+ loadedSpace[3] + "</a></li><li>Email: "+ loadedSpace[4] + "</li><li>Phone: " + loadedSpace[5]
-        + "</li><li>Opening Hours: " + loadedSpace[6] + "</li><li>Booking Instructions: " + loadedSpace[7] + "</li> </ul>";
+        spacesHTML += "<ul class = \"sep-container\" id = \""+ loadedSpace[0] +"\">" + "<li>" + "<a class = 'spaceName' target = \"_blank\" href=\"/locations/"
+        + loadedSpace[0] + "\">" + loadedSpace[0]+ "</a></li><li>Address: " + loadedSpace[1] + "</li><li>Website: <a target = \"_blank\" href ="
+        + loadedSpace[3] + ">"+ loadedSpace[3] + "</a></li><li>Opening Hours: " + loadedSpace[6] +"</li> </ul>";
         geocodeMarker(loadedSpace[0],loadedSpace[1]);
       }
-      console.log(positions);
+      return spacesHTML;
     }
 
     //following code sections adapted from the Google Maps JS API tutorials found in the JS API Documentation
@@ -96,13 +90,8 @@
       geocoder.geocode({'address': address}, function(results, status){
         var check = true;
         if (status == 'OK'){
-          for (item in positions) {
-            var checkPosition = positions[item];
-            if (checkPosition[0] == name) {check = false};
-          };
-          if (check){positions.push([name, results[0].geometry.location])};
+          positions.push([name, results[0].geometry.location]);
           //appends to the position array the name and coordinates of every location
-          //also ensures it only ever gets pushed in once
 
           var newMarker = new google.maps.Marker({
             map: map,
@@ -158,12 +147,12 @@
 
       function locationSearch(searchedAddress){
         if (searchedAddress == ''){
-          document.getElementById('warning').style.visibility = 'visible';
+          document.getElementById('warning').style.display = 'inline';
           return;
         }
         geocoder.geocode({'address': searchedAddress, 'region': 'GB'}, function(results, status){
           if (status == 'OK'){
-            document.getElementById('warning').style.visibility = 'hidden';
+            document.getElementById('warning').style.display = 'none';
             var newMarker = new google.maps.Marker({
               map: map,
               position: results[0].geometry.location,
@@ -190,34 +179,41 @@
           marker.setMap(null);
         });
         var nearSpaces = [];
-        document.getElementById('spaces').innerHTML = "";
         for (var position in positions){ //uses the position array to get the coordinates of every location
           var checkPosition = positions[position];
+          document.getElementById(checkPosition[0]).style.display = 'none';
+          //display: none is used so screenreaders do not read the information when they should not
           if (google.maps.geometry.spherical.computeDistanceBetween(userPos, checkPosition[1]) <= 350000){ //deliberately high value for now because otherwise there's just nothing in range
-            geocodeRequestSend(checkPosition[0]);
-            //need to send them in a separate function or the requests overwrite each other
-            //almost definitely a better way of doing this but i can't think of it rn
+            markers.forEach((marker) => {
+              if (marker.getTitle() == checkPosition[0]){
+                marker.setMap(map);
+                document.getElementById(checkPosition[0]).style.display = 'block';
+              }
+            });
           };
         };
     }
 
-    function geocodeRequestSend(query){
-      params = 'query='+query; //searches for the location associated with the coordinates
-      var xhttp = new XMLHttpRequest();
-      xhttp.open('POST', '/locations/search',true) //uses the search function to return the locations
-      xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-      xhttp.onreadystatechange = function(){
-        if (xhttp.readyState === 4) {
-          if (xhttp.status === 200) {
-            assembleSpaceHTML(xhttp.responseText); //creates a list of locations that are within 5km
-          } else {
-            console.error(xhttp.statusText);
-          }
+    function hardReset(){
+      markers.forEach((marker) => {
+        if (marker.getTitle() == 'Searched Location' || marker.getTitle() == 'Current Location'){
+          marker.setMap(null);
+          markers.pop(marker);
+        } else {
+          marker.setMap(map);
         }
+      });
+      const spaces = document.getElementsByClassName('sep-container');
+      for (var space in spaces){
+        loadedSpace = spaces[space];
+        if (!(loadedSpace.id == undefined)){
+          loadedSpace.style.display = 'block';
+        };
       };
-      xhttp.send(params);
+      document.getElementById('search').value = '';
+      document.getElementById('warning').style.display = 'none';
     }
-
+    //separate function to reset everything; means getSpaces and all associated functions only ever run once
 
   </script>
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAS6MPQH30Ad4IiDaA-iHAtr6vgS552psE&callback=initMap&libraries=geometry">
