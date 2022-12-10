@@ -104,6 +104,12 @@ function hideAlert() {
     $("#alertContainer").text("");
 }
 
+function appendLocationsRow(location) {
+    let template = document.querySelector("#existingLocationsRow");
+    let clone = template.content.cloneNode(true);
+    $(clone).find("#existingLocationsRowName").text(location["name"]);
+}
+
 /* AJAX request functions */
 function ajaxDeleteLocation(strLocationName) {
     /* Yes, synchronous requests are bad. This is just for testing.*/
@@ -118,6 +124,16 @@ function ajaxDeleteAll() {
 function ajaxUploadFromFile(locationsData) {
     /* Yes, synchronous requests are bad. This is just for testing.*/
     return $.ajax({url: `/locations`, type: 'POST', async: false, timeout:100, data: locationsData, contentType: 'application/json'}).status;
+}
+
+function ajaxToggleLocationVisibility(location, visibility) {
+    json_data = JSON.stringify({"visibility":visibility});
+    return $.ajax({url: `/locations/${location}/visibility`, type: 'POST', async: false, timeout:100, data: json_data, contentType: 'application/json'}).status
+}
+
+function ajaxGetLocations(resultsLimit) {
+
+    
 }
 
 /* File upload functions */
@@ -226,13 +242,15 @@ function parseFile() {
 
 }*/
 
-function toggleVisibility(element) {
+function toggleVisibility(element, location) {
     
     var icon = $(element).find("i");
     if ($(icon).attr("class") == "bi bi-eye-fill"){
-        $(icon).attr("class", "bi bi-eye-slash-fill")
+        ajaxToggleLocationVisibility(location, false);
+        $(icon).attr("class", "bi bi-eye-slash-fill");
     } else {
-        $(icon).attr("class", "bi bi-eye-fill")
+        ajaxToggleLocationVisibility(location, true);
+        $(icon).attr("class", "bi bi-eye-fill");
     }
 }
 

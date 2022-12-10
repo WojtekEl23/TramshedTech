@@ -139,10 +139,14 @@
                 <tbody>
                   {% for location in locations %}
                   <tr>
-                    <td class="align-middle">{{location.name}}</td>
+                    <td class="align-middle" id="existingLocationsRowName">{{location.name}}</td>
                     <td class="text-center align-middle">
-                      <button type="button" class="btn" onclick="toggleVisibility(this)">
+                      <button type="button" class="btn" id="existingLocationsRowVisibility" onclick="toggleVisibility(this, '{{location.name}}')">
+                        {% if location.visibility == True %}
                         <i class="bi bi-eye-fill"></i>
+                        {% else %}
+                        <i class="bi bi-eye-slash-fill"></i>
+                        {% endif %}
                       </button>
                     </td>
                     <td class="text-center align-middle">
@@ -151,19 +155,37 @@
                       </button>
                     </td>
                     <td class="text-center align-middle">
-                      <button type="button" class="btn btn-danger" onclick="modalShowLocationDelete('{{location.name}}')">
+                      <button type="button" class="btn btn-danger" id="existingLocationsRowDelete" onclick="modalShowLocationDelete('{{location.name}}')">
                         <i class="bi bi-trash-fill"></i>
                       </button>
                     </td>
                   </tr>
                   {% endfor %}
                 </tbody>
+                <template id="existingLocationsRow">
+                  <tr>
+                    <td class="align-middle" id="existingLocationsRowName"></td>
+                    <td class="text-center align-middle">
+                      <button type="button" class="btn" id="existingLocationsRowVisibility"></button>
+                    </td>
+                    <td class="text-center align-middle">
+                      <button type="button" class="btn">
+                        <i class="bi bi-pencil-fill"></i>
+                      </button>
+                    </td>
+                    <td class="text-center align-middle">
+                      <button type="button" class="btn btn-danger" id="existingLocationsRowDelete">
+                        <i class="bi bi-trash-fill"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </template>
               </table>
               <div class="d-flex flex-row justify-content-center">
                 <nav aria-label="Page navigation example">
                   <ul class="pagination m-0">
                     <li class="page-item"><a class="page-link disabled" href="#">Previous</a></li>
-                    <li class="page-item"><a class="page-link active" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link active" href="#" onclick="appendLocationsRow()">1</a></li>
                     <li class="page-item"><a class="page-link disabled" href="#">Next</a></li>
                   </ul>
                 </nav>
