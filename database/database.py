@@ -24,7 +24,7 @@ class Location:
 
     # https://pynative.com/make-python-class-json-serializable/
     def toJSON(self):
-        return json.dumps(self, default=lambda o: o.__dict__)
+        return json.dumps(self.__dict__)
 
 class Database:
     """
@@ -76,8 +76,8 @@ class Database:
         try:
             self.__cursor.execute(command, (location.name, location.address,
             location.description, location.website, location.email,
-            location.phone_number, location.opening_hours,
-            location.checkin_instructions))
+            location.phone, location.openinghours,
+            location.instructions))
 
             for url in location.photos:
                 command = "INSERT INTO PHOTOS(NAME, URL) VALUES (?,?);"
@@ -114,31 +114,22 @@ class Database:
         if data is None:
             return (False, None)
 
-        try:
-            location = Location(data[0])
-            location.address = data[1]
-            location.description = data[2]
-            location.website = data[3]
-            location.email = data[4]
-            location.phone = data[5]
-            location.openinghours = data[6]
-            location.instructions = data[7]
-            location.visibility = data[8]
-
-        except IndexError:
-
-            # If a value is missing in the DB, return nothing
-            return (False, None)
-
+        location = self.parse_sql_tuple(data)
         command = "SELECT URL FROM PHOTOS WHERE NAME=?;"
         self.__cursor.execute(command, [name])
         data = self.__cursor.fetchall()
         location.photos = [url[0] for url in data]
         return (True, location)
 
-    def try_read_locations(self, maximum_records: int = -1) -> list[Location]:
+    def try_read_locations(self, offset_index: int = -1, record_limit: int = -1) -> list[Location]:
+        """
+        Returns the specified number of records (unlimited by default) from the
+        given index (0 by default).
+        """
+
+        # If value is -1, SQLite ignores it and the limitations aren't enforced
+        command = f"SELECT * FROM LOCATIONS LIMIT {record_limit} OFFSET {offset_index};"
         
-        command = "SELECT * FROM LOCATIONS{limit};".format(limit=f" LIMIT {maximum_records}" if maximum_records >= 1 else "")
         self.__cursor.execute(command)
         data = self.__cursor.fetchall()
 
@@ -176,7 +167,6 @@ class Database:
         """
         Still to implement
         """
-
         attributes = [(attribute, value) for attribute, value in location.__dict__.items() if value != None]
 
         command = "UPDATE LOCATIONS SET "
@@ -184,9 +174,6 @@ class Database:
         for i in range(0, attributes_length):
             command += "{value}=?{comma}".format(value=attributes[i][0], comma=", " if i<attributes_length-1 else "")
         command += f" WHERE NAME='{location.name}';"
-        print(command)
-
-
         self.__cursor.execute(command, [value[1] for value in attributes])
         self.__connection.commit()
 
@@ -208,15 +195,11 @@ class Database:
             self.__connection.rollback()
             raise
 
-    def close(self):
-        """
-        Closes the SQLite database connection
-        """
-
-        self.__connection.close()
-
-    # Private helper methods
     def parse_sql_tuple(self, record: tuple) -> Location:
+        """
+        Parses a tuple returned by SQLite, placing result in a Location object
+        """
+
         try:
             location = Location(record[0])
             location.address = record[1]
@@ -226,9 +209,17 @@ class Database:
             location.phone = record[5]
             location.openinghours = record[6]
             location.instructions = record[7]
+            location.visibility = True if record[8] == 1 else False
             return location
 
         except IndexError:
 
             # If a value is missing in the DB, return nothing
             return None
+
+    def close(self):
+        """
+        Closes the SQLite database connection
+        """
+
+        self.__connection.close()
