@@ -2,6 +2,7 @@
 Defines the logic behind our Flask server
 """
 import json
+import math
 from flask import Flask, request, Response, redirect, render_template
 from database.database import Location
 from database.database import Database
@@ -100,9 +101,12 @@ def read_location(location):
 @app.route("/admin", methods=["GET"])
 def administrator_portal():
 
-    locations_list = database.try_read_locations(5)
+    locations_list = database.try_read_locations(0, 5)
 
-    return render_template("/admin/single_page_admin.html", locations = locations_list)
+    pages_count = math.ceil(database.count_locations()/5)
+    print(pages_count)
+
+    return render_template("/admin/single_page_admin.html", locations = locations_list, pages = pages_count)
 
 @app.route("/locations/<location>", methods=["POST"])
 def modify_location(location):

@@ -186,7 +186,10 @@
                   <ul class="pagination m-0">
                     <li class="page-item"><a class="page-link disabled" href="#">Previous</a></li>
                     <li class="page-item"><a class="page-link active" href="#" onclick="appendLocationsRow()">1</a></li>
-                    <li class="page-item"><a class="page-link disabled" href="#">Next</a></li>
+                    {% for i in range(1, pages) %}
+                    <li class="page-item"><a class="page-link" href="/locations?offset={{i*5}}">{{i+1}}</a></li>
+                    {% endfor %}
+                    <li class="page-item"><a class="page-link" href="/locations?limit=5&offset=5">Next</a></li>
                   </ul>
                 </nav>
             </div>

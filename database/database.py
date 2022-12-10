@@ -121,6 +121,13 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
+    def count_locations(self):
+        
+        command = "SELECT COUNT(*) FROM LOCATIONS;"
+        self.__cursor.execute(command)
+        data = self.__cursor.fetchone()
+        return data[0]
+
     def try_read_locations(self, offset_index: int = -1, record_limit: int = -1) -> list[Location]:
         """
         Returns the specified number of records (unlimited by default) from the
