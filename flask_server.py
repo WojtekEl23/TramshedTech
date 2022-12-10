@@ -129,5 +129,15 @@ def login():
 
     return render_template('Login.html', message=message)
 
+@app.route('/Browse', methods=["GET"])
+def Browse():
+    #if request.method == "GET":
+    #found, location_obj = database.try_read_location(location)
+    #if found == False:
+    #return "not found"
+
+
+    return render_template("EveryLocation.html")
+
 if __name__ == "__main__":
     app.run(debug=True)
