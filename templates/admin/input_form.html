@@ -1,0 +1,151 @@
+<form class="container-sm">
+
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Basic details</h5>
+                    <div>
+                        <label for="formWebsiteURL" class="mb-1">Name</label>
+                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="Example Ltd">
+                    </div>
+                    <div class="mt-2">
+                        <label for="formWebsiteURL" class="mb-1">Website address</label>
+                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="https://example.com">
+                    </div>
+                    <div class="container-flex row mt-2">
+                        <div class="col">
+                            <label for="datetimepicker1Input" class="form-label mb-1">Opening time</label>
+                            <div class="input-group" id="timePickerOpening" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="datetimepicker1Input" type="text" class="form-control" data-td-target="#datetimepicker1"/>
+                                <span class="input-group-text" data-td-target="#datetimepicker1" data-td-toggle="datetimepicker">
+                                    <i class="bi bi-clock-fill"></i>
+                                </span>
+                                <script type="text/javascript">
+                                    const picker = new tempusDominus.TempusDominus(document.getElementById('timePickerOpening'), { display: {icons:{type:"icons", up:"bi bi-arrow-up", down:"bi bi-arrow-down"}, viewMode: 'clock', components: {decades: false, year: false, month: false, date: false, hours: true, minutes: true, seconds: false,},},});
+                                </script>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <label for="datetimepicker1Input" class="form-label mb-1">Closing time</label>
+                            <div class="input-group" id="timePickerClosing" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="datetimepicker1Input" type="text" class="form-control" data-td-target="#datetimepicker1"/>
+                                <span class="input-group-text" data-td-target="#datetimepicker1" data-td-toggle="datetimepicker">
+                                    <i class="bi bi-clock-fill"></i>
+                                </span>
+                                <script type="text/javascript">
+                                    const picker2 = new tempusDominus.TempusDominus(document.getElementById('timePickerClosing'), { display: {icons:{type:"icons", up:"bi bi-arrow-up", down:"bi bi-arrow-down"}, viewMode: 'clock', components: {decades: false, year: false, month: false, date: false, hours: true, minutes: true, seconds: false,},},});
+                                </script>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <label for="formWebsiteURL" class="mb-1">Email address</label>
+                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="contact@example.com">
+                    </div>
+                    <div class="mt-2">
+                        <label for="formWebsiteURL" class="mb-1">Phone number</label>
+                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="+447776340000">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Address</h5>
+                    <div>
+                        <label for="formWebsiteURL" class="mb-1">Postcode</label>
+                        <input type="email" class="form-control" id="formWebsiteURL">
+                    </div>
+                    <div class="mt-2">
+                        <label for="formWebsiteURL" class="mb-1">Address Line 1 (or company name)</label>
+                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="">
+                    </div>
+                    <div class="mt-2">
+                        <label for="formWebsiteURL" class="mb-1">Address Line 2 (optional)</label>
+                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="">
+                    </div>
+                    <div class="mt-2">
+                        <label for="formWebsiteURL" class="mb-1">Town/City</label>
+                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="">
+                    </div>
+                    <div class="mt-2">
+                        <label for="formWebsiteURL" class="mb-1">Country</label>
+                        <select class="form-select">
+                            <option>United Kingdom</option>
+                            <option>France</option>
+                            <option>Germany</option>
+                            <option>Republic of Ireland</option>
+                          </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Further details</h5>
+                    <div>
+                        <label for="formWebsiteURL" class="mb-1">Description</label>
+                        <textarea type="email" class="form-control" id="formWebsiteURL" placeholder="We are a modern co-working space situated within London." style="resize: none;"></textarea>
+                    </div>
+                    <div class="container mt-3">
+                        <div class="row">
+                            <div class="col d-flex justify-content-center">
+                                <div class="card" style="width: 18rem;">
+                                    <svg class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                        <rect width="100%" height="100%" fill="#868e96"></rect>
+                                    </svg>
+                                    <div class="card-body">
+                                        <label for="formWebsiteURL" class="mb-1">Image URL</label>
+                                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="https://example.com/image.png">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col d-flex justify-content-center">
+                                <div class="card" style="width: 18rem;">
+                                    <svg class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                        <rect width="100%" height="100%" fill="#868e96"></rect>
+                                    </svg>
+                                    <div class="card-body">
+                                        <label for="formWebsiteURL" class="mb-1">Image URL</label>
+                                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="https://example.com/image.png">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col d-flex justify-content-center">
+                                <div class="card" style="width: 18rem;">
+                                    <svg class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+                                        <rect width="100%" height="100%" fill="#868e96"></rect>
+                                    </svg>
+                                    <div class="card-body">
+                                        <label for="formWebsiteURL" class="mb-1">Image URL</label>
+                                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="https://example.com/image.png">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col">
+            <div class="card">
+                <div class="card-body container">
+                    <div class="row">
+                        <div class="col d-flex justify-content-end">
+                            <button class="btn btn-secondary me-2">Cancel</button>
+                            <button class="btn btn-primary">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

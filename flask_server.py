@@ -23,7 +23,6 @@ def myRedirect():
     return redirect("/static/SpacesList.html")
 
 #Route to accept bulk location uploads
-
 @app.route("/locations", methods=['POST', 'GET'])
 def MultipleLocationUpload():
 # Flask parses the JSON for us, returning HTTP 400 if invalid or empty
@@ -43,12 +42,12 @@ def MultipleLocationUpload():
             location_obj.photos = [url for url in [location_dict["Main_Photo"]] +
             location_dict["Additional_Photos"].split(",") if len(url) > 0]
 
-            location_obj.description = location_dict["Description"]
-            location_obj.website = location_dict["Website"]
-            location_obj.email = location_dict["Email"]
-            location_obj.phone_number = location_dict["Phone_Number"]
-            location_obj.opening_hours = location_dict["Opening_Hours"]
-            location_obj.checkin_instructions = location_dict["Checkin_Instructions"]
+                location_obj.description = location_dict["Description"]
+                location_obj.website = location_dict["Website"]
+                location_obj.email = location_dict["Email"]
+                location_obj.phone = location_dict["Phone_Number"]
+                location_obj.openinghours = location_dict["Opening_Hours"]
+                location_obj.instructions = location_dict["Checkin_Instructions"]
 
             locations_obj_list.append(location_obj)
 
@@ -64,12 +63,12 @@ def MultipleLocationUpload():
                 # Creates log if the location was provided without any other key
                 accumulated_errors.append({location_obj.name:str(exception)})
 
-# If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
-    if len(accumulated_errors) > 0:
-        return Response(response=json.dumps(errorLog), status=500, mimetype='application/json')
-    else:
-        database.create_locations(locations_obj_list)
-        return Response(status=200)
+    # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
+        if len(accumulated_errors) > 0:
+            return Response(response=json.dumps(accumulated_errors), status=500, mimetype='application/json')
+        else:
+            database.create_locations(locations_obj_list)
+            return Response(status=200)
 
 @app.route("/locations/search", methods=['POST'])
 def locationSearch():
@@ -82,9 +81,18 @@ def read_location(location):
     if found == False:
         return "not found"
 
+    format = request.args.get("format")
+    if format == "json":
+        return location_obj.toJSON()
 
     return render_template("Locations.html", location = location_obj)
 
+@app.route("/admin", methods=["GET"])
+def administrator_portal():
+
+    locations_list = database.try_read_locations(5)
+
+    return render_template("/admin/single_page_admin.html", locations = locations_list)
 
 @app.route("/locations/<location>", methods=["POST"])
 def modify_location(location):
@@ -94,11 +102,12 @@ def modify_location(location):
         location_obj.address = user_input["Address"]
         location_obj.description = user_input["Description"]
         location_obj.website = user_input["Website"]
-        location_obj.phone_number = user_input["Phone_Number"]
-        location_obj.opening_hours = user_input["Opening_Hours"]
-        location_obj.checkin_instructions = user_input["Checkin_Instructions"]
-
+        location_obj.phone = user_input["Phone_Number"]
+        location_obj.email = user_input["Email"]
+        location_obj.openinghours = user_input["Opening_Hours"]
+        location_obj.instructions = user_input["Checkin_Instructions"]
         database.update_location(location_obj)
+
     except KeyError:
         print("Error")
 
