@@ -14,7 +14,7 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = "wuviuvbiuwb"
 
 # Constant. Path to the database
-DATABASE = "database/database.db"
+DATABASE = "database/data/database.db"
 
 database = Database(DATABASE)
 database.create_tables()

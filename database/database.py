@@ -189,9 +189,13 @@ class Database:
         self.__connection.commit()
 
     def update_location(self, location: Location):
-        #functional via manual input
-        command = f"UPDATE LOCATIONS SET NAME = \"{location.name}\", ADDRESS = \"{location.address}\", DESCRIPTION = \"{location.description}\", WEBSITE = \"{location.website}\", EMAIL = \"{location.email}\", PHONE = \"{location.phone_number}\", OPENINGHOURS = \"{location.opening_hours}\", INSTRUCTIONS = \"{location.checkin_instructions}\" WHERE NAME=\"{location.name}\";"
-        self.__cursor.execute(command)
+        attributes = [(attribute, value) for attribute, value in location.__dict__.items() if value != None]
+        command = "UPDATE LOCATIONS SET "
+        attributes_length = len(attributes)
+        for i in range(0, attributes_length):
+            command += "{value}=?{comma}".format(value=attributes[i][0], comma=", " if i<attributes_length-1 else "")
+        command += f" WHERE NAME='{location.name}';"
+        self.__cursor.execute(command, [value[1] for value in attributes])
         self.__connection.commit()
 
     def try_read_user(self, username, password):
@@ -203,17 +207,6 @@ class Database:
             return False
 
         return True
-
-
-        attributes = [(attribute, value) for attribute, value in location.__dict__.items() if value != None]
-
-        command = "UPDATE LOCATIONS SET "
-        attributes_length = len(attributes)
-        for i in range(0, attributes_length):
-            command += "{value}=?{comma}".format(value=attributes[i][0], comma=", " if i<attributes_length-1 else "")
-        command += f" WHERE NAME='{location.name}';"
-        self.__cursor.execute(command, [value[1] for value in attributes])
-        self.__connection.commit()
 
     def delete_location(self, location: Location):
         """
