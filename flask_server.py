@@ -115,46 +115,19 @@ def administrator_portal():
 @app.route("/locations/<location>", methods=["POST"])
 def modify_location(location):
     user_input = request.json
-    try:
-        location_obj = Location(user_input["Name"])
-        location_obj.address = user_input["Address"] if "Address" in user_input else None
-        location_obj.description = user_input["Description"] if "Description" in user_input else None
-        location_obj.website = user_input["Website"] if "Website" in user_input else None
-        location_obj.phone = user_input["Phone_Number"] if "Phone_Number" in user_input else None
-        location_obj.email = user_input["Email"] if "Email" in user_input else None
-        location_obj.openinghours = user_input["Opening_Hours"] if "Opening_Hours" in user_input else None
-        location_obj.instructions = user_input["Checkin_Instructions"] if "Checkin_Instructions" in user_input else None
-        database.update_location(location_obj)
 
-    except KeyError:
-        print("Error")
+    location_obj = Location(location)
+    location_obj.address = user_input["Address"] if "Address" in user_input else None
+    location_obj.description = user_input["Description"] if "Description" in user_input else None
+    location_obj.website = user_input["Website"] if "Website" in user_input else None
+    location_obj.phone = user_input["Phone_Number"] if "Phone_Number" in user_input else None
+    location_obj.email = user_input["Email"] if "Email" in user_input else None
+    location_obj.openinghours = user_input["Opening_Hours"] if "Opening_Hours" in user_input else None
+    location_obj.instructions = user_input["Checkin_Instructions"] if "Checkin_Instructions" in user_input else None
+    location_obj.visibility = user_input["Visibility"] if "Visibility" in user_input else None
+    database.update_location(location_obj)
 
     return "Success"
-
-@app.route("/locations/<location>/visibility", methods=["POST"])
-def location_visibility(location):
-
-
-    if (request.method == "GET"):
-        found, location_obj = database.try_read_location(location)
-        if found:
-            pass
-        else:
-            pass
-
-    elif (request.method == "POST"):
-
-        request_data = request.json
-        visibility = request_data["visibility"] if "visibility" in request_data else None
-        
-        if (type(visibility) != bool):
-            return Response(status=500)
-
-        location_obj = Location(location)
-        location_obj.visibility = visibility
-        database.update_location(location_obj)
-
-    return "wow!"
 
 @app.route("/locations", methods=["DELETE"])
 def delete_all_locations():

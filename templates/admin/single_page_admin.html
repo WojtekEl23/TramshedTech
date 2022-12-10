@@ -136,7 +136,7 @@
                     <th class="text-center">Delete</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="existingLocationsTableBody">
                   {% for location in locations %}
                   <tr>
                     <td class="align-middle" id="existingLocationsRowName">{{location.name}}</td>
@@ -169,7 +169,7 @@
                       <button type="button" class="btn" id="existingLocationsRowVisibility"></button>
                     </td>
                     <td class="text-center align-middle">
-                      <button type="button" class="btn">
+                      <button type="button" class="btn" id="existingLocationsRowModify">
                         <i class="bi bi-pencil-fill"></i>
                       </button>
                     </td>
@@ -182,14 +182,14 @@
                 </template>
               </table>
               <div class="d-flex flex-row justify-content-center">
-                <nav aria-label="Page navigation example">
-                  <ul class="pagination m-0">
-                    <li class="page-item"><a class="page-link disabled" href="#">Previous</a></li>
-                    <li class="page-item"><a class="page-link active" href="#" onclick="appendLocationsRow()">1</a></li>
+                <nav aria-label="Page navigation">
+                  <ul class="pagination m-0" id="locationsListNav">
+                    <li class="page-item"><a id="pagePrevious" class="page-link disabled" onclick="">Previous</a></li>
+                    <li class="page-item"><a id="page-1" class="page-link active" href="#" onclick="traverseLocationPages(this, 0)">1</a></li>
                     {% for i in range(1, pages) %}
-                    <li class="page-item"><a class="page-link" href="/locations?offset={{i*5}}">{{i+1}}</a></li>
+                    <li class="page-item"><a id="page-{{i+1}}" class="page-link" onclick="traverseLocationPages(this, {{i*5}})">{{i+1}}</a></li>
                     {% endfor %}
-                    <li class="page-item"><a class="page-link" href="/locations?limit=5&offset=5">Next</a></li>
+                    <li class="page-item"><a id="pageNext" class="page-link" onclick="traverseLocationPages(this, 5)">Next</a></li>
                   </ul>
                 </nav>
             </div>
