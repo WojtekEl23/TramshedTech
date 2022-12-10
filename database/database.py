@@ -26,6 +26,22 @@ class Location:
     def toJSON(self):
         return json.dumps(self.__dict__)
 
+class User():
+
+    def __init__(self, username, password):
+         self.username = username
+         self.password = password
+         self.authenticated = False
+
+
+    def retrieveUsers():
+        con = sql.connect("database.db")
+        cur = con.cursor()
+        cur.execute("SELECT username, password FROM users")
+        users = cur.fetchall()
+        con.close()
+        return users
+
 class Database:
     """
     Exposes methods for standard database CRUD ops
@@ -59,6 +75,9 @@ class Database:
         schema = """CREATE TABLE IF NOT EXISTS PHOTOS (NAME TEXT, URL TEXT,
         FOREIGN KEY(NAME) REFERENCES LOCATIONS(NAME));"""
 
+        self.__cursor.execute(schema)
+        schema = """CREATE TABLE IF NOT EXISTS ADMIN
+        (USERNAME TEXT PRIMARY KEY, PASSWORD TEXT)"""
         self.__cursor.execute(schema)
         self.__connection.commit()
 
@@ -147,14 +166,13 @@ class Database:
                 locations.append(location)
 
         return locations
-        
-        
+
+
 
     # Can we deprecate this with try_read_locations?
     def try_Read_All_Locations(self):
         try:
-            command = "SELECT * FROM LOCATIONS;"
-            self.__cursor.execute(command)
+            self.__cursor.execute(command,['%'+searchQuery+'%'])
             data = self.__cursor.fetchall()
         except:
             return 'An error has occured.'
@@ -171,9 +189,22 @@ class Database:
         self.__connection.commit()
 
     def update_location(self, location: Location):
-        """
-        Still to implement
-        """
+        #functional via manual input
+        command = f"UPDATE LOCATIONS SET NAME = \"{location.name}\", ADDRESS = \"{location.address}\", DESCRIPTION = \"{location.description}\", WEBSITE = \"{location.website}\", EMAIL = \"{location.email}\", PHONE = \"{location.phone_number}\", OPENINGHOURS = \"{location.opening_hours}\", INSTRUCTIONS = \"{location.checkin_instructions}\" WHERE NAME=\"{location.name}\";"
+        self.__cursor.execute(command)
+        self.__connection.commit()
+
+    def try_read_user(self, username, password):
+        command = f"SELECT * FROM ADMIN WHERE USERNAME=\"{username}\" AND PASSWORD=\"{password}\";"
+        self.__cursor.execute(command)
+        data = self.__cursor.fetchone()
+
+        if data == None:
+            return False
+
+        return True
+
+
         attributes = [(attribute, value) for attribute, value in location.__dict__.items() if value != None]
 
         command = "UPDATE LOCATIONS SET "

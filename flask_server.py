@@ -3,17 +3,21 @@ Defines the logic behind our Flask server
 """
 import json
 import math
-from flask import Flask, request, Response, redirect, render_template
+from flask import Flask, request, Response, redirect, render_template, url_for, flash, session
 from database.database import Location
 from database.database import Database
+from flask_login import LoginManager, UserMixin, login_required, login_user, logout_user, current_user
+from functools import wraps
+import gc
+
 app = Flask(__name__)
+app.config["SECRET_KEY"] = "wuviuvbiuwb"
 
 # Constant. Path to the database
-DATABASE = "database/data/database.db"
+DATABASE = "database/database.db"
 
 database = Database(DATABASE)
 database.create_tables()
-
 
 @app.route("/", methods=['GET', 'POST'])
 def myRedirect():
@@ -91,7 +95,7 @@ def read_location(location):
     found, location_obj = database.try_read_location(location)
     if found == False:
         return "not found"
-    
+
     format = request.args.get("format")
     if format == "json":
         return Response(status=200, response=json.dumps(location_obj.__dict__), mimetype='application/json')
