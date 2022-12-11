@@ -1,18 +1,24 @@
 .main{
   max-width: 1200px;
   margin: 0 auto;
+  margin-bottom: 40px;
 }
 
 h1 {
-    font-size: 24px;
-    font-weight: 400;
-    text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+  margin: 15px 0 15px 0;
 }
 
-img {
+.card_image img {
   height: auto;
-  max-width: 100%;
+  max-width: auto;
+  width: 100%;
   vertical-align: middle;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden
 }
 
 .btn {
@@ -26,11 +32,12 @@ img {
   width: 100%;
   cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  background: transparent;
 }
 
 .btn:hover {
   background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid black;
+  background: linear-gradient(0deg, #e2e2e2, #ffffff);
 }
 
 .cards {
@@ -54,7 +61,8 @@ img {
 
 @media (min-width: 56rem) {
   .cards_item {
-    width: 33.3333%;
+    width: 50%;
+    /*height: 100%;*/
   }
 }
 
@@ -69,7 +77,8 @@ img {
 
 .card_content {
   padding: 1rem;
-  background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+  /*background: linear-gradient(90deg, #232526, #414345);*/
+  background: linear-gradient(45deg, #ece9e6, #ffffff);
 }
 
 .card_title {
@@ -78,7 +87,8 @@ img {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: capitalize;
-  margin: 0px;
+  margin: 2px;
+  text-align: center
 }
 
 .card_text {
@@ -87,10 +97,13 @@ img {
   line-height: 1.5;
   margin-bottom: 1.25rem;
   font-weight: 400;
-}
-.made_by{
-  font-weight: 400;
-  font-size: 13px;
-  margin-top: 35px;
   text-align: center;
 }
+.show-read-more .more-text{
+  display: none;
+}
+/*
+.card_text {
+  text-overflow:ellipsis;
+}
+*/

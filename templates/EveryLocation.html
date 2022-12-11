@@ -4,69 +4,55 @@
 <div class="main">
   <h1>Browse all of our locations here</h1>
   <ul class="cards">
+    {% for location in locations %} <!--{{location.photos[0]}}-->
     <li class="cards_item">
       <div class="card">
-        <div class="card_image"><img src="https://picsum.photos/500/300/?image=10"></div>
+        <div class="card_image"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYQihXMc2Yaror169Xt0IJfLI4NwUk2lyTXpLba3yt&s"></div>
         <div class="card_content">
-          <h2 class="card_title">Card Grid Layout</h2>
-          <p class="card_text">Demo of pixel perfect pure CSS simple responsive card grid layout</p>
+          <h2 class="card_title">{{location.name}}</h2>
+          <p class="card_text" id="desc">{{location.description}}</p>
           <button class="btn card_btn">Read More</button>
         </div>
       </div>
     </li>
-    <li class="cards_item">
-      <div class="card">
-        <div class="card_image"><img src="https://picsum.photos/500/300/?image=5"></div>
-        <div class="card_content">
-          <h2 class="card_title">Card Grid Layout</h2>
-          <p class="card_text">Demo of pixel perfect pure CSS simple responsive card grid layout</p>
-          <button class="btn card_btn">Read More</button>
-        </div>
-      </div>
-    </li>
-    <li class="cards_item">
-      <div class="card">
-        <div class="card_image"><img src="https://picsum.photos/500/300/?image=11"></div>
-        <div class="card_content">
-          <h2 class="card_title">Card Grid Layout</h2>
-          <p class="card_text">Demo of pixel perfect pure CSS simple responsive card grid layout</p>
-          <button class="btn card_btn">Read More</button>
-        </div>
-      </div>
-    </li>
-    <li class="cards_item">
-      <div class="card">
-        <div class="card_image"><img src="https://picsum.photos/500/300/?image=14"></div>
-        <div class="card_content">
-          <h2 class="card_title">Card Grid Layout</h2>
-          <p class="card_text">Demo of pixel perfect pure CSS simple responsive card grid layout</p>
-          <button class="btn card_btn">Read More</button>
-        </div>
-      </div>
-    </li>
-    <li class="cards_item">
-      <div class="card">
-        <div class="card_image"><img src="https://picsum.photos/500/300/?image=17"></div>
-        <div class="card_content">
-          <h2 class="card_title">Card Grid Layout</h2>
-          <p class="card_text">Demo of pixel perfect pure CSS simple responsive card grid layout</p>
-          <button class="btn card_btn">Read More</button>
-        </div>
-      </div>
-    </li>
-    <li class="cards_item">
-      <div class="card">
-        <div class="card_image"><img src="https://picsum.photos/500/300/?image=2"></div>
-        <div class="card_content">
-          <h2 class="card_title">Card Grid Layout</h2>
-          <p class="card_text">Demo of pixel perfect pure CSS simple responsive card grid layout</p>
-          <button class="btn card_btn">Read More</button>
-        </div>
-      </div>
-    </li>
+    {% endfor %}
   </ul>
 </div>
+<nav aria-label="...">
+  <ul class="pagination pagination-md justify-content-center" style="color: black;">
+    <li class="page-item disabled ">
+      <a class="page-link" href="#" tabindex="-1">1</a>
+    </li>
+    <li class="page-item"><a class="page-link" href="#">2</a></li>
+    <li class="page-item"><a class="page-link" href="#">3</a></li>
+  </ul>
+</nav>
+
 <script type="text/javascript">
+/*
+  var i;
+  var description = document.getElementsbyClassName('.card_text');
+  for(i=0;i<description.length;i++) {
+      description[i].innerHTML = description[i].innerHTML.substring(0,80);
+  }
+  */
+/*
+  var myParagraph = $('.card_text');
+  myParagraph.text(myParagraph.text().substring(0,100))
+*/
+
+$(document).ready(function(){
+    var limit = 200;
+    $(".card_text").each(function(){
+        var paragraph = $(this).text();
+        if($.trim(paragraph).length > limit){
+            var newParagraph = paragraph.substring(0, limit);
+            var cutParagraph = paragraph.substring(limit, $.trim(paragraph).length);
+            $(this).empty().html(newParagraph);
+            $(this).append(' <strong>...</strong>');
+        }
+    });
+});
 
 </script>
 {% endblock %}

@@ -13,7 +13,7 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = "wuviuvbiuwb"
 
 # Constant. Path to the database
-DATABASE = "database/database.db"
+DATABASE = "database/data/database.db"
 
 database = Database(DATABASE)
 database.create_tables()
@@ -142,7 +142,7 @@ def location_visibility(location):
 
         request_data = request.json
         visibility = request_data["visibility"] if "visibility" in request_data else None
-        
+
         if (type(visibility) != bool):
             return Response(status=500)
 
@@ -155,16 +155,24 @@ def location_visibility(location):
 @app.route("/locations", methods=["DELETE"])
 def delete_all_locations():
     database.delete_all_locations()
-    
+
     # Temp value for testing
     return "success"
 
 @app.route("/locations/<location>", methods=["DELETE"])
 def delete_location(location):
     database.delete_location(Location(location))
-    
+
     # Temp value for testing
     return "success"
+
+
+@app.route("/browse", methods=["GET"])
+def browse_all():
+
+    locations_list = database.try_read_locations(record_limit=2)
+    print(locations_list[0].photos)
+    return render_template("EveryLocation.html", locations = locations_list)
 
 if __name__ == "__main__":
     app.run(debug=True)
