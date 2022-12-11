@@ -88,7 +88,7 @@ def InsertLocations():
         return Response(response=json.dumps(accumulated_errors), status=500, mimetype='application/json')
     else:
         database.create_locations(locations_obj_list)
-        return Response(status=200)
+        return Response(status=201)
 
 @app.route("/locations/<location>", methods=["GET"])
 def read_location(location):
@@ -138,10 +138,12 @@ def delete_all_locations():
 
 @app.route("/locations/<location>", methods=["DELETE"])
 def delete_location(location):
-    database.delete_location(Location(location))
-    
-    # Temp value for testing
-    return "success"
+
+    location_obj = Location(location)
+
+    database.delete_location(location_obj)
+
+    return Response(status=200, response=json.dumps(location_obj.__dict__), mimetype='application/json')
 
 if __name__ == "__main__":
     app.run(debug=True)

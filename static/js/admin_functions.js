@@ -14,18 +14,21 @@ function modalShowLocationDelete(strLocationName) {
     currentModal.modal("show");
 }
 
-function modalExecuteLocationDelete(strLocationName) {
+async function modalExecuteLocationDelete(strLocationName) {
     /*$(currentModal).find("#modalLocationDeleteExecuteButton").text("");*/
     /*$(currentModal).find("#modalLocationDeleteExecuteButton").append(`<div class="spinner-border text-light spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>`);*/
     $(currentModal).find("#modalLocationDeleteCancelButton").addClass("disabled");
     $(currentModal).find("#modalLocationDeleteExecuteButton").addClass("disabled");
-    var result = ajaxDeleteLocation(strLocationName);
+    let result = await asyncAjaxDeleteLocation(strLocationName);
+    console.log(result);
     currentModal.modal("hide");
-    if (result == 200) {
+    if (result != undefined) {
         showAlert("Location deleted successfully!", "success");
     } else {
         showAlert("Failed to delete location!", "danger");
     }
+
+    await asyncEventTraverseLocationPages(0);
 }
 
 function modalExecuteDeleteAll() {
@@ -116,13 +119,23 @@ function appendLocationsRow(location) {
     }
 
     $(clone).find("#existingLocationsRowVisibility").attr("onclick", `asyncEventToggleVisibility(this, '${location["name"]}')`);
+    $(clone).find("#existingLocationsRowDelete").attr("onclick", `modalShowLocationDelete('${location["name"]}')`);
     $("#existingLocationsTableBody").append(clone);
 }
 
-/* AJAX request functions */
-function ajaxDeleteLocation(strLocationName) {
-    /* Yes, synchronous requests are bad. This is just for testing.*/
-    return $.ajax({url: `/locations/${strLocationName}`, type: "DELETE", async: false, timeout:100}).status;
+async function asyncAjaxDeleteLocation(strLocationName) {
+    /* Async request to delete location with the given name, returning JSON if successful
+    and undefined if not. */
+    
+    return await $.ajax({
+        url: `/locations/${strLocationName}`,
+        type: "DELETE",
+        timeout:100,
+        contentType: 'application/json'})
+        .catch(error => {
+            console.error(error);
+            return undefined;
+        });
 }
 
 function ajaxDeleteAll() {
@@ -148,7 +161,6 @@ async function asyncAjaxToggleLocationVisibility(location, visibility) {
             console.error(error);
             return undefined;
         });
-    
 }
 
 async function asyncAjaxGetLocationsJson(offset) {
@@ -168,7 +180,7 @@ async function asyncAjaxGetLocationsJson(offset) {
 async function asyncEventTraverseLocationPages(offset) {
 
     /* Pages will always show 5 locations, so we can calculate the requested page number */
-    var page = (offset/5)+1;
+    let page = (offset/5)+1;
 
     /* Ensure no buttons have the active class enabled */
     $("#locationsListNav > li > a").each(function() {
@@ -176,11 +188,11 @@ async function asyncEventTraverseLocationPages(offset) {
     });
     
     /* Get the previous and next buttons as jQuery objects */
-    var prevButton = $("#locationsListNav > li > a").first();
-    var nextButton = $("#locationsListNav > li > a").last();
+    let prevButton = $("#locationsListNav > li > a").first();
+    let nextButton = $("#locationsListNav > li > a").last();
 
     /* Get the number of the last page */
-    var lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
+    let lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
 
     /* Update the events for the prev and next buttons */
     $(prevButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset-5});`)
