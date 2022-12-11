@@ -115,7 +115,7 @@ function appendLocationsRow(location) {
         $(clone).find("#existingLocationsRowVisibility").append($("<i class=\"bi bi-eye-slash-fill\"></i>"));
     }
 
-    $(clone).find("#existingLocationsRowVisibility").attr("onclick", `toggleVisibility(this, '${location["name"]}')`);
+    $(clone).find("#existingLocationsRowVisibility").attr("onclick", `asyncEventToggleVisibility(this, '${location["name"]}')`);
     $("#existingLocationsTableBody").append(clone);
 }
 
@@ -135,20 +135,37 @@ function ajaxUploadFromFile(locationsData) {
     return $.ajax({url: `/locations`, type: "POST", async: false, timeout:100, data: locationsData, contentType: 'application/json'}).status;
 }
 
-function ajaxToggleLocationVisibility(location, visibility) {
-    json_data = JSON.stringify({"Visibility":visibility});
-    return $.ajax({url: `/locations/${location}`, type: "POST", async: false, timeout:100, data: json_data, contentType: 'application/json'}).status
+async function asyncAjaxToggleLocationVisibility(location, visibility) {
+    /* Async request to update visibility with given value, returning JSON if successful
+    and undefined if not. */
+
+    return await $.ajax({
+        url: `/locations/${location}`,
+        type: "POST",
+        timeout:100,
+        data: JSON.stringify({"Visibility":visibility}),
+        contentType: 'application/json'}).catch(error => {
+            console.error(error);
+            return undefined;
+        });
+    
 }
 
 async function asyncAjaxGetLocationsJson(offset) {
+    /* Async request for locations with given offset value, returning JSON if successful
+    and undefined if not. */
+
     return await $.ajax({
         url: `/locations?offset=${offset}`,
         type: "GET",
         timeout:100,
-        contentType: "application/json"});
+        contentType: "application/json"}).catch(error => {
+            console.error(error);
+            return undefined;
+        });
 }
 
-async function traverseLocationPages(offset) {
+async function asyncEventTraverseLocationPages(offset) {
 
     /* Pages will always show 5 locations, so we can calculate the requested page number */
     var page = (offset/5)+1;
@@ -166,8 +183,8 @@ async function traverseLocationPages(offset) {
     var lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
 
     /* Update the events for the prev and next buttons */
-    $(prevButton).attr("href", `javascript:traverseLocationPages(${offset-5});`)
-    $(nextButton).attr("href", `javascript:traverseLocationPages(${offset+5});`)
+    $(prevButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset-5});`)
+    $(nextButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset+5});`)
 
     /* Enable and disable the prev and next buttons as required */
     if (page == 1) {
@@ -184,12 +201,12 @@ async function traverseLocationPages(offset) {
     /* Activate the button for the requested page */
     $(`#page-${page}`).addClass("active");
 
+    const newLocations = await asyncAjaxGetLocationsJson(offset);
+
     /* Clear the table of rows in prep for new data */
     $("#existingLocationsTableBody").empty();
 
-    const newLocations = await asyncAjaxGetLocationsJson(offset);
-
-    newLocations[0].forEach(appendLocationsRow)
+    newLocations[0].forEach(appendLocationsRow);
 }
 
 /* File upload functions */
@@ -298,15 +315,27 @@ function parseFile() {
 
 }*/
 
-function toggleVisibility(element, location) {
+async function asyncEventToggleVisibility(element, location) {
+    /* Event handler for visibility button activation. */
     
     var icon = $(element).find("i");
+
+    /* Check what icon is showing and make request for visiblity to be true or false.
+    If server cannot be contacted, a message will be displayed. */
     if ($(icon).attr("class") == "bi bi-eye-fill"){
-        ajaxToggleLocationVisibility(location, false);
-        $(icon).attr("class", "bi bi-eye-slash-fill");
+        let result = await asyncAjaxToggleLocationVisibility(location, false);
+        if(result != undefined) {
+            $(icon).attr("class", "bi bi-eye-slash-fill");
+        } else {
+            showAlert("Failed to make the location invisible!", "danger");
+        }
     } else {
-        ajaxToggleLocationVisibility(location, true);
-        $(icon).attr("class", "bi bi-eye-fill");
+        let result = await asyncAjaxToggleLocationVisibility(location, true);
+        if(result != undefined) {
+            $(icon).attr("class", "bi bi-eye-fill");
+        } else {
+            showAlert("Failed to make the location visible!", "danger");
+        }
     }
 }
 

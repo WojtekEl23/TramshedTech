@@ -94,7 +94,7 @@ def InsertLocations():
 def read_location(location):
     found, location_obj = database.try_read_location(location)
     if found == False:
-        return "not found"
+        return Response(status=404)
 
     format = request.args.get("format")
     if format == "json":
@@ -127,7 +127,7 @@ def modify_location(location):
     location_obj.visibility = user_input["Visibility"] if "Visibility" in user_input else None
     database.update_location(location_obj)
 
-    return "Success"
+    return Response(status=200, response=json.dumps(location_obj.__dict__), mimetype='application/json')
 
 @app.route("/locations", methods=["DELETE"])
 def delete_all_locations():
