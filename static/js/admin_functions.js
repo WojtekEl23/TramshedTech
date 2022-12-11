@@ -105,12 +105,10 @@ function hideAlert() {
 }
 
 function appendLocationsRow(location) {
-    console.log(location)
     let template = document.querySelector("#existingLocationsRow");
     let clone = template.content.cloneNode(true);
     $(clone).find("#existingLocationsRowName").text(location["name"]);
     
-
     if (location.visibility == true) {
         $(clone).find("#existingLocationsRowVisibility").append($("<i class=\"bi bi-eye-fill\"></i>"));
     } else {
@@ -144,10 +142,29 @@ function ajaxToggleLocationVisibility(location, visibility) {
 
 function traverseLocationPages(button, offset) {
 
+    var page = (offset/5)+1;
     $("#locationsListNav > li > a").each(function() {
-        console.log(this);
         $(this).removeClass("active");
     });
+    
+    var prevButton = $("#locationsListNav > li > a").first();
+    var nextButton = $("#locationsListNav > li > a").last();
+    var lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
+
+    if (page == 1) {
+        $(prevButton).addClass("disabled");
+        $(nextButton).removeClass("disabled");
+    } else if (page == lastPage) {
+        $(prevButton).removeClass("disabled");
+        $(nextButton).addClass("disabled");
+    } else {
+        $(prevButton).removeClass("disabled");
+        $(nextButton).removeClass("disabled");
+    }
+
+    console.log(page)
+
+    console.log(lastPage)
 
     $(button).addClass("active");
 
