@@ -140,19 +140,36 @@ function ajaxToggleLocationVisibility(location, visibility) {
     return $.ajax({url: `/locations/${location}`, type: "POST", async: false, timeout:100, data: json_data, contentType: 'application/json'}).status
 }
 
-function traverseLocationPages(button, offset) {
+async function asyncAjaxGetLocationsJson(offset) {
+    return await $.ajax({
+        url: `/locations?offset=${offset}`,
+        type: "GET",
+        timeout:100,
+        contentType: "application/json"});
+}
 
+async function traverseLocationPages(offset) {
+
+    /* Pages will always show 5 locations, so we can calculate the requested page number */
     var page = (offset/5)+1;
+
+    /* Ensure no buttons have the active class enabled */
     $("#locationsListNav > li > a").each(function() {
         $(this).removeClass("active");
     });
     
+    /* Get the previous and next buttons as jQuery objects */
     var prevButton = $("#locationsListNav > li > a").first();
     var nextButton = $("#locationsListNav > li > a").last();
-    var lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
-    $(prevButton).attr("onclick", `traverseLocationPages(this, ${offset-5})`)
-    $(nextButton).attr("onclick", `traverseLocationPages(this, ${offset+5})`)
 
+    /* Get the number of the last page */
+    var lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
+
+    /* Update the events for the prev and next buttons */
+    $(prevButton).attr("href", `javascript:traverseLocationPages(${offset-5});`)
+    $(nextButton).attr("href", `javascript:traverseLocationPages(${offset+5});`)
+
+    /* Enable and disable the prev and next buttons as required */
     if (page == 1) {
         $(prevButton).addClass("disabled");
         $(nextButton).removeClass("disabled");
@@ -160,19 +177,19 @@ function traverseLocationPages(button, offset) {
         $(prevButton).removeClass("disabled");
         $(nextButton).addClass("disabled");
     } else {
-        /*Applies to any page between the first and last*/
         $(prevButton).removeClass("disabled");
         $(nextButton).removeClass("disabled");
     }
 
+    /* Activate the button for the requested page */
     $(`#page-${page}`).addClass("active");
 
-
+    /* Clear the table of rows in prep for new data */
     $("#existingLocationsTableBody").empty();
-    $.ajax({url: `/locations?offset=${offset}`, type: "GET", async: false, timeout:100, contentType: "application/json",
-    success: function(result) {
-        result[0].forEach(appendLocationsRow);
-    }});
+
+    const newLocations = await asyncAjaxGetLocationsJson(offset);
+
+    newLocations[0].forEach(appendLocationsRow)
 }
 
 /* File upload functions */
