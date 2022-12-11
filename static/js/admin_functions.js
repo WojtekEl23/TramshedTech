@@ -150,6 +150,8 @@ function traverseLocationPages(button, offset) {
     var prevButton = $("#locationsListNav > li > a").first();
     var nextButton = $("#locationsListNav > li > a").last();
     var lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
+    $(prevButton).attr("onclick", `traverseLocationPages(this, ${offset-5})`)
+    $(nextButton).attr("onclick", `traverseLocationPages(this, ${offset+5})`)
 
     if (page == 1) {
         $(prevButton).addClass("disabled");
@@ -158,15 +160,12 @@ function traverseLocationPages(button, offset) {
         $(prevButton).removeClass("disabled");
         $(nextButton).addClass("disabled");
     } else {
+        /*Applies to any page between the first and last*/
         $(prevButton).removeClass("disabled");
         $(nextButton).removeClass("disabled");
     }
 
-    console.log(page)
-
-    console.log(lastPage)
-
-    $(button).addClass("active");
+    $(`#page-${page}`).addClass("active");
 
 
     $("#existingLocationsTableBody").empty();
