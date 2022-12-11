@@ -116,7 +116,7 @@
           </section>
           <section class="mb-5">
             <div>
-              <h2 id="ExistingLocations">Existing locations</h2>
+              <h2>Existing locations</h2>
               <p class="lead">Amend details for an existing location.</p>
             </div>
             <div class="container-sm">
@@ -189,7 +189,7 @@
                     {% for i in range(1, pages) %}
                     <li class="page-item"><a id="page-{{i+1}}" class="page-link" href="javascript:asyncEventTraverseLocationPages({{i*5}});">{{i+1}}</a></li>
                     {% endfor %}
-                    <li class="page-item"><a id="pageNext" class="page-link" href="javascript:asyncEventTraverseLocationPages(5);">Next</a></li>
+                    <li class="page-item"><a id="pageNext" class="page-link {% if pages <= 1 %}disabled{% endif %}" href="javascript:asyncEventTraverseLocationPages(5);">Next</a></li>
                   </ul>
                 </nav>
             </div>

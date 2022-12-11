@@ -195,15 +195,18 @@ async function asyncEventTraverseLocationPages(offset) {
     let lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
 
     /* Update the events for the prev and next buttons */
-    $(prevButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset-5});`)
-    $(nextButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset+5});`)
+    $(prevButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset-5});`);
+    $(nextButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset+5});`);
+
+    console.log(page);
+    console.log(lastPage);
 
     /* Enable and disable the prev and next buttons as required */
-    if (page == 1) {
+    if (page == 1 && lastPage != 1) {
         $(prevButton).addClass("disabled");
         $(nextButton).removeClass("disabled");
-    } else if (page == lastPage) {
-        $(prevButton).removeClass("disabled");
+    } else if (page >= lastPage) {
+        $(prevButton).addClass("disabled");
         $(nextButton).addClass("disabled");
     } else {
         $(prevButton).removeClass("disabled");
