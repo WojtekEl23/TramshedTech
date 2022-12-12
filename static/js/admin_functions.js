@@ -95,6 +95,14 @@ function showAlert(message, type){
     setInterval(hideAlert, 2000);
 }
 
+function enableImageCard(cardNumber) {
+    $(`#imageCard-${cardNumber}`).removeClass("opacity-50");
+}
+
+function disableImageCard(cardNumber) {
+    $(`#imageCard-${cardNumber}`).addClass("opacity-50");
+}
+
 function filterKeyUp(textbox) {
     var value = textbox.value.toLowerCase();
 
@@ -126,7 +134,9 @@ function appendLocationsRow(location) {
 }
 
 function validateInputForm() {
-    
+    let template = document.querySelector("#imageCard");
+    let clone = template.content.cloneNode(true);
+    $("#imageUploadContainer").append(clone);
 }
 
 async function asyncAjaxDeleteLocation(strLocationName) {
