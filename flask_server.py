@@ -108,7 +108,6 @@ def administrator_portal():
     locations_list = database.try_read_locations(0, 5)
 
     pages_count = math.ceil(database.count_locations()/5)
-    print(pages_count)
 
     return render_template("/admin/single_page_admin.html", locations = locations_list, pages = pages_count)
 

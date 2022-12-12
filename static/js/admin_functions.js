@@ -31,7 +31,7 @@ async function modalExecuteLocationDelete(strLocationName) {
     await asyncEventTraverseLocationPages(0);
 }
 
-function modalExecuteDeleteAll() {
+async function modalExecuteDeleteAll() {
     $(currentModal).find("#modalDeleteAllCancelButton").addClass("disabled");
     $(currentModal).find("#modalDeleteAllExecuteButton").addClass("disabled");
     var result = ajaxDeleteAll();
@@ -41,6 +41,8 @@ function modalExecuteDeleteAll() {
     } else {
         showAlert("Failed to delete all locations!", "danger");
     }
+
+    await asyncEventTraverseLocationPages(0);
 }
 
 function modalShowDeleteAll() {
@@ -206,7 +208,7 @@ async function asyncEventTraverseLocationPages(offset) {
         $(prevButton).addClass("disabled");
         $(nextButton).removeClass("disabled");
     } else if (page >= lastPage) {
-        $(prevButton).addClass("disabled");
+        $(prevButton).removeClass("disabled");
         $(nextButton).addClass("disabled");
     } else {
         $(prevButton).removeClass("disabled");
@@ -254,7 +256,7 @@ function parseFile() {
         }
         ajaxUploadFromFile(data);
 
-        showAlert("Data imported successfully!", "success")
+        showAlert("Data imported successfully!", "success");
 
     }
     reader.readAsText(file);
