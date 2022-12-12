@@ -96,11 +96,28 @@ function showAlert(message, type){
 }
 
 function enableImageCard(cardNumber) {
-    $(`#imageCard-${cardNumber}`).removeClass("opacity-50");
+    let card = $(`#imageCard-${cardNumber}`);
+    $(card).removeClass("opacity-50");
+    $(card).find("svg > text").remove();
+    $(card).find("div > div > input").removeAttr("disabled")
 }
 
 function disableImageCard(cardNumber) {
-    $(`#imageCard-${cardNumber}`).addClass("opacity-50");
+    let card = $(`#imageCard-${cardNumber}`);
+    $(card).addClass("opacity-50");
+    $(card).find("div > div > input").attr("disabled", "disabled");
+    $(card).find("div > div > input").val("");
+    $(card).find("img, svg").replaceWith(`<svg onclick="enableImageCard(${cardNumber});" class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="#868e96"></rect><text x="35%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text></svg>`);
+}
+
+function refreshCardImage(cardNumber) {
+    let card = $(`#imageCard-${cardNumber}`);
+    let url = $(card).find("div > div > input").val();
+
+    if (url == "") {
+        return;
+    }
+    $(card).find("svg").replaceWith(`<img src="${url}" class="card-img-top img-fluid">`)
 }
 
 function filterKeyUp(textbox) {

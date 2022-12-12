@@ -55,7 +55,7 @@
                     </div>
                     <div class="mt-2">
                         <label for="formLocationPhone" class="mb-1">Phone number (optional)</label>
-                        <input type="tel" class="form-control" id="formLocationPhone" autocomplete="off" placeholder="+44000000000" minlength="14" maxlength="14" style="border-color: unset;">
+                        <input type="tel" class="form-control" id="formLocationPhone" autocomplete="off" placeholder="+44000000000" minlength="14" maxlength="14">
                         <div class="invalid-feedback">Invalid phone number.</div>
                     </div>
                 </div>
@@ -115,41 +115,62 @@
                     </div>
                     <div class="container mt-3">
                         <div class="row" id="imageUploadContainer">
-                            <div class="col d-flex justify-content-center">
-                                <div class="card" style="width: 18rem;" id="imageCard-1">
+                            <div class="col d-flex justify-content-center mb-3">
+                                <div class="card" style="width: 23rem;" id="imageCard-1">
                                     <svg class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
                                     </svg>
                                     <div class="card-body container-flex">
                                         <label for="formLocationImage1" class="mb-1">Image URL</label>
-                                        <input type="email" class="form-control" id="formLocationImage1" placeholder="https://example.com/image.png" autocomplete="off" maxlength="200" required>  
+                                        <div class="input-group mb-3">
+                                            <input type="url" id="formLocationImage1" class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" autocomplete="off" maxlength="200" required>
+                                            <span class="input-group-text p-0" id="basic-addon2">
+                                                <btn class="btn" onclick="refreshCardImage(1);">
+                                                    <i class="bi bi-arrow-clockwise"></i>
+                                                </btn>
+                                            </span>
+                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col d-flex justify-content-center">
-                                <div class="card opacity-50" style="width: 18rem;" id="imageCard-2">
+                            <div class="col d-flex justify-content-center mb-3">
+                                <div class="card opacity-50" style="width: 23rem;" id="imageCard-2">
                                     <svg onclick="enableImageCard(2);" class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
-                                        <text x="28%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text>
+                                        <text x="35%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text>
                                     </svg>
                                     <div class="card-body container-flex">
-                                        <label for="formLocationImage1" class="mb-1">Image URL</label>
-                                        <input type="email" class="form-control" id="formLocationImage1" placeholder="https://example.com/image.png" autocomplete="off" maxlength="200" required>
+                                        <label for="formLocationImage2" class="mb-1">Image URL</label>
+                                        <div class="input-group mb-3">
+                                            <input type="url" id="formLocationImage2" disabled class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" autocomplete="off" maxlength="200">
+                                            <span class="input-group-text p-0" id="basic-addon2">
+                                                <btn class="btn" onclick="refreshCardImage(2);">
+                                                    <i class="bi bi-arrow-clockwise"></i>
+                                                </btn>
+                                            </span>
+                                         </div>
                                         <div class="d-flex justify-content-center mt-3">
                                             <button type="button" class="btn btn-danger justify-self-middle" onclick="disableImageCard(2)">Remove</button>
                                         </div>    
                                     </div>
                                 </div>
                             </div>
-                            <div class="col d-flex justify-content-center">
-                                <div class="card opacity-50" style="width: 18rem;" id="imageCard-3">
+                            <div class="col d-flex justify-content-center mb-3">
+                                <div class="card opacity-50" style="width: 23rem;" id="imageCard-3">
                                     <svg onclick="enableImageCard(3);" class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
-                                        <text x="28%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text>
+                                        <text x="35%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text>
                                     </svg>
                                     <div class="card-body container-flex">
-                                        <label for="formLocationImage1" class="mb-1">Image URL</label>
-                                        <input type="email" class="form-control" id="formLocationImage1" placeholder="https://example.com/image.png" autocomplete="off" maxlength="200" required>
+                                        <label for="formLocationImage3" class="mb-1">Image URL</label>
+                                        <div class="input-group mb-3">
+                                            <input type="url" id="formLocationImage3" disabled class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" autocomplete="off" maxlength="200">
+                                            <span class="input-group-text p-0" id="basic-addon2">
+                                                <btn class="btn" onclick="refreshCardImage(3);">
+                                                    <i class="bi bi-arrow-clockwise"></i>
+                                                </btn>
+                                            </span>
+                                         </div>
                                         <div class="d-flex justify-content-center mt-3">
                                             <button type="button" class="btn btn-danger justify-self-middle" onclick="disableImageCard(3)">Remove</button>
                                         </div>    
