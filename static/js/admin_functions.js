@@ -125,6 +125,10 @@ function appendLocationsRow(location) {
     $("#existingLocationsTableBody").append(clone);
 }
 
+function validateInputForm() {
+    
+}
+
 async function asyncAjaxDeleteLocation(strLocationName) {
     /* Async request to delete location with the given name, returning JSON if successful
     and undefined if not. */

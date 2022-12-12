@@ -6,46 +6,46 @@
                 <div class="card-body">
                     <h5 class="card-title">Basic details</h5>
                     <div>
-                        <label for="formWebsiteURL" class="mb-1">Name</label>
-                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="Example Ltd" minlength="1" maxlength="25">
+                        <label for="formLocationName" class="mb-1">Name</label>
+                        <input type="text" class="form-control" id="formLocationName" placeholder="Example Ltd" minlength="1" maxlength="25">
                     </div>
                     <div class="mt-2">
-                        <label for="formWebsiteURL" class="mb-1">Website address</label>
-                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="https://example.com" minlength="5" maxlength="253">
+                        <label for="formLocationURL" class="mb-1">Website address</label>
+                        <input type="url" class="form-control" id="formLocationURL" placeholder="https://example.com" minlength="5" maxlength="253">
                     </div>
                     <div class="container-flex row mt-2">
                         <div class="col">
-                            <label for="datetimepicker1Input" class="form-label mb-1">Opening time</label>
-                            <div class="input-group" id="timePickerOpening" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                <input id="datetimepicker1Input" type="text" class="form-control" data-td-target="#datetimepicker1"/>
-                                <span class="input-group-text" data-td-target="#datetimepicker1" data-td-toggle="datetimepicker">
+                            <label for="formLocationOpeningTimeInput" class="form-label mb-1">Opening time</label>
+                            <div class="input-group" id="formLocationOpeningTime" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="formLocationOpeningTimeInput" type="time" class="form-control"/>
+                                <span class="input-group-text" data-td-toggle="datetimepicker">
                                     <i class="bi bi-clock-fill"></i>
                                 </span>
                                 <script type="text/javascript">
-                                    const picker = new tempusDominus.TempusDominus(document.getElementById('timePickerOpening'), { display: {icons:{type:"icons", up:"bi bi-arrow-up", down:"bi bi-arrow-down"}, viewMode: 'clock', components: {decades: false, year: false, month: false, date: false, hours: true, minutes: true, seconds: false,},},});
+                                    const openingTimePicker = new tempusDominus.TempusDominus(document.getElementById("formLocationOpeningTime"), { display: {icons:{type:"icons", up:"bi bi-arrow-up", down:"bi bi-arrow-down"}, viewMode: 'clock', components: {decades: false, year: false, month: false, date: false, hours: true, minutes: true, seconds: false,},},});
                                 </script>
                             </div>
                         </div>
                         <div class="col">
-                            <label for="datetimepicker1Input" class="form-label mb-1">Closing time</label>
-                            <div class="input-group" id="timePickerClosing" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                <input id="datetimepicker1Input" type="text" class="form-control" data-td-target="#datetimepicker1"/>
-                                <span class="input-group-text" data-td-target="#datetimepicker1" data-td-toggle="datetimepicker">
+                            <label for="formLocationClosingTimeInput" class="form-label mb-1">Closing time</label>
+                            <div class="input-group" id="formLocationClosingTime" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="formLocationClosingTimeInput" type="time" class="form-control"/>
+                                <span class="input-group-text" data-td-toggle="datetimepicker">
                                     <i class="bi bi-clock-fill"></i>
                                 </span>
                                 <script type="text/javascript">
-                                    const picker2 = new tempusDominus.TempusDominus(document.getElementById('timePickerClosing'), { display: {icons:{type:"icons", up:"bi bi-arrow-up", down:"bi bi-arrow-down"}, viewMode: 'clock', components: {decades: false, year: false, month: false, date: false, hours: true, minutes: true, seconds: false,},},});
+                                    const closingTimePicker = new tempusDominus.TempusDominus(document.getElementById("formLocationClosingTime"), { display: {icons:{type:"icons", up:"bi bi-arrow-up", down:"bi bi-arrow-down"}, viewMode: 'clock', components: {decades: false, year: false, month: false, date: false, hours: true, minutes: true, seconds: false,},},});
                                 </script>
                             </div>
                         </div>
                     </div>
                     <div class="mt-2">
-                        <label for="formWebsiteURL" class="mb-1">Email address</label>
-                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="contact@example.com" minlength="6" maxlength="320">
+                        <label for="formLocationEmail" class="mb-1">Email address</label>
+                        <input type="email" class="form-control" id="formLocationEmail" placeholder="contact@example.com" minlength="6" maxlength="320">
                     </div>
                     <div class="mt-2">
-                        <label for="formWebsiteURL" class="mb-1">Phone number</label>
-                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="+447776340000" minlength="14" maxlength="14">
+                        <label for="formLocationPhone" class="mb-1">Phone number</label>
+                        <input type="tel" class="form-control" id="formLocationPhone" placeholder="+44000000000" minlength="14" maxlength="14">
                     </div>
                 </div>
             </div>
@@ -55,23 +55,23 @@
                 <div class="card-body">
                     <h5 class="card-title">Address</h5>
                     <div>
-                        <label for="formWebsiteURL" class="mb-1">Postcode</label>
-                        <input type="email" class="form-control" id="formWebsiteURL" minlength="5" maxlength="8">
+                        <label for="formLocationPostcode" class="mb-1">Postcode</label>
+                        <input type="text" class="form-control" id="formLocationPostcode" minlength="5" maxlength="8">
                     </div>
                     <div class="mt-2">
-                        <label for="formWebsiteURL" class="mb-1">Address Line 1 (or company name)</label>
-                        <input type="email" class="form-control" id="formWebsiteURL" minlength="1" maxlength="35">
+                        <label for="formAddressLine1" class="mb-1">Address Line 1 (or company name)</label>
+                        <input type="text" class="form-control" id="formAddressLine1" minlength="1" maxlength="35">
                     </div>
                     <div class="mt-2">
-                        <label for="formWebsiteURL" class="mb-1">Address Line 2 (optional)</label>
-                        <input type="email" class="form-control" id="formWebsiteURL" minlength="1" maxlength="35">
+                        <label for="formAddressLine2" class="mb-1">Address Line 2 (optional)</label>
+                        <input type="text" class="form-control" id="formAddressLine2" minlength="1" maxlength="35">
                     </div>
                     <div class="mt-2">
-                        <label for="formWebsiteURL" class="mb-1">Town/City</label>
-                        <input type="email" class="form-control" id="formWebsiteURL" minlength="1" maxlength="35">
+                        <label for="formAddressTown" class="mb-1">Town/City</label>
+                        <input type="text" class="form-control" id="formAddressTown" minlength="1" maxlength="35">
                     </div>
                     <div class="mt-2">
-                        <label for="formWebsiteURL" class="mb-1">Country</label>
+                        <label for="formAddressCountry" class="mb-1">Country</label>
                         <select class="form-select">
                             <option>United Kingdom</option>
                             <option>France</option>
@@ -90,8 +90,8 @@
                 <div class="card-body">
                     <h5 class="card-title">Further details</h5>
                     <div>
-                        <label for="formWebsiteURL" class="mb-1">Description</label>
-                        <textarea type="email" class="form-control" id="formWebsiteURL" placeholder="We are a modern co-working space situated within London." style="resize: none;" minlength="20" maxlength="300"></textarea>
+                        <label for="formLocationDescription" class="mb-1">Description</label>
+                        <textarea type="email" class="form-control" id="formLocationDescription" placeholder="We are a modern co-working space situated within London." style="resize: none;" minlength="20" maxlength="300"></textarea>
                     </div>
                     <div class="container mt-3">
                         <div class="row">
@@ -101,8 +101,8 @@
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
                                     </svg>
                                     <div class="card-body">
-                                        <label for="formWebsiteURL" class="mb-1">Image URL</label>
-                                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="https://example.com/image.png" maxlength="200">
+                                        <label for="formLocationImage1" class="mb-1">Image URL</label>
+                                        <input type="email" class="form-control" id="formLocationImage1" placeholder="https://example.com/image.png" maxlength="200">
                                     </div>
                                 </div>
                             </div>
@@ -112,8 +112,8 @@
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
                                     </svg>
                                     <div class="card-body">
-                                        <label for="formWebsiteURL" class="mb-1">Image URL</label>
-                                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="https://example.com/image.png" maxlength="200">
+                                        <label for="formLocationImage2" class="mb-1">Image URL</label>
+                                        <input type="email" class="form-control" id="formLocationImage2" placeholder="https://example.com/image.png" maxlength="200">
                                     </div>
                                 </div>
                             </div>
@@ -123,8 +123,8 @@
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
                                     </svg>
                                     <div class="card-body">
-                                        <label for="formWebsiteURL" class="mb-1">Image URL</label>
-                                        <input type="email" class="form-control" id="formWebsiteURL" placeholder="https://example.com/image.png" maxlength="200">
+                                        <label for="formLocationImage3" class="mb-1">Image URL</label>
+                                        <input type="email" class="form-control" id="formLocationImage3" placeholder="https://example.com/image.png" maxlength="200">
                                     </div>
                                 </div>
                             </div>
