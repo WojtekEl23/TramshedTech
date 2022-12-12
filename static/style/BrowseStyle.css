@@ -78,7 +78,7 @@ h1 {
 .card_content {
   padding: 1rem;
   /*background: linear-gradient(90deg, #232526, #414345);*/
-  background: linear-gradient(45deg, #ece9e6, #ffffff);
+  background: linear-gradient(45deg, #ece9e6, #f0efeb);
 }
 
 .card_title {

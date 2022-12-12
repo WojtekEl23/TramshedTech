@@ -8,6 +8,7 @@ from database.database import Database
 from flask_login import LoginManager, UserMixin, login_required, login_user, logout_user, current_user
 from functools import wraps
 import gc
+import math
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "wuviuvbiuwb"
@@ -170,9 +171,10 @@ def delete_location(location):
 @app.route("/browse", methods=["GET"])
 def browse_all():
 
-    locations_list = database.try_read_locations(record_limit=2)
-    print(locations_list[0].photos)
-    return render_template("EveryLocation.html", locations = locations_list)
+    locations_list = database.try_read_locations(0, 4)
+    pages_count = math.ceil(database.count_locations()/4)
+
+    return render_template("EveryLocation.html", locations = locations_list, pages = pages_count)
 
 if __name__ == "__main__":
     app.run(debug=True)
