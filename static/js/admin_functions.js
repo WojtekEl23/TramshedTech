@@ -117,7 +117,7 @@ function refreshCardImage(cardNumber) {
     if (url == "") {
         return;
     }
-    $(card).find("svg").replaceWith(`<img src="${url}" class="card-img-top img-fluid">`)
+    $(card).find("svg").replaceWith(`<img src="${url}" class="card-img-top img-fluid overflow-hidden" style="max-height:9.5rem;">`)
 }
 
 function filterKeyUp(textbox) {
