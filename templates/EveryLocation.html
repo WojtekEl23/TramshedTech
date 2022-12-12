@@ -3,7 +3,7 @@
 <script src="/static/js/browseFunctions.js"></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='style/BrowseStyle.css') }}">
 <div class="main">
-  <h1>Browse all of our locations here</h1>
+  <h1 class="font-weght-bold">Browse All Our Locations Here</h1>
   <ul class="cards" id="cardList">
     {% for location in locations %} <!--{{location.photos[0]}}-->
     <li class="cards_item">
