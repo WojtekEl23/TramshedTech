@@ -175,6 +175,29 @@ def browse_all():
     pages_count = math.ceil(database.count_locations()/4)
 
     return render_template("EveryLocation.html", locations = locations_list, pages = pages_count)
+@app.route('/Login', methods=['GET', 'POST'])
+def login():
+    message = ''
+
+    if request.method == 'POST' and 'username' in request.form and 'password' in request.form:
+
+        username = request.form['username']
+        password = request.form['password']
+        account = database.try_read_user(username, password)
+
+        if account:
+
+            session['loggedin'] = True
+            session['username'] = username
+            session['password'] = password
+
+            return render_template("Admin/single_page_admin.html")
+        else:
+
+            message = 'Incorrect username/password!'
+            print(message)
+            flash(message, category="error")
+
 
 if __name__ == "__main__":
     app.run(debug=True, ssl_context='adhoc')
