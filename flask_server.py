@@ -197,6 +197,7 @@ def login():
             message = 'Incorrect username/password!'
             print(message)
             flash(message, category="error")
+            return render_template('Login.html', message=message)
 
 
 if __name__ == "__main__":
