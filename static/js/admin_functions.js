@@ -150,7 +150,7 @@ function appendLocationsRow(location) {
     $("#existingLocationsTableBody").append(clone);
 }
 
-function collectInputForm() {
+async function collectInputForm() {
     let form = $("#formLocation");
 
     let location_obj = {"Name":"", "Address":"", "Main_Photo":"", "Additional_Photos":"", "Description":"", "Website":"", "Email":"", "Phone_Number":"", "Opening_Hours":"", "Checkin_Instructions":""};
@@ -221,6 +221,8 @@ function collectInputForm() {
     });
 
     console.log(location_obj);
+
+    await asyncAjaxUploadLocations([location_obj]);
 }
 
 async function asyncAjaxDeleteLocation(strLocationName) {
@@ -243,9 +245,16 @@ function ajaxDeleteAll() {
     return $.ajax({url: `/locations`, type: "DELETE", async: false, timeout:100}).status;
 }
 
-function ajaxUploadFromFile(locationsData) {
-    /* Yes, synchronous requests are bad. This is just for testing.*/
-    return $.ajax({url: `/locations`, type: "POST", async: false, timeout:100, data: locationsData, contentType: 'application/json'}).status;
+async function asyncAjaxUploadLocations(locations) {
+    return await $.ajax({
+        url: "/locations",
+        type: "POST",
+        timeout:100,
+        data: JSON.stringify(locations),
+        contentType: 'application/json'}).catch(error => {
+            console.error(error);
+            return undefined;
+        });
 }
 
 async function asyncAjaxToggleLocationVisibility(location, visibility) {
