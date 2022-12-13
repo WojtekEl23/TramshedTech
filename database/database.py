@@ -146,6 +146,7 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
+
     def count_locations(self):
         command = "SELECT COUNT(*) FROM LOCATIONS;"
         self.__cursor.execute(command)
@@ -180,9 +181,9 @@ class Database:
         return locations
 
 
-
-    # Can we deprecate this with try_read_locations?
-    def try_Read_All_Locations(self):
+    def try_Locations_Search(self, searchQuery):
+        command = "SELECT * FROM LOCATIONS WHERE NAME LIKE ?;"
+        #while the search no longer uses this, it's necessary for the geocoding stuff I'm doing
         try:
             self.__cursor.execute(command,['%'+searchQuery+'%'])
             data = self.__cursor.fetchall()

@@ -3,12 +3,12 @@ body{
   padding: 0;
 }
 .container{
-max-width: 40%;
-max-height: 20%;
-min-width: 20%;
-min-height: 5%;
-position: relative;
-right: 1px;
+  max-width: 40%;
+  max-height: 20%;
+  min-width: 20%;
+  min-height: 10%;
+  position: relative;
+  right: 1px;
 }
 
 .heading{
@@ -19,12 +19,12 @@ right: 1px;
 }
 .details{
   text-align: left;
-  padding: 10px 0 0 70px;
+  padding: 10px 50px 0 70px;
   margin: 0;
 
 }
 .facility-icon{
-  position relative;
+  position: relative;
   width:25px;
   height: 25px;
   margin: 2px;
@@ -55,9 +55,28 @@ right: 1px;
   padding-left: 50px;
   width: auto;
 }
+.explanationText{
+  margin-left: 10px;
+}
+.spaces{
+  overflow-y: scroll;
+  height: 550px;
+  width:58%;
+  display: flex;
+  flex-direction: column;
+}
+.spaceName{
+  font-size: 30px;
+  font-style: bold;
+  text-decoration: underline;
+}
 .sep-container{
+  list-style: none;
   border: 1px solid black;
-  margin: 10px 0 0 0;
+  margin-left: 20px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  padding-bottom: 10px;
 }
 .login-box {
     margin-top: 25px;
@@ -202,9 +221,10 @@ label {
 #close{
   position: relative;
 }
+
 .carousel-inner > .carousel-item > img {
   width: 500px;
-  height: 250px;
+  height: 300px;
 }
 .facility-txt{
   color: #838383;
@@ -218,7 +238,7 @@ label {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  margin-top: 15px;
+  margin-top: 200px;
 }
 .details-flex{
   display: flex;
@@ -237,3 +257,14 @@ label {
 input.invalid {
   border-color: red;
 }
+#map {
+  margin-right: 10px;
+  height: 550px;
+  width: 41.15%;
+  position: relative;
+  float: right;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
