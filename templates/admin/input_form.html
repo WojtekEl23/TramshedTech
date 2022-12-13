@@ -1,5 +1,4 @@
-<form class="container-sm validated" novalidate>
-
+<form class="container-sm was-validated" id="formLocation" novalidate>
     <div class="row">
         <div class="col">
             <div class="card">
@@ -7,9 +6,9 @@
                     <h5 class="card-title">Basic details</h5>
                     <div>
                         <label for="formLocationName" class="mb-1">Name</label>
-                        <input type="text" class="form-control" id="formLocationName" placeholder="Example Ltd" minlength="5" maxlength="30" autocomplete="off" required>
+                        <input type="text" class="form-control" id="formLocationName" placeholder="Example Ltd" minlength="3" maxlength="30" autocomplete="off" required>
                         <div class="valid-feedback">Valid name.</div>
-                        <div class="invalid-feedback">Provide a name between 5 and 30 characters.</div>
+                        <div class="invalid-feedback">Provide a name between 3 and 30 characters.</div>
                     </div>
                     <div class="mt-2">
                         <label for="formLocationURL" class="mb-1">Website address</label>
@@ -55,7 +54,7 @@
                     </div>
                     <div class="mt-2">
                         <label for="formLocationPhone" class="mb-1">Phone number (optional)</label>
-                        <input type="tel" class="form-control" id="formLocationPhone" autocomplete="off" placeholder="+44000000000" minlength="14" maxlength="14">
+                        <input type="tel" class="form-control" id="formLocationPhone" autocomplete="off" placeholder="01746 000000" minlength="11" maxlength="12">
                         <div class="invalid-feedback">Invalid phone number.</div>
                     </div>
                 </div>
@@ -90,7 +89,7 @@
                     </div>
                     <div class="mt-2">
                         <label for="formAddressCountry" class="mb-1">Country</label>
-                        <select autocomplete="off" class="form-select">
+                        <select id="formAddressCountry" autocomplete="off" class="form-select">
                             <option>United Kingdom</option>
                             <option>France</option>
                             <option>Germany</option>
@@ -111,7 +110,7 @@
                         <label for="formLocationDescription" class="mb-1">Description</label>
                         <textarea type="email" class="form-control" id="formLocationDescription" placeholder="We are a modern co-working space situated within London." style="resize: none;" minlength="20" maxlength="300" autocomplete="off" required></textarea>
                         <div class="valid-feedback">Valid description.</div>
-                        <div class="invalid-feedback">Provide a description of your business.</div>
+                        <div class="invalid-feedback">Provide a description of your business between 20 and 300 characters.</div>
                     </div>
                     <div class="container mt-3">
                         <div class="row" id="imageUploadContainer">
@@ -144,7 +143,7 @@
                                         <div class="input-group mb-3">
                                             <input type="url" id="formLocationImage2" disabled class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" autocomplete="off" maxlength="200">
                                             <span class="input-group-text p-0" id="basic-addon2">
-                                                <btn class="btn" onclick="refreshCardImage(2);">
+                                                <btn class="btn" type="button" onclick="refreshCardImage(2);">
                                                     <i class="bi bi-arrow-clockwise"></i>
                                                 </btn>
                                             </span>
@@ -166,7 +165,7 @@
                                         <div class="input-group mb-3">
                                             <input type="url" id="formLocationImage3" disabled class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" autocomplete="off" maxlength="200">
                                             <span class="input-group-text p-0" id="basic-addon2">
-                                                <btn class="btn" onclick="refreshCardImage(3);">
+                                                <btn class="btn" type="button" onclick="refreshCardImage(3);">
                                                     <i class="bi bi-arrow-clockwise"></i>
                                                 </btn>
                                             </span>
@@ -189,8 +188,8 @@
                 <div class="card-body container">
                     <div class="row">
                         <div class="col d-flex justify-content-end">
-                            <button class="btn btn-secondary me-2">Cancel</button>
-                            <button class="btn btn-primary" type="submit">Save</button>
+                            <button class="btn btn-secondary me-2" type="button">Cancel</button>
+                            <button class="btn btn-primary" type="button" onclick="collectInputForm();">Save</button>
                         </div>
                     </div>
                 </div>

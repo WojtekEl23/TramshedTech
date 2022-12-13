@@ -150,10 +150,71 @@ function appendLocationsRow(location) {
     $("#existingLocationsTableBody").append(clone);
 }
 
-function validateInputForm() {
-    let template = document.querySelector("#imageCard");
-    let clone = template.content.cloneNode(true);
-    $("#imageUploadContainer").append(clone);
+function collectInputForm() {
+    let form = $("#formLocation");
+
+    let location_obj = {"Name":"", "Address":"", "Main_Photo":"", "Additional_Photos":"", "Description":"", "Website":"", "Email":"", "Phone_Number":"", "Opening_Hours":"", "Checkin_Instructions":""};
+    $(form).find("input, select").each(function() {
+        
+        switch($(this).attr("id")) {
+
+            case "formLocationName":
+                location_obj["Name"] = $(this).val();
+                break;
+
+            case "formLocationURL":
+                location_obj["Website"] = $(this).val();
+                break;
+
+            case "formLocationOpeningTimeInput":
+                location_obj["Opening_Hours"] = `${$(this).val()} - ${form.find("#formLocationClosingTimeInput").val()}`;
+                break;
+
+            case "formLocationEmail":
+                location_obj["Email"] = $(this).val();
+                break;
+
+            case "formLocationPhone":
+                location_obj["Phone_Number"] = $(this).val();
+                break;
+
+            case "formAddressLine1":
+                location_obj["Address"] += $(this).val();
+                break;
+
+            case "formAddressLine2":
+                location_obj["Address"] += `, ${$(this).val()}`;
+                break;
+
+            case "formAddressTown":
+                location_obj["Address"] += `, ${$(this).val()}`;
+                break;
+
+            case "formLocationPostcode":
+                location_obj["Address"] += `, ${$(this).val()}`;
+                break;
+
+            case "formAddressCountry":
+                location_obj["Address"] += `, ${$(this).val()}`;
+                break;
+
+            case "formLocationDescription":
+                location_obj["Description"] += $(this).val();
+                break;
+
+            case "formLocationImage1":
+                location_obj["Main_Photo"] += $(this).val();
+                break;
+
+            case "formLocationImage2":
+                location_obj["Additional_Photos"] += `${$(this).val()},`;
+                break;
+
+            case "formLocationImage3":
+                location_obj["Additional_Photos"] += `${$(this).val()},`;
+                break;
+        }
+    });
 }
 
 async function asyncAjaxDeleteLocation(strLocationName) {
