@@ -225,6 +225,12 @@ async function collectInputForm() {
     await asyncAjaxUploadLocations([location_obj]);
 }
 
+function clearInputForm() {
+    $("#formLocation").find("input, select, textarea").each(function() {
+        $(this).val("");
+    });
+}
+
 async function asyncAjaxDeleteLocation(strLocationName) {
     /* Async request to delete location with the given name, returning JSON if successful
     and undefined if not. */

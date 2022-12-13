@@ -6,13 +6,13 @@
                     <h5 class="card-title">Basic details</h5>
                     <div>
                         <label for="formLocationName" class="mb-1">Name</label>
-                        <input type="text" class="form-control" id="formLocationName" placeholder="Example Ltd" minlength="3" maxlength="30" autocomplete="off" required>
+                        <input type="text" class="form-control" id="formLocationName" placeholder="Example Ltd" minlength="3" maxlength="30" required>
                         <div class="valid-feedback">Valid name.</div>
                         <div class="invalid-feedback">Provide a name between 3 and 30 characters.</div>
                     </div>
                     <div class="mt-2">
                         <label for="formLocationURL" class="mb-1">Website address</label>
-                        <input type="url" class="form-control" id="formLocationURL" placeholder="https://example.com" autocomplete="off" minlength="5" maxlength="253" required>
+                        <input type="url" class="form-control" id="formLocationURL" placeholder="https://example.com" minlength="5" maxlength="253" required>
                         <div class="valid-feedback">Valid link.</div>
                         <div class="invalid-feedback">Provide a link to your website.</div>
                     </div>
@@ -20,7 +20,7 @@
                         <div class="col">
                             <label for="formLocationOpeningTimeInput" class="form-label mb-1">Opening time</label>
                             <div class="input-group" id="formLocationOpeningTime" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                <input id="formLocationOpeningTimeInput" type="time" autocomplete="off" class="form-control" minlength="5" maxlength="5" required/>
+                                <input id="formLocationOpeningTimeInput" type="time" class="form-control" minlength="5" maxlength="5" required/>
                                 <span class="input-group-text" data-td-toggle="datetimepicker">
                                     <i class="bi bi-clock-fill"></i>
                                 </span>
@@ -34,7 +34,7 @@
                         <div class="col">
                             <label for="formLocationClosingTimeInput" class="form-label mb-1">Closing time</label>
                             <div class="input-group" id="formLocationClosingTime" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                <input id="formLocationClosingTimeInput" type="time" autocomplete="off" class="form-control" minlength="5" maxlength="5" required/>
+                                <input id="formLocationClosingTimeInput" type="time" class="form-control" minlength="5" maxlength="5" required/>
                                 <span class="input-group-text" data-td-toggle="datetimepicker">
                                     <i class="bi bi-clock-fill"></i>
                                 </span>
@@ -48,13 +48,13 @@
                     </div>
                     <div class="mt-2">
                         <label for="formLocationEmail" class="mb-1">Email address</label>
-                        <input type="email" class="form-control" id="formLocationEmail" autocomplete="off" placeholder="contact@example.com" minlength="6" maxlength="320" required>
+                        <input type="email" class="form-control" id="formLocationEmail" placeholder="contact@example.com" minlength="6" maxlength="320" required>
                         <div class="valid-feedback">Valid email address.</div>
                         <div class="invalid-feedback">Provide the email address of your business.</div>
                     </div>
                     <div class="mt-2">
                         <label for="formLocationPhone" class="mb-1">Phone number (optional)</label>
-                        <input type="tel" class="form-control" id="formLocationPhone" autocomplete="off" placeholder="01746 000000" minlength="11" maxlength="12">
+                        <input type="tel" class="form-control" id="formLocationPhone" placeholder="01746 000000" minlength="11" maxlength="12">
                         <div class="invalid-feedback">Invalid phone number.</div>
                     </div>
                 </div>
@@ -66,30 +66,30 @@
                     <h5 class="card-title">Address</h5>
                     <div class="mt-2">
                         <label for="formAddressLine1" class="mb-1">Address Line 1 (or business name)</label>
-                        <input type="text" class="form-control" id="formAddressLine1" autocomplete="off" minlength="1" maxlength="35" required>
+                        <input type="text" class="form-control" id="formAddressLine1" minlength="1" maxlength="35" required>
                         <div class="valid-feedback">Valid address line.</div>
                         <div class="invalid-feedback">Provide the first address line of your business.</div>
                     </div>
                     <div class="mt-2">
                         <label for="formAddressLine2" class="mb-1">Address Line 2 (optional)</label>
-                        <input type="text" class="form-control" id="formAddressLine2" autocomplete="off" minlength="1" maxlength="35">
+                        <input type="text" class="form-control" id="formAddressLine2" minlength="1" maxlength="35">
                         <div class="invalid-feedback">Invalid address line.</div>
                     </div>
                     <div class="mt-2">
                         <label for="formAddressTown" class="mb-1">Town/City</label>
-                        <input type="text" class="form-control" id="formAddressTown" autocomplete="off" minlength="1" maxlength="35" required>
+                        <input type="text" class="form-control" id="formAddressTown" minlength="1" maxlength="35" required>
                         <div class="valid-feedback">Valid town/city.</div>
                         <div class="invalid-feedback">Provide the town/city of your business.</div>
                     </div>
                     <div class="mt-2">
                         <label for="formLocationPostcode" class="mb-1">Postcode</label>
-                        <input type="text" class="form-control" id="formLocationPostcode" autocomplete="off" minlength="5" maxlength="8" required>
+                        <input type="text" class="form-control" id="formLocationPostcode" minlength="5" maxlength="8" required>
                         <div class="valid-feedback">Valid postcode.</div>
                         <div class="invalid-feedback">Provide the postcode of your business.</div>
                     </div>
                     <div class="mt-2">
                         <label for="formAddressCountry" class="mb-1">Country</label>
-                        <select id="formAddressCountry" autocomplete="off" class="form-select">
+                        <select id="formAddressCountry" class="form-select" required>
                             <option>United Kingdom</option>
                             <option>France</option>
                             <option>Germany</option>
@@ -108,13 +108,13 @@
                     <h5 class="card-title">Further details</h5>
                     <div>
                         <label for="formLocationDescription" class="mb-1">Description</label>
-                        <textarea type="text" class="form-control" id="formLocationDescription" placeholder="We are a modern co-working space situated within London." style="resize: none;" minlength="20" maxlength="300" autocomplete="off" required></textarea>
+                        <textarea type="text" class="form-control" id="formLocationDescription" placeholder="We are a modern co-working space situated within London." style="resize: none;" minlength="20" maxlength="300" required></textarea>
                         <div class="valid-feedback">Valid description.</div>
                         <div class="invalid-feedback">Provide a description of your business between 20 and 300 characters.</div>
                     </div>
                     <div>
                         <label for="formLocationCheckin" class="mb-1 mt-3">Check-in instructions</label>
-                        <textarea type="text" class="form-control" id="formLocationCheckin" placeholder="Using your access code, please check-in using the touchscreen in reception." style="resize: none;" minlength="20" maxlength="300" autocomplete="off" required></textarea>
+                        <textarea type="text" class="form-control" id="formLocationCheckin" placeholder="Using your access code, please check-in using the touchscreen in reception." style="resize: none;" minlength="20" maxlength="300" required></textarea>
                         <div class="valid-feedback">Valid instructions.</div>
                         <div class="invalid-feedback">Provide provide check-in instructions between 20 and 300 characters.</div>
                     </div>
@@ -128,7 +128,7 @@
                                     <div class="card-body container-flex">
                                         <label for="formLocationImage1" class="mb-1">Image URL</label>
                                         <div class="input-group mb-3">
-                                            <input type="url" id="formLocationImage1" class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" autocomplete="off" maxlength="200" required>
+                                            <input type="url" id="formLocationImage1" class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" maxlength="200" required>
                                             <span class="input-group-text p-0" id="basic-addon2">
                                                 <btn class="btn" onclick="refreshCardImage(1);">
                                                     <i class="bi bi-arrow-clockwise"></i>
@@ -147,7 +147,7 @@
                                     <div class="card-body container-flex">
                                         <label for="formLocationImage2" class="mb-1">Image URL</label>
                                         <div class="input-group mb-3">
-                                            <input type="url" id="formLocationImage2" disabled class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" autocomplete="off" maxlength="200">
+                                            <input type="url" id="formLocationImage2" disabled class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" maxlength="200">
                                             <span class="input-group-text p-0" id="basic-addon2">
                                                 <btn class="btn" type="button" onclick="refreshCardImage(2);">
                                                     <i class="bi bi-arrow-clockwise"></i>
@@ -169,7 +169,7 @@
                                     <div class="card-body container-flex">
                                         <label for="formLocationImage3" class="mb-1">Image URL</label>
                                         <div class="input-group mb-3">
-                                            <input type="url" id="formLocationImage3" disabled class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" autocomplete="off" maxlength="200">
+                                            <input type="url" id="formLocationImage3" disabled class="form-control" placeholder="https://example.com/image.png" aria-label="Website URL" aria-describedby="basic-addon2" maxlength="200">
                                             <span class="input-group-text p-0" id="basic-addon2">
                                                 <btn class="btn" type="button" onclick="refreshCardImage(3);">
                                                     <i class="bi bi-arrow-clockwise"></i>
@@ -194,7 +194,7 @@
                 <div class="card-body container">
                     <div class="row">
                         <div class="col d-flex justify-content-end">
-                            <button class="btn btn-secondary me-2" type="button">Cancel</button>
+                            <button class="btn btn-secondary me-2" type="button" onclick="clearInputForm();">Cancel</button>
                             <button class="btn btn-primary" type="button" onclick="collectInputForm();">Save</button>
                         </div>
                     </div>
