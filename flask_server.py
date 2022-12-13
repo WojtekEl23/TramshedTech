@@ -8,12 +8,13 @@ from database.database import Database
 from flask_login import LoginManager, UserMixin, login_required, login_user, logout_user, current_user
 from functools import wraps
 import gc
+import math
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "wuviuvbiuwb"
 
 # Constant. Path to the database
-DATABASE = "database/database.db"
+DATABASE = "database/data/database.db"
 
 database = Database(DATABASE)
 database.create_tables()
@@ -22,17 +23,35 @@ database.create_tables()
 def myRedirect():
     return redirect("/static/SpacesList.html")
 
-#Route to accept bulk location uploads
+@app.route("/locations", methods=["GET"])
+def GetLocations():
 
-@app.route("/locations", methods=['POST', 'GET'])
-def MultipleLocationUpload():
-# Flask parses the JSON for us, returning HTTP 400 if invalid or empty
+    # Row index to begin reading records from
+    offset = request.args.get("offset", default=0, type=int)
+    limit = request.args.get("limit", default=5, type=int)
+
+    # If start index unspecified or out of range, use 0
+    offset = offset if offset > -1 else 0
+
+    # If limit unspecified or out of range, enforce 5
+    limit = limit if 1 <= limit <= 5 else 5
+
+    locations = database.try_read_locations(offset, limit)
+
+    locations_json = json.dumps([[location.__dict__ for location in locations], [{"next":f"/locations?offset={offset + limit}"}]])
+
+    return Response(response=locations_json, status=200, mimetype="application/json")
+
+#Route to accept bulk location uploads
+@app.route("/locations", methods=["POST"])
+def InsertLocations():
+    # Flask parses the JSON for us, returning HTTP 400 if invalid or empty
     locations_dict_list = request.json
 
     accumulated_errors = []
     locations_obj_list = []
 
-# For each location in the given list, create a new Location object and append to list
+    # For each location in the given list, create a new Location object and append to list
     for location_dict in locations_dict_list:
         try:
             location_obj = None
@@ -46,9 +65,9 @@ def MultipleLocationUpload():
             location_obj.description = location_dict["Description"]
             location_obj.website = location_dict["Website"]
             location_obj.email = location_dict["Email"]
-            location_obj.phone_number = location_dict["Phone_Number"]
-            location_obj.opening_hours = location_dict["Opening_Hours"]
-            location_obj.checkin_instructions = location_dict["Checkin_Instructions"]
+            location_obj.phone = location_dict["Phone_Number"]
+            location_obj.openinghours = location_dict["Opening_Hours"]
+            location_obj.instructions = location_dict["Checkin_Instructions"]
 
             locations_obj_list.append(location_obj)
 
@@ -64,17 +83,12 @@ def MultipleLocationUpload():
                 # Creates log if the location was provided without any other key
                 accumulated_errors.append({location_obj.name:str(exception)})
 
-# If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
+    # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
     if len(accumulated_errors) > 0:
-        return Response(response=json.dumps(errorLog), status=500, mimetype='application/json')
+        return Response(response=json.dumps(accumulated_errors), status=500, mimetype='application/json')
     else:
         database.create_locations(locations_obj_list)
         return Response(status=200)
-
-@app.route("/locations/search", methods=['POST'])
-def locationSearch():
-    searchQuery = request.form['query']
-    return database.try_Locations_Search(searchQuery)
 
 @app.route("/locations/<location>", methods=["GET"])
 def read_location(location):
@@ -82,52 +96,85 @@ def read_location(location):
     if found == False:
         return "not found"
 
+    format = request.args.get("format")
+    if format == "json":
+        return Response(status=200, response=json.dumps(location_obj.__dict__), mimetype='application/json')
 
     return render_template("Locations.html", location = location_obj)
 
+@app.route("/admin", methods=["GET"])
+def administrator_portal():
+
+    locations_list = database.try_read_locations(5)
+
+    return render_template("/admin/single_page_admin.html", locations = locations_list)
 
 @app.route("/locations/<location>", methods=["POST"])
 def modify_location(location):
     user_input = request.json
     try:
         location_obj = Location(user_input["Name"])
-        location_obj.address = user_input["Address"]
-        location_obj.description = user_input["Description"]
-        location_obj.website = user_input["Website"]
-        location_obj.phone_number = user_input["Phone_Number"]
-        location_obj.opening_hours = user_input["Opening_Hours"]
-        location_obj.checkin_instructions = user_input["Checkin_Instructions"]
-
+        location_obj.address = user_input["Address"] if "Address" in user_input else None
+        location_obj.description = user_input["Description"] if "Description" in user_input else None
+        location_obj.website = user_input["Website"] if "Website" in user_input else None
+        location_obj.phone = user_input["Phone_Number"] if "Phone_Number" in user_input else None
+        location_obj.email = user_input["Email"] if "Email" in user_input else None
+        location_obj.openinghours = user_input["Opening_Hours"] if "Opening_Hours" in user_input else None
+        location_obj.instructions = user_input["Checkin_Instructions"] if "Checkin_Instructions" in user_input else None
         database.update_location(location_obj)
+
     except KeyError:
         print("Error")
 
     return "Success"
 
-@app.route('/Login', methods=['GET', 'POST'])
-def login():
-    message = ''
+@app.route("/locations/<location>/visibility", methods=["POST"])
+def location_visibility(location):
 
-    if request.method == 'POST' and 'username' in request.form and 'password' in request.form:
 
-        username = request.form['username']
-        password = request.form['password']
-        account = database.try_read_user(username, password)
-
-        if account:
-
-            session['loggedin'] = True
-            session['username'] = username
-            session['password'] = password
-
-            return render_template("Admin/single_page_admin.html")
+    if (request.method == "GET"):
+        found, location_obj = database.try_read_location(location)
+        if found:
+            pass
         else:
+            pass
 
-            message = 'Incorrect username/password!'
-            print(message)
-            flash(message, category="error")
+    elif (request.method == "POST"):
 
-    return render_template('Login.html', message=message)
+        request_data = request.json
+        visibility = request_data["visibility"] if "visibility" in request_data else None
+
+        if (type(visibility) != bool):
+            return Response(status=500)
+
+        location_obj = Location(location)
+        location_obj.visibility = visibility
+        database.update_location(location_obj)
+
+    return "wow!"
+
+@app.route("/locations", methods=["DELETE"])
+def delete_all_locations():
+    database.delete_all_locations()
+
+    # Temp value for testing
+    return "success"
+
+@app.route("/locations/<location>", methods=["DELETE"])
+def delete_location(location):
+    database.delete_location(Location(location))
+
+    # Temp value for testing
+    return "success"
+
+
+@app.route("/browse", methods=["GET"])
+def browse_all():
+
+    locations_list = database.try_read_locations(0, 4)
+    pages_count = math.ceil(database.count_locations()/4)
+
+    return render_template("EveryLocation.html", locations = locations_list, pages = pages_count)
 
 if __name__ == "__main__":
     app.run(debug=True, ssl_context='adhoc')

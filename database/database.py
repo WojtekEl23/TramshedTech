@@ -3,6 +3,7 @@ This module contains the classes used for database interaction
 """
 
 import sqlite3
+import json
 
 class Location:
     """
@@ -16,9 +17,14 @@ class Location:
         self.description = None
         self.website = None
         self.email = None
-        self.phone_number = None
-        self.opening_hours = None
-        self.checkin_instructions = None
+        self.phone = None
+        self.openinghours = None
+        self.instructions = None
+        self.visibility = None
+
+    # https://pynative.com/make-python-class-json-serializable/
+    def toJSON(self):
+        return json.dumps(self.__dict__)
 
 class User():
 
@@ -62,7 +68,7 @@ class Database:
         schema = """CREATE TABLE IF NOT EXISTS LOCATIONS
         (NAME TEXT PRIMARY KEY, ADDRESS TEXT, DESCRIPTION TEXT,
         WEBSITE TEXT, EMAIL TEXT, PHONE TEXT, OPENINGHOURS TEXT,
-        INSTRUCTIONS TEXT);"""
+        INSTRUCTIONS TEXT, VISIBILITY INTEGER);"""
 
         self.__cursor.execute(schema)
 
@@ -75,6 +81,10 @@ class Database:
         self.__cursor.execute(schema)
         self.__connection.commit()
 
+        command= """INSERT OR IGNORE INTO ADMIN(USERNAME, PASSWORD) VALUES ("admin", "admin1")"""
+        self.__cursor.execute(command)
+        self.__connection.commit()
+
     def create_location(self, location: Location):
         """
         Accepts a Location object and adds to the SQL database.
@@ -82,15 +92,15 @@ class Database:
         :return: Nothing
         """
 
-        command = """REPLACE INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
-            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS)
-            VALUES (?,?,?,?,?,?,?,?)"""
+        command = """INSERT INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
+            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY)
+            VALUES (?,?,?,?,?,?,?,?,1)"""
 
         try:
             self.__cursor.execute(command, (location.name, location.address,
             location.description, location.website, location.email,
-            location.phone_number, location.opening_hours,
-            location.checkin_instructions))
+            location.phone, location.openinghours,
+            location.instructions))
 
             for url in location.photos:
                 command = "INSERT INTO PHOTOS(NAME, URL) VALUES (?,?);"
@@ -112,6 +122,8 @@ class Database:
         for location in locations:
             self.create_location(location)
 
+
+
     def try_read_location(self, name: str) -> tuple[bool, Location]:
         """
         Queries the SQL database to find location by name,
@@ -127,26 +139,47 @@ class Database:
         if data is None:
             return (False, None)
 
-        try:
-            location = Location(data[0])
-            location.address = data[1]
-            location.description = data[2]
-            location.website = data[3]
-            location.email = data[4]
-            location.phone_number = data[5]
-            location.opening_hours = data[6]
-            location.checkin_instructions = data[7]
-
-        except IndexError:
-
-            # If a value is missing in the DB, return nothing
-            return (False, None)
-
+        location = self.parse_sql_tuple(data)
         command = "SELECT URL FROM PHOTOS WHERE NAME=?;"
         self.__cursor.execute(command, [name])
         data = self.__cursor.fetchall()
         location.photos = [url[0] for url in data]
         return (True, location)
+
+
+    def count_locations(self):
+        command = "SELECT COUNT(*) FROM LOCATIONS;"
+        self.__cursor.execute(command)
+        data = self.__cursor.fetchone()
+        return data[0]
+
+    def try_read_locations(self, offset_index: int = -1, record_limit: int = -1) -> list[Location]:
+        """
+        Returns the specified number of records (unlimited by default) from the
+        given index (0 by default).
+        """
+
+        # If value is -1, SQLite ignores it and the limitations aren't enforced
+        command = f"SELECT * FROM LOCATIONS LIMIT {record_limit} OFFSET {offset_index};"
+
+        self.__cursor.execute(command)
+        data = self.__cursor.fetchall()
+
+
+        locations = []
+        for tuple in data:
+            location = self.parse_sql_tuple(tuple)
+            if location is not None:
+                locations.append(location)
+
+        for location in locations:
+            command = "SELECT URL FROM PHOTOS WHERE NAME=?;"
+            self.__cursor.execute(command, [location.name])
+            data = self.__cursor.fetchall()
+            location.photos = [url[0] for url in data]
+
+        return locations
+
 
     def try_Locations_Search(self, searchQuery):
         command = "SELECT * FROM LOCATIONS WHERE NAME LIKE ?;"
@@ -159,6 +192,14 @@ class Database:
         finally:
             return data
 
+    def delete_all_locations(self):
+        """
+        Still to implement
+        """
+
+        command = "DELETE FROM LOCATIONS;"
+        self.__cursor.execute(command)
+        self.__connection.commit()
 
     def update_location(self, location: Location):
         #functional via manual input
@@ -177,6 +218,15 @@ class Database:
         return True
 
 
+        attributes = [(attribute, value) for attribute, value in location.__dict__.items() if value != None]
+
+        command = "UPDATE LOCATIONS SET "
+        attributes_length = len(attributes)
+        for i in range(0, attributes_length):
+            command += "{value}=?{comma}".format(value=attributes[i][0], comma=", " if i<attributes_length-1 else "")
+        command += f" WHERE NAME='{location.name}';"
+        self.__cursor.execute(command, [value[1] for value in attributes])
+        self.__connection.commit()
 
     def delete_location(self, location: Location):
         """
@@ -195,6 +245,28 @@ class Database:
         except self.__connection.Error:
             self.__connection.rollback()
             raise
+
+    def parse_sql_tuple(self, record: tuple) -> Location:
+        """
+        Parses a tuple returned by SQLite, placing result in a Location object
+        """
+
+        try:
+            location = Location(record[0])
+            location.address = record[1]
+            location.description = record[2]
+            location.website = record[3]
+            location.email = record[4]
+            location.phone = record[5]
+            location.openinghours = record[6]
+            location.instructions = record[7]
+            location.visibility = True if record[8] == 1 else False
+            return location
+
+        except IndexError:
+
+            # If a value is missing in the DB, return nothing
+            return None
 
     def close(self):
         """

@@ -1,0 +1,72 @@
+{% extends "layout.html" %}{% block title %}Browse{% endblock %}
+{% block content %}
+<script src="/static/js/browseFunctions.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style/BrowseStyle.css') }}">
+<div class="main">
+  <h1 class="font-weght-bold">Browse All Our Locations Here</h1>
+  <ul class="cards" id="cardList">
+    {% for location in locations %} <!--{{location.photos[0]}}-->
+    <li class="cards_item">
+      <div class="card">
+        <div class="card_image"><img src="{{location.photos[0]}}"></div>
+        <div class="card_content">
+          <h2 class="card_title">{{location.name}}</h2>
+          <p class="card_text" id="desc">{{location.description}}</p>
+          <button class="btn card_btn" onclick="location.href='/locations/{{location.name}}'">Read More</button>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <template id="cardTemplate">
+    <li class="cards_item">
+      <div class="card">
+        <div class="card_image"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYQihXMc2Yaror169Xt0IJfLI4NwUk2lyTXpLba3yt&s"></div>
+        <div class="card_content">
+          <h2 class="card_title" id="cardTitle"></h2>
+          <p class="card_text" id="desc"></p>
+          <button class="btn card_btn" id="cardReadmore">Read More</button>
+        </div>
+      </div>
+    </li>
+  </template>
+</div>
+<nav aria-label="Page navigation">
+   <ul class="pagination m-0 justify-content-center" id="locationsListNav" style="padding: 20px;">
+      <li class="page-item"><a id="pagePrevious" class="page-link disabled">Previous</a></li>
+      <li class="page-item"><a id="page-1" class="page-link active" href="javascript:asyncEventTraverseLocationPages(0);">1</a></li>
+      {% for i in range(1, pages) %}
+      <li class="page-item"><a id="page-{{i+1}}" class="page-link" href="javascript:asyncEventTraverseLocationPages({{i*5}});">{{i+1}}</a></li>
+      {% endfor %}
+      <li class="page-item"><a id="pageNext" class="page-link {% if pages <= 1 %}disabled{% endif %}" href="javascript:asyncEventTraverseLocationPages(5);">Next</a></li>
+   </ul>
+</nav>
+
+<script type="text/javascript">
+/*
+  var i;
+  var description = document.getElementsbyClassName('.card_text');
+  for(i=0;i<description.length;i++) {
+      description[i].innerHTML = description[i].innerHTML.substring(0,80);
+  }
+  */
+/*
+  var myParagraph = $('.card_text');
+  myParagraph.text(myParagraph.text().substring(0,100))
+*/
+
+$(document).ready(function(){
+    var limit = 200;
+    $(".card_text").each(function(){
+        var paragraph = $(this).text();
+        if($.trim(paragraph).length > limit){
+            var newParagraph = paragraph.substring(0, limit);
+            var cutParagraph = paragraph.substring(limit, $.trim(paragraph).length);
+            $(this).empty().html(newParagraph);
+            $(this).append(' <strong>...</strong>');
+        }
+    });
+});
+
+</script>
+{% endblock %}

@@ -1,0 +1,288 @@
+/* Global variable to hold the instance for the modal presently displayed */
+var currentModal;
+
+/* Modal helper functions */
+function modalShowLocationDelete(strLocationName) {
+
+    currentModal = $("#modalLocationDelete");
+    $(currentModal).find("#modalLocationDeleteMessage").text(`${strLocationName} will be deleted permanently.`);
+    /*$(currentModal).find("#modalLocationDeleteExecuteButton").text("Delete");*/
+    $(currentModal).find("#modalLocationDeleteCancelButton").removeClass("disabled");
+    $(currentModal).find("#modalLocationDeleteExecuteButton").removeClass("disabled");
+    $(currentModal).find("#modalLocationDeleteExecuteButton").attr("onclick", `modalExecuteLocationDelete('${strLocationName}')`);
+    $("#alertContainer").text("");
+    currentModal.modal("show");
+}
+
+function modalExecuteLocationDelete(strLocationName) {
+    /*$(currentModal).find("#modalLocationDeleteExecuteButton").text("");*/
+    /*$(currentModal).find("#modalLocationDeleteExecuteButton").append(`<div class="spinner-border text-light spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>`);*/
+    $(currentModal).find("#modalLocationDeleteCancelButton").addClass("disabled");
+    $(currentModal).find("#modalLocationDeleteExecuteButton").addClass("disabled");
+    var result = ajaxDeleteLocation(strLocationName);
+    currentModal.modal("hide");
+    if (result == 200) {
+        showAlert("Location deleted successfully!", "success");
+    } else {
+        showAlert("Failed to delete location!", "danger");
+    }
+}
+
+function modalExecuteDeleteAll() {
+    $(currentModal).find("#modalDeleteAllCancelButton").addClass("disabled");
+    $(currentModal).find("#modalDeleteAllExecuteButton").addClass("disabled");
+    var result = ajaxDeleteAll();
+    currentModal.modal("hide");
+    if (result == 200) {
+        showAlert("All locations deleted successfully!", "success");
+    } else {
+        showAlert("Failed to delete all locations!", "danger");
+    }
+}
+
+function modalShowDeleteAll() {
+    currentModal = $("#modalDeleteAll");
+    $(currentModal).find("#modalDeleteAllExecuteButton").removeClass("disabled");
+    $(currentModal).find("#modalDeleteAllCancelButton").removeClass("disabled");
+    currentModal.modal("show");
+}
+
+/*function modalShowConfirmUpload() {
+    var fileInputElement = $("#fileInput");
+
+    if ($(fileInputElement).prop("files").length <= 0) {
+        $(fileInputElement).addClass("is-invalid");
+        return;
+    }
+
+    var file = $(fileInputElement).prop("files")[0];
+
+    var fileType = file.name.split(".").at(-1).toLowerCase();
+    
+    if (fileType != "csv" && fileType != "json") {
+        $(fileInputElement).addClass("is-invalid");
+        console.log("is invalid");
+        return;
+    }
+
+    $(fileInputElement).removeClass("is-invalid");
+
+    readFileAsync(file, fileType);
+
+    currentModal = $("#modalConfirmUpload");
+    $(currentModal).find("#modalConfirmUploadEmptyMessage").hide();
+    $(currentModal).find("#modalConfirmUploadTable").hide();
+    currentModal.modal("show");
+}*/
+
+
+/* Misc UI helper functions */
+function showAlert(message, type){
+    var innerHTML = [
+        `<div class="alert alert-${type} alert-dismissible m-3" role="alert">`,
+        `   <div>${message}</div>`,
+        '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+        '</div>'
+      ].join('')
+
+    $("#alertContainer").html(innerHTML);
+
+    setInterval(hideAlert, 2000);
+}
+
+function filterKeyUp(textbox) {
+    var value = textbox.value.toLowerCase();
+
+    $("#locationsTable tbody tr").filter(function() {
+        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+      });
+    
+}
+
+function hideAlert() {
+    clearInterval();
+    $("#alertContainer").text("");
+}
+
+function appendLocationsRow(location) {
+    let template = document.querySelector("#existingLocationsRow");
+    let clone = template.content.cloneNode(true);
+    $(clone).find("#existingLocationsRowName").text(location["name"]);
+}
+
+/* AJAX request functions */
+function ajaxDeleteLocation(strLocationName) {
+    /* Yes, synchronous requests are bad. This is just for testing.*/
+    return $.ajax({url: `/locations/${strLocationName}`, type: 'DELETE', async: false, timeout:100}).status;
+}
+
+function ajaxDeleteAll() {
+    /* Yes, synchronous requests are bad. This is just for testing.*/
+    return $.ajax({url: `/locations`, type: 'DELETE', async: false, timeout:100}).status;
+}
+
+function ajaxUploadFromFile(locationsData) {
+    /* Yes, synchronous requests are bad. This is just for testing.*/
+    return $.ajax({url: `/locations`, type: 'POST', async: false, timeout:100, data: locationsData, contentType: 'application/json'}).status;
+}
+
+function ajaxToggleLocationVisibility(location, visibility) {
+    json_data = JSON.stringify({"visibility":visibility});
+    return $.ajax({url: `/locations/${location}/visibility`, type: 'POST', async: false, timeout:100, data: json_data, contentType: 'application/json'}).status
+}
+
+function ajaxGetLocations(resultsLimit) {
+
+    
+}
+
+/* File upload functions */
+function parseFile() {
+
+    var fileInputElement = $("#fileInput");
+
+    if ($(fileInputElement).prop("files").length <= 0) {
+        $(fileInputElement).addClass("is-invalid");
+        return;
+    }
+
+    var file = $(fileInputElement).prop("files")[0];
+
+    var fileType = file.name.split(".").at(-1).toLowerCase();
+    
+    if (fileType != "csv" && fileType != "json") {
+        $(fileInputElement).addClass("is-invalid");
+        console.log("is invalid");
+        return;
+    }
+
+    $(fileInputElement).removeClass("is-invalid");
+
+    let reader = new FileReader();
+    reader.onload = function() {
+        data = reader.result;
+        if (fileType === "csv") {
+            data = convertCSVToJSON(data);
+        }
+        ajaxUploadFromFile(data);
+
+        showAlert("Data imported successfully!", "success")
+
+    }
+    reader.readAsText(file);
+}
+
+/*function validateFile(data, fileType) {
+
+    let template = document.querySelector("#confirmationTableRow");
+    const knownKeys = ["Name", "Address", "Main_Photo", "Additional_Photos", "Description", "Website", "Email", "Phone_Number", "Opening_Hours", "Checkin_Instructions"];
+
+    if (fileType === "csv") {
+        data = convertCSVToJSON(data);
+    }
+
+    data_parsed = JSON.parse(data)
+    
+    if (data_parsed.length <= 0) {
+        $("#modalConfirmUploadEmptyMessage").show();
+        return;
+    } else {
+        $("#modalConfirmUploadTable").show();
+    }
+
+    var error = false;
+    for (let i = 0; i < data_parsed.length; i++) {
+        let location_element = data_parsed[i];
+
+        let clone = template.content.cloneNode(true);
+        $(clone).find("#confirmationTableRowName").text(location_element["Name"]);
+
+        var escapedName = location_element["Name"].replace(/ /g,"_");
+        $(clone).find("#target").attr("id", escapedName);
+        $(clone).find("#expandButton").attr("data-target", `#${escapedName}`);
+
+        let keys = Object.keys(location_element);
+
+        let valid = 0;
+        for (let i = 0; i < knownKeys.length; i++) {
+            let knownKey = knownKeys[i];
+
+            if (keys.includes(knownKey) === false) {
+                var td = $(clone).find(`#${knownKey}`);
+                $(td).attr("title", "This value is absent from the imported data!")
+                $(td).append(crossSVG.content.cloneNode(true));
+                valid = 2;
+            } else if (location_element[knownKey] === "") {
+                var td = $(clone).find(`#${knownKey}`);
+                $(td).attr("title", "Beware that the value supplied is empty!")
+                td.append(unknownSVG.content.cloneNode(true));
+                if (valid < 1) { valid = 1; }
+            } else {
+                $(clone).find(`#${knownKey}`).append(tickSVG.content.cloneNode(true));
+            }
+        }
+
+        if (valid === 1) {
+            var td = $(clone).find("#confirmationTableRowState");
+            $(td).attr("title", "Beware that some of the values supplied may be empty!")
+            $(td).append(unknownSVG.content.cloneNode(true));
+        } else if (valid === 2) {
+            var td = $(clone).find("#confirmationTableRowState");
+            $(td).attr("title", "This location is missing a required value!");
+            $(td).append(crossSVG.content.cloneNode(true));
+            error = true;
+        } else {
+            $(clone).find("#confirmationTableRowState").append(tickSVG.content.cloneNode(true));
+        }
+
+        $("#confirmationTable").append(clone);
+        $("#collapseTwo").collapse(true);
+        $("#confirm").removeClass("disabled");
+    }
+
+}*/
+
+function toggleVisibility(element, location) {
+    
+    var icon = $(element).find("i");
+    if ($(icon).attr("class") == "bi bi-eye-fill"){
+        ajaxToggleLocationVisibility(location, false);
+        $(icon).attr("class", "bi bi-eye-slash-fill");
+    } else {
+        ajaxToggleLocationVisibility(location, true);
+        $(icon).attr("class", "bi bi-eye-fill");
+    }
+}
+
+function convertCSVToJSON(data) {
+    let result_dict_list = new Array();
+    let parsed_csv = data.csvToArray();
+    let keys = parsed_csv[0];
+    for (let i = 1; i < parsed_csv.length; i++) {
+        let dict = new Map();
+        for (let b = 0; b < parsed_csv[i].length; b++){
+            dict[keys[b]] = parsed_csv[i][b];
+        }
+        result_dict_list.push(dict);
+    }
+
+    return JSON.stringify(result_dict_list);
+}
+
+function postJSON() {
+    $.ajax({
+        url: '/locations',
+        type: 'post',
+        contentType: 'application/json',
+        data: global_data,
+        processData: false,
+        success: function(response){
+            console.log("success");
+            var confirm = $("#confirm");
+            $(confirm).addClass("disabled");
+            $(confirm).text("Success");
+            $(confirm).removeClass("btn-primary");
+            $(confirm).addClass("btn-success");
+        }});
+    
+}
