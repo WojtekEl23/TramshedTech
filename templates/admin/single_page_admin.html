@@ -150,7 +150,7 @@
                       </button>
                     </td>
                     <td class="text-center">
-                      <button type="button" class="btn">
+                      <button type="button" class="btn" onclick="modalShowLocationUpdate();">
                         <i class="bi bi-pencil-fill"></i>
                       </button>
                     </td>
@@ -199,7 +199,7 @@
               </div>
               {% endif %}
               
-              <div class="modal fade" id="modalLocationDelete" tabindex="-1" aria-labelledby="modalLocationDelete" style="display: none;" aria-hidden="true">
+              <div class="modal fade" id="modalLocationDelete" tabindex="-1" aria-labelledby="modalLocationDelete" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                   <div class="modal-content">
                     <div class="modal-header">
@@ -214,7 +214,23 @@
                     </div>
                   </div>
                 </div>
-              </div>      
+              </div>
+              <div class="modal fade" id="modalUpdateLocation" tabindex="-1" aria-labelledby="exampleModalFullscreenLabel" aria-hidden="true">
+                <div class="modal-dialog modal-fullscreen">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-4">Modify location</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      {% include 'admin/input_form.html' %}
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                  </div>
+                </div>
+              </div>   
             </div>
             <hr>
           </section>

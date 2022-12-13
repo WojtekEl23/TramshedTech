@@ -52,6 +52,12 @@ function modalShowDeleteAll() {
     currentModal.modal("show");
 }
 
+function modalShowLocationUpdate() {
+    console.log("run");
+    currentModal = $("#modalUpdateLocation");
+    currentModal.modal("show");
+}
+
 /*function modalShowConfirmUpload() {
     var fileInputElement = $("#fileInput");
 
