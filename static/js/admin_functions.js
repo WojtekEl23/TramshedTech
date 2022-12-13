@@ -154,8 +154,8 @@ function collectInputForm() {
     let form = $("#formLocation");
 
     let location_obj = {"Name":"", "Address":"", "Main_Photo":"", "Additional_Photos":"", "Description":"", "Website":"", "Email":"", "Phone_Number":"", "Opening_Hours":"", "Checkin_Instructions":""};
-    $(form).find("input, select").each(function() {
-        
+    $(form).find("input, select, textarea").each(function() {
+
         switch($(this).attr("id")) {
 
             case "formLocationName":
@@ -202,6 +202,10 @@ function collectInputForm() {
                 location_obj["Description"] += $(this).val();
                 break;
 
+            case "formLocationCheckin":
+                location_obj["Checkin_Instructions"] += $(this).val();
+                break;
+
             case "formLocationImage1":
                 location_obj["Main_Photo"] += $(this).val();
                 break;
@@ -215,6 +219,8 @@ function collectInputForm() {
                 break;
         }
     });
+
+    console.log(location_obj);
 }
 
 async function asyncAjaxDeleteLocation(strLocationName) {
