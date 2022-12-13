@@ -124,24 +124,24 @@
               <form>
                 <div class="col-2 mt-2">
                   <label for="formWebsiteURL" class="mb-1">Filter by name</label>
-                  <input type="email" autocomplete="off" class="form-control form-control-sm" id="formWebsiteURL" placeholder="Start typing..." onkeyup="filterKeyUp(this)">
+                  <input type="text" autocomplete="off" class="form-control form-control-sm" id="formWebsiteURL" placeholder="Start typing..." onkeyup="filterKeyUp(this)">
                 </div>
               </form>
-              <table class="table table-striped mt-2" id="locationsTable">
+              <table class="table table-striped mt-2 table-hover align-middle" id="locationsTable">
                 <thead>
                   <tr>
                     <th>Name</th>
-                    <th class="text-center">Visibility</th>
-                    <th class="text-center">Modify</th>
-                    <th class="text-center">Delete</th>
+                    <th class="text-center" scope="col">Visibility</th>
+                    <th class="text-center" scope="col">Modify</th>
+                    <th class="text-center" scope="col">Delete</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="existingLocationsTableBody">
                   {% for location in locations %}
                   <tr>
-                    <td class="align-middle" id="existingLocationsRowName">{{location.name}}</td>
-                    <td class="text-center align-middle">
-                      <button type="button" class="btn" id="existingLocationsRowVisibility" onclick="toggleVisibility(this, '{{location.name}}')">
+                    <td id="existingLocationsRowName" class="w-100">{{location.name}}</td>
+                    <td class="text-center">
+                      <button type="button" class="btn" id="existingLocationsRowVisibility" onclick="asyncEventToggleVisibility(this, '{{location.name}}')">
                         {% if location.visibility == True %}
                         <i class="bi bi-eye-fill"></i>
                         {% else %}
@@ -149,12 +149,12 @@
                         {% endif %}
                       </button>
                     </td>
-                    <td class="text-center align-middle">
+                    <td class="text-center">
                       <button type="button" class="btn">
                         <i class="bi bi-pencil-fill"></i>
                       </button>
                     </td>
-                    <td class="text-center align-middle">
+                    <td class="text-center">
                       <button type="button" class="btn btn-danger" id="existingLocationsRowDelete" onclick="modalShowLocationDelete('{{location.name}}')">
                         <i class="bi bi-trash-fill"></i>
                       </button>
@@ -164,16 +164,16 @@
                 </tbody>
                 <template id="existingLocationsRow">
                   <tr>
-                    <td class="align-middle" id="existingLocationsRowName"></td>
-                    <td class="text-center align-middle">
+                    <td id="existingLocationsRowName" class="w-100"></td>
+                    <td class="text-center">
                       <button type="button" class="btn" id="existingLocationsRowVisibility"></button>
                     </td>
-                    <td class="text-center align-middle">
-                      <button type="button" class="btn">
+                    <td class="text-center">
+                      <button type="button" class="btn" id="existingLocationsRowModify">
                         <i class="bi bi-pencil-fill"></i>
                       </button>
                     </td>
-                    <td class="text-center align-middle">
+                    <td class="text-center">
                       <button type="button" class="btn btn-danger" id="existingLocationsRowDelete">
                         <i class="bi bi-trash-fill"></i>
                       </button>
@@ -182,11 +182,14 @@
                 </template>
               </table>
               <div class="d-flex flex-row justify-content-center">
-                <nav aria-label="Page navigation example">
-                  <ul class="pagination m-0">
-                    <li class="page-item"><a class="page-link disabled" href="#">Previous</a></li>
-                    <li class="page-item"><a class="page-link active" href="#" onclick="appendLocationsRow()">1</a></li>
-                    <li class="page-item"><a class="page-link disabled" href="#">Next</a></li>
+                <nav aria-label="Page navigation">
+                  <ul class="pagination m-0" id="locationsListNav">
+                    <li class="page-item"><a id="pagePrevious" class="page-link disabled">Previous</a></li>
+                    <li class="page-item"><a id="page-1" class="page-link active" href="javascript:asyncEventTraverseLocationPages(0);">1</a></li>
+                    {% for i in range(1, pages) %}
+                    <li class="page-item"><a id="page-{{i+1}}" class="page-link" href="javascript:asyncEventTraverseLocationPages({{i*5}});">{{i+1}}</a></li>
+                    {% endfor %}
+                    <li class="page-item"><a id="pageNext" class="page-link {% if pages <= 1 %}disabled{% endif %}" href="javascript:asyncEventTraverseLocationPages(5);">Next</a></li>
                   </ul>
                 </nav>
             </div>
