@@ -128,31 +128,6 @@ def modify_location(location):
 
     return "Success"
 
-@app.route("/locations/<location>/visibility", methods=["POST"])
-def location_visibility(location):
-
-
-    if (request.method == "GET"):
-        found, location_obj = database.try_read_location(location)
-        if found:
-            pass
-        else:
-            pass
-
-    elif (request.method == "POST"):
-
-        request_data = request.json
-        visibility = request_data["visibility"] if "visibility" in request_data else None
-
-        if (type(visibility) != bool):
-            return Response(status=500)
-
-        location_obj = Location(location)
-        location_obj.visibility = visibility
-        database.update_location(location_obj)
-
-    return "wow!"
-
 @app.route("/locations", methods=["DELETE"])
 def delete_all_locations():
     database.delete_all_locations()
@@ -193,11 +168,11 @@ def login():
 
             return render_template("Admin/single_page_admin.html")
         else:
-
             message = 'Incorrect username/password!'
             print(message)
             flash(message, category="error")
-            return render_template('Login.html', message=message)
+
+    return render_template('Login.html', message=message)
 
 
 if __name__ == "__main__":
