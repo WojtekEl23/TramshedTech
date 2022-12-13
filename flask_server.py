@@ -154,6 +154,7 @@ def browse_all():
     pages_count = math.ceil(database.count_locations()/4)
 
     return render_template("EveryLocation.html", locations = locations_list, pages = pages_count)
+
 @app.route('/Login', methods=['GET', 'POST'])
 def login():
     message = ''
@@ -166,7 +167,6 @@ def login():
 
         if account:
 
-            session['loggedin'] = True
             session['username'] = username
             session['password'] = password
 
@@ -176,7 +176,8 @@ def login():
             message = 'Incorrect username/password!'
             print(message)
             flash(message, category="error")
-            return render_template('Login.html', message=message)
+
+    return render_template('Login.html', message=message)
 
 if __name__ == "__main__":
     app.run(debug=True, ssl_context='adhoc')
