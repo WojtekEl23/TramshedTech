@@ -52,9 +52,23 @@ function modalShowDeleteAll() {
     currentModal.modal("show");
 }
 
-function modalShowLocationUpdate() {
+async function modalShowLocationUpdate(strLocationName) {
     console.log("run");
     currentModal = $("#modalUpdateLocation");
+
+    location_obj = await asyncAjaxGetLocation(strLocationName);
+    console.log(location_obj);
+
+    let form = $(currentModal).find("form");
+    
+    $(form).find("#formLocationName").val(location_obj["name"]);
+    $(form).find("#formLocationURL").val(location_obj["website"]);
+    $(form).find("#formLocationEmail").val(location_obj["email"]);
+    $(form).find("#formLocationPhone").val(location_obj["phone"]);
+    $(form).find("#formLocationDescription").val(location_obj["description"]);
+    $(form).find("#formLocationCheckin").val(location_obj["instructions"]);
+
+    
     currentModal.modal("show");
 }
 
@@ -151,6 +165,7 @@ function appendLocationsRow(location) {
         $(clone).find("#existingLocationsRowVisibility").append($("<i class=\"bi bi-eye-slash-fill\"></i>"));
     }
 
+    $(clone).find("#existingLocationsRowModify").attr("onclick", `modalShowLocationUpdate('${location["name"]}}');`);
     $(clone).find("#existingLocationsRowVisibility").attr("onclick", `asyncEventToggleVisibility(this, '${location["name"]}')`);
     $(clone).find("#existingLocationsRowDelete").attr("onclick", `modalShowLocationDelete('${location["name"]}')`);
     $("#existingLocationsTableBody").append(clone);
@@ -289,6 +304,17 @@ async function asyncAjaxToggleLocationVisibility(location, visibility) {
         type: "POST",
         timeout:100,
         data: JSON.stringify({"Visibility":visibility}),
+        contentType: 'application/json'}).catch(error => {
+            console.error(error);
+            return undefined;
+        });
+}
+
+async function asyncAjaxGetLocation(strLocationName) {
+    return await $.ajax({
+        url: `/locations/${strLocationName}?format=json`,
+        type: "GET",
+        timeout:100,
         contentType: 'application/json'}).catch(error => {
             console.error(error);
             return undefined;
