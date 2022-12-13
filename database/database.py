@@ -148,8 +148,9 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
-    def try_Locations_Search(self, searchQuery: str):
+    def try_Locations_Search(self, searchQuery):
         command = "SELECT * FROM LOCATIONS WHERE NAME LIKE ?;"
+        #while the search no longer uses this, it's necessary for the geocoding stuff I'm doing
         try:
             self.__cursor.execute(command,['%'+searchQuery+'%'])
             data = self.__cursor.fetchall()
