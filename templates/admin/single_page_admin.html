@@ -222,9 +222,11 @@
           <section class="mb-5">
             <div>
               <h2>Add location</h2>
-              <p class="lead">Add a new location to the website.</p>
+              <p class="lead"><a data-bs-toggle="collapse" href="#formCollapse" role="button" aria-expanded="false" aria-controls="formCollapse">Add a new location</a> to the website.</p>
             </div>
-            {% include 'admin/input_form.html' %}
+            <div class="collapse" id="formCollapse">
+              {% include 'admin/input_form.html' %}
+            </div>
             <hr>
           </section>
 

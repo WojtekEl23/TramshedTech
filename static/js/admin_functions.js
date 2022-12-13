@@ -240,12 +240,23 @@ async function asyncAjaxDeleteLocation(strLocationName) {
         });
 }
 
-function ajaxDeleteAll() {
-    /* Yes, synchronous requests are bad. This is just for testing.*/
-    return $.ajax({url: `/locations`, type: "DELETE", async: false, timeout:100}).status;
+async function asyncAjaxDeleteAll() {
+    /* Async request to delete all locations */
+
+    return await $.ajax({
+        url: "/locations",
+        type: "DELETE",
+        timeout:100,
+        contentType: "application/json"})
+        .catch(error => {
+            console.error(error);
+            return undefined;
+        });
 }
 
 async function asyncAjaxUploadLocations(locations) {
+    /*  */
+
     return await $.ajax({
         url: "/locations",
         type: "POST",
@@ -356,12 +367,12 @@ function parseFile() {
     $(fileInputElement).removeClass("is-invalid");
 
     let reader = new FileReader();
-    reader.onload = function() {
+    reader.onload = async function() {
         data = reader.result;
         if (fileType === "csv") {
             data = convertCSVToJSON(data);
         }
-        ajaxUploadFromFile(data);
+        await asyncAjaxUploadLocations(data);
 
         showAlert("Data imported successfully!", "success");
 
