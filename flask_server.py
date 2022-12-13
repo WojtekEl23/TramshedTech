@@ -9,6 +9,7 @@ from database.database import Database
 from flask_login import LoginManager, UserMixin, login_required, login_user, logout_user, current_user
 from functools import wraps
 import gc
+import math
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "wuviuvbiuwb"
@@ -131,7 +132,7 @@ def modify_location(location):
 @app.route("/locations", methods=["DELETE"])
 def delete_all_locations():
     database.delete_all_locations()
-    
+
     # Temp value for testing
     return "success"
 
@@ -144,5 +145,38 @@ def delete_location(location):
 
     return Response(status=200, response=json.dumps(location_obj.__dict__), mimetype='application/json')
 
+
+@app.route("/browse", methods=["GET"])
+def browse_all():
+
+    locations_list = database.try_read_locations(0, 4)
+    pages_count = math.ceil(database.count_locations()/4)
+
+    return render_template("EveryLocation.html", locations = locations_list, pages = pages_count)
+@app.route('/Login', methods=['GET', 'POST'])
+def login():
+    message = ''
+
+    if request.method == 'POST' and 'username' in request.form and 'password' in request.form:
+
+        username = request.form['username']
+        password = request.form['password']
+        account = database.try_read_user(username, password)
+
+        if account:
+
+            session['loggedin'] = True
+            session['username'] = username
+            session['password'] = password
+
+            return render_template("Admin/single_page_admin.html")
+        else:
+
+            message = 'Incorrect username/password!'
+            print(message)
+            flash(message, category="error")
+            return render_template('Login.html', message=message)
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, ssl_context='adhoc')

@@ -6,44 +6,43 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
     integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
     crossorigin="anonymous">
-    <link rel="stylesheet" href="style/Styles.css">
+  <link rel="stylesheet" href="style/Styles.css">
+  <link rel="icon" type="image/x-icon" href="images/TT Icon Black.svg">
   <title>Co-working Spaces</title>
 </head>
 <body onload="getSpaces()">
-  <style>
-    * {
-      padding: 0px;
-      margin: 0px;
-    }
-  </style>
-  <h2>Find basic information about each of our spaces here; click through to find more details on a specific one.</h2>
-  <header>
-    <label>Search for a specific location: <input id = 'search' type = 'text'> </label>
-    <button type = 'submit' onclick = "getSpaces(document.getElementById('search').value)">Search</button>
-  </header>
-  <main id = 'spaces'>
 
-  </main>
-  <label>Want to upload some more locations? Submit the file for their details here: <input type = 'file' id='file-select' accept = '.json'></label>
+  <nav class="navbar navbar-light bg-light">
+    <a class="navbar-brand" href="/">
+      <img src="images/Tramshed-Logo-Main-Black.png" width="100" height="30" alt="logo"></a>
+  </nav>
+  <h2 class = 'explanationText'>Find a basic overview of our spaces here; click through to find more details on a specific one.</h2>
+  <header>
+    <label class = 'explanationText'>Search for locations near an area: <input id = 'search' type = 'text'> </label>
+    <button type = 'submit' onclick = "locationSearch(document.getElementById('search').value)">Search</button>
+    <button type = 'submit' onclick = "hardReset();">Reset</button><br>
+    <label id = 'warning' class = 'explanationText' style = "display: none;">Please enter a location.</label>
+  </header>
+  <main id = 'mapAndItems'>
+    <div id = 'map'></div>
+    <section id = 'spaces' class= 'spaces'>
+    </section>
+  <main>
+  <button id = 'locationSubmit' onclick = 'locationSubmission()'>Submit current location</button>
 
   <script>
-    var spacesArray = []
+    var spacesArray = [];
+    var positions = [];
+    var markers = [];
+    var map;
+    var infoWindow;
+    var geocoder;
 
-    const fileSelector = document.getElementById('file-select');
-    fileSelector.addEventListener('change', event => {
-      const fileList = event.target.files;
-      reader.readAsArrayBuffer(fileList[0]);
-    });
-
-    const reader = new FileReader();
-    var fileText = ''
-    reader.addEventListener("load", () => {
-      fileText = reader.result;
-      fileUpload(fileText);
-    }, false);
-
-    function getSpaces(searchQuery= ' ') {
-      params = 'query='+searchQuery
+    function getSpaces(searchQuery = '') {
+      markers.forEach((marker) => {
+        marker.setMap(null);
+      });
+      params = 'query='+searchQuery;
       var xhttp = new XMLHttpRequest();
       xhttp.open('POST', '/locations/search',true)
       xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
@@ -60,32 +59,165 @@
     }
 
     function assembleSpaceHTML(response){
-      var spacesHTML = "";
+      spacesHTML = "";
       spacesArray = JSON.parse(response);
       for (var item in spacesArray){
         loadedSpace = spacesArray[item];
-        spacesHTML += "<ul class = \"sep-container\">" + "<li>" + "<a href=\"/locations/" + loadedSpace[0] + "\">"
-        + loadedSpace[0]+ "</a></li><li>" + loadedSpace[1] + "</li><li>" + loadedSpace[4] + "</li><li>" + loadedSpace[5]
-        + "</li><li>" + loadedSpace[6] + "</li><li>" + loadedSpace[7] + "</li> </ul>";
+        spacesHTML += "<ul class = \"sep-container\" id = \""+ loadedSpace[0] +"\">" + "<li>" + "<a class = 'spaceName' target = \"_blank\" href=\"/locations/"
+        + loadedSpace[0] + "\">" + loadedSpace[0]+ "</a></li><li>Address: " + loadedSpace[1] + "</li><li>Website: <a target = \"_blank\" href ="
+        + loadedSpace[3] + ">"+ loadedSpace[3] + "</a></li><li>Opening Hours: " + loadedSpace[6] +"</li> </ul>";
+        geocodeMarker(loadedSpace[0],loadedSpace[1]);
       }
-      return spacesHTML
+      return spacesHTML;
     }
 
-    function fileUpload(fileText){
-      var xhttp = new XMLHttpRequest();
-      xhttp.open('POST', '/locations',true)
-      xhttp.setRequestHeader("Content-type", "application/json");
-      xhttp.onreadystatechange = function(){
-        if (xhttp.readyState === 4) {
-          if (xhttp.status === 200) {
-            alert('Submitted successfully!');
-          } else {
-            console.error(xhttp.statusText);
-          }
-        }
-      };
-      xhttp.send(fileText);
+    //following code sections adapted from the Google Maps JS API tutorials found in the JS API Documentation
+    //https://developers.google.com/maps/documentation/javascript/tutorials
+    function initMap(){
+      map =  new google.maps.Map(document.getElementById('map'), {
+        center: {lat:54,lng:-2,},
+        zoom: 5, //zoomed out this far for demonstration purposes
+      });
+
+      infoWindow = new google.maps.InfoWindow();
+      map.controls[google.maps.ControlPosition.TOP_CENTER].push(document.getElementById('locationSubmit'));
+      geocoder = new google.maps.Geocoder();
     }
+
+    window.initMap = initMap;
+
+    function geocodeMarker(name, address){ //creates markers for each location based on geocoding
+      geocoder.geocode({'address': address}, function(results, status){
+        var check = true;
+        if (status == 'OK'){
+          positions.push([name, results[0].geometry.location]);
+          //appends to the position array the name and coordinates of every location
+
+          var newMarker = new google.maps.Marker({
+            map: map,
+            position: results[0].geometry.location,
+            title: name,
+            optimized: false,
+          });
+
+          newMarker.addListener("click", () => {
+            infoWindow.close();
+            infoWindow.setContent(newMarker.getTitle());
+            infoWindow.open(newMarker.getMap(), newMarker);
+            map.panTo(newMarker.getPosition());
+          });
+          markers.push(newMarker);
+        } else {
+            alert('Geocode was not successful for the following reason: ' + status);
+          }
+        });
+      }
+
+      function locationSubmission(){
+        var currentMarker;
+        if (navigator.geolocation){
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const pos = {
+                lat: position.coords.latitude,
+                lng: position.coords.longitude,
+              };
+              map.panTo(pos);
+              currentMarker = new google.maps.Marker({
+                map:map,
+                position: pos,
+                title: 'Current Location'
+              });
+              currentMarker.addListener("click", () => {
+                infoWindow.close();
+                infoWindow.setContent(currentMarker.getTitle());
+                infoWindow.open(currentMarker.getMap(), currentMarker);
+              });
+              spacesDistance(pos);
+              markers.push(currentMarker);
+            },
+            () => {
+              handleLocationError(true, infoWindow, map.getCenter());
+            },
+          );
+        } else {
+          handleLocationError(false, infoWindow, map.getCenter());
+        }
+      }
+
+      function locationSearch(searchedAddress){
+        if (searchedAddress == ''){
+          document.getElementById('warning').style.display = 'inline';
+          return;
+        }
+        geocoder.geocode({'address': searchedAddress, 'region': 'GB'}, function(results, status){
+          if (status == 'OK'){
+            document.getElementById('warning').style.display = 'none';
+            var newMarker = new google.maps.Marker({
+              map: map,
+              position: results[0].geometry.location,
+              title: 'Searched Location',
+              optimized: false,
+            });
+            newMarker.addListener("click", () => {
+              infoWindow.close();
+              infoWindow.setContent(newMarker.getTitle());
+              infoWindow.open(newMarker.getMap(), newMarker);
+              map.panTo(newMarker.getPosition());
+            });
+            spacesDistance(results[0].geometry.location);
+            markers.push(newMarker);
+          } else {
+              alert('Geocode was not successful for the following reason: ' + status);
+          }
+        })
+      }
+
+      //Adapted code ends here
+      function spacesDistance(userPos){
+        markers.forEach((marker) => {
+          marker.setMap(null);
+        });
+        var nearSpaces = [];
+        for (var position in positions){ //uses the position array to get the coordinates of every location
+          var checkPosition = positions[position];
+          document.getElementById(checkPosition[0]).style.display = 'none';
+          //display: none is used so screenreaders do not read the information when they should not
+          if (google.maps.geometry.spherical.computeDistanceBetween(userPos, checkPosition[1]) <= 350000){ //deliberately high value for now because otherwise there's just nothing in range
+            markers.forEach((marker) => {
+              if (marker.getTitle() == checkPosition[0]){
+                marker.setMap(map);
+                document.getElementById(checkPosition[0]).style.display = 'block';
+              }
+            });
+          };
+        };
+    }
+
+    function hardReset(){
+      markers.forEach((marker) => {
+        if (marker.getTitle() == 'Searched Location' || marker.getTitle() == 'Current Location'){
+          marker.setMap(null);
+          markers.pop(marker);
+        } else {
+          marker.setMap(map);
+        }
+      });
+      const spaces = document.getElementsByClassName('sep-container');
+      for (var space in spaces){
+        loadedSpace = spaces[space];
+        if (!(loadedSpace.id == undefined)){
+          loadedSpace.style.display = 'block';
+        };
+      };
+      document.getElementById('search').value = '';
+      document.getElementById('warning').style.display = 'none';
+    }
+    //separate function to reset everything; means getSpaces and all associated functions only ever run once
+
+  </script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAS6MPQH30Ad4IiDaA-iHAtr6vgS552psE&callback=initMap&libraries=geometry">
+  //separate script tag so that the function initMap exists when the API tries to call it; breaks otherwise
   </script>
   </body>
 </html>

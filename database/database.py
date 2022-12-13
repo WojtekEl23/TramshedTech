@@ -81,6 +81,10 @@ class Database:
         self.__cursor.execute(schema)
         self.__connection.commit()
 
+        command= """INSERT OR IGNORE INTO ADMIN(USERNAME, PASSWORD) VALUES ("admin", "admin1")"""
+        self.__cursor.execute(command)
+        self.__connection.commit()
+
     def create_location(self, location: Location):
         """
         Accepts a Location object and adds to the SQL database.
@@ -118,6 +122,8 @@ class Database:
         for location in locations:
             self.create_location(location)
 
+
+
     def try_read_location(self, name: str) -> tuple[bool, Location]:
         """
         Queries the SQL database to find location by name,
@@ -140,8 +146,8 @@ class Database:
         location.photos = [url[0] for url in data]
         return (True, location)
 
+
     def count_locations(self):
-        
         command = "SELECT COUNT(*) FROM LOCATIONS;"
         self.__cursor.execute(command)
         data = self.__cursor.fetchone()
@@ -155,9 +161,10 @@ class Database:
 
         # If value is -1, SQLite ignores it and the limitations aren't enforced
         command = f"SELECT * FROM LOCATIONS LIMIT {record_limit} OFFSET {offset_index};"
-        
+
         self.__cursor.execute(command)
         data = self.__cursor.fetchall()
+
 
         locations = []
         for tuple in data:
@@ -165,12 +172,18 @@ class Database:
             if location is not None:
                 locations.append(location)
 
+        for location in locations:
+            command = "SELECT URL FROM PHOTOS WHERE NAME=?;"
+            self.__cursor.execute(command, [location.name])
+            data = self.__cursor.fetchall()
+            location.photos = [url[0] for url in data]
+
         return locations
 
 
-
-    # Can we deprecate this with try_read_locations?
-    def try_Read_All_Locations(self):
+    def try_Locations_Search(self, searchQuery):
+        command = "SELECT * FROM LOCATIONS WHERE NAME LIKE ?;"
+        #while the search no longer uses this, it's necessary for the geocoding stuff I'm doing
         try:
             self.__cursor.execute(command,['%'+searchQuery+'%'])
             data = self.__cursor.fetchall()
