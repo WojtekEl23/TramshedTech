@@ -14,24 +14,21 @@ function modalShowLocationDelete(strLocationName) {
     currentModal.modal("show");
 }
 
-async function modalExecuteLocationDelete(strLocationName) {
+function modalExecuteLocationDelete(strLocationName) {
     /*$(currentModal).find("#modalLocationDeleteExecuteButton").text("");*/
     /*$(currentModal).find("#modalLocationDeleteExecuteButton").append(`<div class="spinner-border text-light spinner-border-sm" role="status"><span class="visually-hidden">Loading...</span></div>`);*/
     $(currentModal).find("#modalLocationDeleteCancelButton").addClass("disabled");
     $(currentModal).find("#modalLocationDeleteExecuteButton").addClass("disabled");
-    let result = await asyncAjaxDeleteLocation(strLocationName);
-    console.log(result);
+    var result = ajaxDeleteLocation(strLocationName);
     currentModal.modal("hide");
-    if (result != undefined) {
+    if (result == 200) {
         showAlert("Location deleted successfully!", "success");
     } else {
         showAlert("Failed to delete location!", "danger");
     }
-
-    await asyncEventTraverseLocationPages(0);
 }
 
-async function modalExecuteDeleteAll() {
+function modalExecuteDeleteAll() {
     $(currentModal).find("#modalDeleteAllCancelButton").addClass("disabled");
     $(currentModal).find("#modalDeleteAllExecuteButton").addClass("disabled");
     var result = ajaxDeleteAll();
@@ -41,8 +38,6 @@ async function modalExecuteDeleteAll() {
     } else {
         showAlert("Failed to delete all locations!", "danger");
     }
-
-    await asyncEventTraverseLocationPages(0);
 }
 
 function modalShowDeleteAll() {
@@ -63,7 +58,7 @@ function modalShowDeleteAll() {
     var file = $(fileInputElement).prop("files")[0];
 
     var fileType = file.name.split(".").at(-1).toLowerCase();
-    
+
     if (fileType != "csv" && fileType != "json") {
         $(fileInputElement).addClass("is-invalid");
         console.log("is invalid");
@@ -95,38 +90,13 @@ function showAlert(message, type){
     setInterval(hideAlert, 2000);
 }
 
-function enableImageCard(cardNumber) {
-    let card = $(`#imageCard-${cardNumber}`);
-    $(card).removeClass("opacity-50");
-    $(card).find("svg > text").remove();
-    $(card).find("div > div > input").removeAttr("disabled")
-}
-
-function disableImageCard(cardNumber) {
-    let card = $(`#imageCard-${cardNumber}`);
-    $(card).addClass("opacity-50");
-    $(card).find("div > div > input").attr("disabled", "disabled");
-    $(card).find("div > div > input").val("");
-    $(card).find("img, svg").replaceWith(`<svg onclick="enableImageCard(${cardNumber});" class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="#868e96"></rect><text x="35%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text></svg>`);
-}
-
-function refreshCardImage(cardNumber) {
-    let card = $(`#imageCard-${cardNumber}`);
-    let url = $(card).find("div > div > input").val();
-
-    if (url == "") {
-        return;
-    }
-    $(card).find("svg").replaceWith(`<img src="${url}" class="card-img-top img-fluid overflow-hidden" style="max-height:9.5rem;">`)
-}
-
 function filterKeyUp(textbox) {
     var value = textbox.value.toLowerCase();
 
     $("#locationsTable tbody tr").filter(function() {
         $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
       });
-    
+
 }
 
 function hideAlert() {
@@ -138,199 +108,32 @@ function appendLocationsRow(location) {
     let template = document.querySelector("#existingLocationsRow");
     let clone = template.content.cloneNode(true);
     $(clone).find("#existingLocationsRowName").text(location["name"]);
-    
-    if (location.visibility == true) {
-        $(clone).find("#existingLocationsRowVisibility").append($("<i class=\"bi bi-eye-fill\"></i>"));
-    } else {
-        $(clone).find("#existingLocationsRowVisibility").append($("<i class=\"bi bi-eye-slash-fill\"></i>"));
-    }
-
-    $(clone).find("#existingLocationsRowVisibility").attr("onclick", `asyncEventToggleVisibility(this, '${location["name"]}')`);
-    $(clone).find("#existingLocationsRowDelete").attr("onclick", `modalShowLocationDelete('${location["name"]}')`);
-    $("#existingLocationsTableBody").append(clone);
 }
 
-async function collectInputForm() {
-    let form = $("#formLocation");
-
-    let location_obj = {"Name":"", "Address":"", "Main_Photo":"", "Additional_Photos":"", "Description":"", "Website":"", "Email":"", "Phone_Number":"", "Opening_Hours":"", "Checkin_Instructions":""};
-    $(form).find("input, select, textarea").each(function() {
-
-        switch($(this).attr("id")) {
-
-            case "formLocationName":
-                location_obj["Name"] = $(this).val();
-                break;
-
-            case "formLocationURL":
-                location_obj["Website"] = $(this).val();
-                break;
-
-            case "formLocationOpeningTimeInput":
-                location_obj["Opening_Hours"] = `${$(this).val()} - ${form.find("#formLocationClosingTimeInput").val()}`;
-                break;
-
-            case "formLocationEmail":
-                location_obj["Email"] = $(this).val();
-                break;
-
-            case "formLocationPhone":
-                location_obj["Phone_Number"] = $(this).val();
-                break;
-
-            case "formAddressLine1":
-                location_obj["Address"] += $(this).val();
-                break;
-
-            case "formAddressLine2":
-                location_obj["Address"] += `, ${$(this).val()}`;
-                break;
-
-            case "formAddressTown":
-                location_obj["Address"] += `, ${$(this).val()}`;
-                break;
-
-            case "formLocationPostcode":
-                location_obj["Address"] += `, ${$(this).val()}`;
-                break;
-
-            case "formAddressCountry":
-                location_obj["Address"] += `, ${$(this).val()}`;
-                break;
-
-            case "formLocationDescription":
-                location_obj["Description"] += $(this).val();
-                break;
-
-            case "formLocationCheckin":
-                location_obj["Checkin_Instructions"] += $(this).val();
-                break;
-
-            case "formLocationImage1":
-                location_obj["Main_Photo"] += $(this).val();
-                break;
-
-            case "formLocationImage2":
-                location_obj["Additional_Photos"] += `${$(this).val()},`;
-                break;
-
-            case "formLocationImage3":
-                location_obj["Additional_Photos"] += `${$(this).val()},`;
-                break;
-        }
-    });
-
-    console.log(location_obj);
-
-    await asyncAjaxUploadLocations([location_obj]);
-}
-
-async function asyncAjaxDeleteLocation(strLocationName) {
-    /* Async request to delete location with the given name, returning JSON if successful
-    and undefined if not. */
-    
-    return await $.ajax({
-        url: `/locations/${strLocationName}`,
-        type: "DELETE",
-        timeout:100,
-        contentType: 'application/json'})
-        .catch(error => {
-            console.error(error);
-            return undefined;
-        });
+/* AJAX request functions */
+function ajaxDeleteLocation(strLocationName) {
+    /* Yes, synchronous requests are bad. This is just for testing.*/
+    return $.ajax({url: `/locations/${strLocationName}`, type: 'DELETE', async: false, timeout:100}).status;
 }
 
 function ajaxDeleteAll() {
     /* Yes, synchronous requests are bad. This is just for testing.*/
-    return $.ajax({url: `/locations`, type: "DELETE", async: false, timeout:100}).status;
+    return $.ajax({url: `/locations`, type: 'DELETE', async: false, timeout:100}).status;
 }
 
-async function asyncAjaxUploadLocations(locations) {
-    return await $.ajax({
-        url: "/locations",
-        type: "POST",
-        timeout:100,
-        data: JSON.stringify(locations),
-        contentType: 'application/json'}).catch(error => {
-            console.error(error);
-            return undefined;
-        });
+function ajaxUploadFromFile(locationsData) {
+    /* Yes, synchronous requests are bad. This is just for testing.*/
+    return $.ajax({url: `/locations`, type: 'POST', async: false, timeout:100, data: locationsData, contentType: 'application/json'}).status;
 }
 
-async function asyncAjaxToggleLocationVisibility(location, visibility) {
-    /* Async request to update visibility with given value, returning JSON if successful
-    and undefined if not. */
-
-    return await $.ajax({
-        url: `/locations/${location}`,
-        type: "POST",
-        timeout:100,
-        data: JSON.stringify({"Visibility":visibility}),
-        contentType: 'application/json'}).catch(error => {
-            console.error(error);
-            return undefined;
-        });
+function ajaxToggleLocationVisibility(location, visibility) {
+    json_data = JSON.stringify({"visibility":visibility});
+    return $.ajax({url: `/locations/${location}/visibility`, type: 'POST', async: false, timeout:100, data: json_data, contentType: 'application/json'}).status
 }
 
-async function asyncAjaxGetLocationsJson(offset) {
-    /* Async request for locations with given offset value, returning JSON if successful
-    and undefined if not. */
+function ajaxGetLocations(resultsLimit) {
 
-    return await $.ajax({
-        url: `/locations?offset=${offset}`,
-        type: "GET",
-        timeout:100,
-        contentType: "application/json"}).catch(error => {
-            console.error(error);
-            return undefined;
-        });
-}
 
-async function asyncEventTraverseLocationPages(offset) {
-
-    /* Pages will always show 5 locations, so we can calculate the requested page number */
-    let page = (offset/5)+1;
-
-    /* Ensure no buttons have the active class enabled */
-    $("#locationsListNav > li > a").each(function() {
-        $(this).removeClass("active");
-    });
-    
-    /* Get the previous and next buttons as jQuery objects */
-    let prevButton = $("#locationsListNav > li > a").first();
-    let nextButton = $("#locationsListNav > li > a").last();
-
-    /* Get the number of the last page */
-    let lastPage = parseInt($("#locationsListNav > li > a").slice(-2).text());
-
-    /* Update the events for the prev and next buttons */
-    $(prevButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset-5});`);
-    $(nextButton).attr("href", `javascript:asyncEventTraverseLocationPages(${offset+5});`);
-
-    console.log(page);
-    console.log(lastPage);
-
-    /* Enable and disable the prev and next buttons as required */
-    if (page == 1 && lastPage != 1) {
-        $(prevButton).addClass("disabled");
-        $(nextButton).removeClass("disabled");
-    } else if (page >= lastPage) {
-        $(prevButton).removeClass("disabled");
-        $(nextButton).addClass("disabled");
-    } else {
-        $(prevButton).removeClass("disabled");
-        $(nextButton).removeClass("disabled");
-    }
-
-    /* Activate the button for the requested page */
-    $(`#page-${page}`).addClass("active");
-
-    const newLocations = await asyncAjaxGetLocationsJson(offset);
-
-    /* Clear the table of rows in prep for new data */
-    $("#existingLocationsTableBody").empty();
-
-    newLocations[0].forEach(appendLocationsRow);
 }
 
 /* File upload functions */
@@ -346,7 +149,7 @@ function parseFile() {
     var file = $(fileInputElement).prop("files")[0];
 
     var fileType = file.name.split(".").at(-1).toLowerCase();
-    
+
     if (fileType != "csv" && fileType != "json") {
         $(fileInputElement).addClass("is-invalid");
         console.log("is invalid");
@@ -363,7 +166,7 @@ function parseFile() {
         }
         ajaxUploadFromFile(data);
 
-        showAlert("Data imported successfully!", "success");
+        showAlert("Data imported successfully!", "success")
 
     }
     reader.readAsText(file);
@@ -379,7 +182,7 @@ function parseFile() {
     }
 
     data_parsed = JSON.parse(data)
-    
+
     if (data_parsed.length <= 0) {
         $("#modalConfirmUploadEmptyMessage").show();
         return;
@@ -439,27 +242,15 @@ function parseFile() {
 
 }*/
 
-async function asyncEventToggleVisibility(element, location) {
-    /* Event handler for visibility button activation. */
-    
-    var icon = $(element).find("i");
+function toggleVisibility(element, location) {
 
-    /* Check what icon is showing and make request for visiblity to be true or false.
-    If server cannot be contacted, a message will be displayed. */
+    var icon = $(element).find("i");
     if ($(icon).attr("class") == "bi bi-eye-fill"){
-        let result = await asyncAjaxToggleLocationVisibility(location, false);
-        if(result != undefined) {
-            $(icon).attr("class", "bi bi-eye-slash-fill");
-        } else {
-            showAlert("Failed to make the location invisible!", "danger");
-        }
+        ajaxToggleLocationVisibility(location, false);
+        $(icon).attr("class", "bi bi-eye-slash-fill");
     } else {
-        let result = await asyncAjaxToggleLocationVisibility(location, true);
-        if(result != undefined) {
-            $(icon).attr("class", "bi bi-eye-fill");
-        } else {
-            showAlert("Failed to make the location visible!", "danger");
-        }
+        ajaxToggleLocationVisibility(location, true);
+        $(icon).attr("class", "bi bi-eye-fill");
     }
 }
 
@@ -493,5 +284,5 @@ function postJSON() {
             $(confirm).removeClass("btn-primary");
             $(confirm).addClass("btn-success");
         }});
-    
+
 }

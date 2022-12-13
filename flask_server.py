@@ -125,6 +125,7 @@ def modify_location(location):
     location_obj.openinghours = user_input["Opening_Hours"] if "Opening_Hours" in user_input else None
     location_obj.instructions = user_input["Checkin_Instructions"] if "Checkin_Instructions" in user_input else None
     location_obj.visibility = user_input["Visibility"] if "Visibility" in user_input else None
+    location_obj.rating = user_input["Rating"] if "Rating" in user_input else None
     database.update_location(location_obj)
 
     return Response(status=200, response=json.dumps(location_obj.__dict__), mimetype='application/json')
@@ -176,7 +177,6 @@ def login():
             print(message)
             flash(message, category="error")
             return render_template('Login.html', message=message)
-
 
 if __name__ == "__main__":
     app.run(debug=True, ssl_context='adhoc')

@@ -2,12 +2,31 @@
 {% block content %}
 <!--details from test server-->
 <div class = "details-container">
-  <h1 class="heading">{{location.name}}</h1>
+  <div class="d-flex align-items-center">
+    <h1 class="heading">{{location.name}}</h1>
+    <form id="stars" class="rate ms-2" method="get" action="" autocomplete="off">
+       <input type="radio" id="star5" name="rate" value="5" {% if location.rating == 5 %} checked {% endif %} onclick="Stars('{{location.name}}');"/>
+       <label for="star5" title="text">5 stars</label>
+       <input type="radio" id="star4" name="rate" value="4" {% if location.rating == 4 %} checked {% endif %} onclick="Stars('{{location.name}}');"/>
+       <label for="star4" title="text">4 stars</label>
+       <input type="radio" id="star3" name="rate" value="3" {% if location.rating == 3 %} checked {% endif %} onclick="Stars('{{location.name}}');" />
+       <label for="star3" title="text">3 stars</label>
+       <input type="radio" id="star2" name="rate" value="2" {% if location.rating == 2 %} checked {% endif %} onclick="Stars('{{location.name}}');"/>
+       <label for="star2" title="text">2 stars</label>
+       <input type="radio" id="star1" name="rate" value="1" {% if location.rating == 1 %} checked {% endif %} onclick="Stars('{{location.name}}');"/>
+       <label for="star1" title="text">1 star</label>
+     </form>
+     <div class="d-flex align-items-center">
+       <p class="rating-p">(rating: {{location.rating}})</p>
+     </div>
+  </div>
   <p class= "details">{{location.description}}</p>
   <p class="details">{{location.phone}}</p>
   <p class="details">{{location.address}}</p>
   <p class="details">Opening Hours: {{location.openinghours}}</p>
+
 </div>
+
 <!--book now collapse-->
 <div class="book-now-box container-xxl">
   <p>
