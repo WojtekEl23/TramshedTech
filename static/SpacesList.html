@@ -16,12 +16,14 @@
     <a class="navbar-brand" href="/">
       <img src="images/Tramshed-Logo-Main-Black.png" width="100" height="30" alt="logo"></a>
   </nav>
-  <h2 class = 'explanationText'>Find a basic overview of our spaces here; click through to find more details on a specific one.</h2>
+  <h4 class = 'explanationText'>Find a basic overview of our spaces here <br> click through to find more details on a specific one.</h2>
   <header>
-    <label class = 'explanationText'>Search for locations near an area: <input id = 'search' type = 'text'> </label>
-    <button type = 'submit' onclick = "locationSearch(document.getElementById('search').value)">Search</button>
-    <button type = 'submit' onclick = "hardReset();">Reset</button><br>
-    <label id = 'warning' class = 'explanationText' style = "display: none;">Please enter a location.</label>
+    <div class="search-container">
+      <label class = 'explanationText'>Search for locations near an area: <input id = 'search' type = 'text'  class="form-control mr-sm-2"> </label>
+      <button type = 'submit' onclick = "locationSearch(document.getElementById('search').value)" class="btn btn-sm btn-primary">Search</button>
+      <button type = 'submit' onclick = "hardReset();" class="btn btn-sm btn-outline-secondary">Reset</button><br>
+      <label id = 'warning' class = 'explanationText' style = "display: none;">Please enter a location.</label>
+    </div>
   </header>
   <main id = 'mapAndItems'>
     <div id = 'map'></div>
