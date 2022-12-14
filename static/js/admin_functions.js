@@ -53,14 +53,14 @@ async function modalExecuteDeleteAll() {
     $(currentModal).find("#modalDeleteAllCancelButton").addClass("disabled");
     $(currentModal).find("#modalDeleteAllExecuteButton").addClass("disabled");
     var result = asyncAjaxDeleteAll();
+    console.log(result);
     currentModal.modal("hide");
-    if (result == 200) {
-        showAlert("All locations deleted successfully!", "success");
-    } else {
-        showAlert("Failed to delete all locations!", "danger");
-    }
 
-    await asyncEventTraverseLocationPages(0);
+    if (result == undefined) {
+        showAlert("Failed to delete all locations!", "danger");
+    } else {
+        location.reload();
+    }
 }
 
 function modalShowDeleteAll() {
@@ -297,8 +297,7 @@ async function asyncAjaxDeleteAll() {
     return await $.ajax({
         url: "/locations",
         type: "DELETE",
-        timeout:100,
-        contentType: "application/json"})
+        timeout:100})
         .catch(error => {
             console.error(error);
             return undefined;
@@ -307,8 +306,6 @@ async function asyncAjaxDeleteAll() {
 
 async function asyncAjaxUploadLocations(locations) {
     /*  */
-
-    console.log(locations);
 
     return await $.ajax({
         url: "/locations",
@@ -436,9 +433,14 @@ function parseFile() {
         if (fileType === "csv") {
             data = convertCSVToJSON(data);
         }
-        await asyncAjaxUploadLocations(data);
 
-        showAlert("Data imported successfully!", "success");
+        let result = await asyncAjaxUploadLocations(data);
+        
+        if (result == undefined) {
+            showAlert("Data could not be imported!", "danger");
+        } else {
+            location.reload();
+        }
 
     }
     reader.readAsText(file);
