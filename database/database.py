@@ -21,6 +21,7 @@ class Location:
         self.openinghours = None
         self.instructions = None
         self.visibility = None
+        self.rating = None
 
     # https://pynative.com/make-python-class-json-serializable/
     def toJSON(self):
@@ -68,7 +69,7 @@ class Database:
         schema = """CREATE TABLE IF NOT EXISTS LOCATIONS
         (NAME TEXT PRIMARY KEY, ADDRESS TEXT, DESCRIPTION TEXT,
         WEBSITE TEXT, EMAIL TEXT, PHONE TEXT, OPENINGHOURS TEXT,
-        INSTRUCTIONS TEXT, VISIBILITY INTEGER);"""
+        INSTRUCTIONS TEXT, VISIBILITY INTEGER, RATING INTEGER);"""
 
         self.__cursor.execute(schema)
 
@@ -94,7 +95,7 @@ class Database:
 
         command = """INSERT INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
             WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY)
-            VALUES (?,?,?,?,?,?,?,?,1)"""
+            VALUES (?,?,?,?,?,?,?,?,1,0)"""
 
         try:
             self.__cursor.execute(command, (location.name, location.address,
@@ -202,9 +203,13 @@ class Database:
         self.__connection.commit()
 
     def update_location(self, location: Location):
-        #functional via manual input
-        command = f"UPDATE LOCATIONS SET NAME = \"{location.name}\", ADDRESS = \"{location.address}\", DESCRIPTION = \"{location.description}\", WEBSITE = \"{location.website}\", EMAIL = \"{location.email}\", PHONE = \"{location.phone_number}\", OPENINGHOURS = \"{location.opening_hours}\", INSTRUCTIONS = \"{location.checkin_instructions}\" WHERE NAME=\"{location.name}\";"
-        self.__cursor.execute(command)
+        attributes = [(attribute, value) for attribute, value in location.__dict__.items() if value != None]
+        command = "UPDATE LOCATIONS SET "
+        attributes_length = len(attributes)
+        for i in range(0, attributes_length):
+            command += "{value}=?{comma}".format(value=attributes[i][0], comma=", " if i<attributes_length-1 else "")
+        command += f" WHERE NAME='{location.name}';"
+        self.__cursor.execute(command, [value[1] for value in attributes])
         self.__connection.commit()
 
     def try_read_user(self, username, password):
@@ -216,17 +221,6 @@ class Database:
             return False
 
         return True
-
-
-        attributes = [(attribute, value) for attribute, value in location.__dict__.items() if value != None]
-
-        command = "UPDATE LOCATIONS SET "
-        attributes_length = len(attributes)
-        for i in range(0, attributes_length):
-            command += "{value}=?{comma}".format(value=attributes[i][0], comma=", " if i<attributes_length-1 else "")
-        command += f" WHERE NAME='{location.name}';"
-        self.__cursor.execute(command, [value[1] for value in attributes])
-        self.__connection.commit()
 
     def delete_location(self, location: Location):
         """
@@ -261,6 +255,7 @@ class Database:
             location.openinghours = record[6]
             location.instructions = record[7]
             location.visibility = True if record[8] == 1 else False
+            location.rating = 0 if record[9] == None else record[9]
             return location
 
         except IndexError:

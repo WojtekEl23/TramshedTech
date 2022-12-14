@@ -58,7 +58,7 @@ function modalShowDeleteAll() {
     var file = $(fileInputElement).prop("files")[0];
 
     var fileType = file.name.split(".").at(-1).toLowerCase();
-    
+
     if (fileType != "csv" && fileType != "json") {
         $(fileInputElement).addClass("is-invalid");
         console.log("is invalid");
@@ -96,7 +96,7 @@ function filterKeyUp(textbox) {
     $("#locationsTable tbody tr").filter(function() {
         $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
       });
-    
+
 }
 
 function hideAlert() {
@@ -133,7 +133,7 @@ function ajaxToggleLocationVisibility(location, visibility) {
 
 function ajaxGetLocations(resultsLimit) {
 
-    
+
 }
 
 /* File upload functions */
@@ -149,7 +149,7 @@ function parseFile() {
     var file = $(fileInputElement).prop("files")[0];
 
     var fileType = file.name.split(".").at(-1).toLowerCase();
-    
+
     if (fileType != "csv" && fileType != "json") {
         $(fileInputElement).addClass("is-invalid");
         console.log("is invalid");
@@ -182,7 +182,7 @@ function parseFile() {
     }
 
     data_parsed = JSON.parse(data)
-    
+
     if (data_parsed.length <= 0) {
         $("#modalConfirmUploadEmptyMessage").show();
         return;
@@ -243,7 +243,7 @@ function parseFile() {
 }*/
 
 function toggleVisibility(element, location) {
-    
+
     var icon = $(element).find("i");
     if ($(icon).attr("class") == "bi bi-eye-fill"){
         ajaxToggleLocationVisibility(location, false);
@@ -284,5 +284,5 @@ function postJSON() {
             $(confirm).removeClass("btn-primary");
             $(confirm).addClass("btn-success");
         }});
-    
+
 }
