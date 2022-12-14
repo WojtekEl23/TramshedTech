@@ -12,7 +12,7 @@
       <script src="/static/js/csvToArray.v2.1.min.js"></script>
       <script src="/static/js/admin_functions.js"></script>
    </head>
-   <body>
+   <body onload="addEventHandlers();">
       <header class="navbar sticky-top shadow-sm bg-white">
          <nav class="container-xxl flex-wrap flex-lg-nowrap" aria-label="Main navigation">
             <a class="navbar-brand p-0 me-0 me-lg-2" href="/">
@@ -223,7 +223,6 @@
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      {% include 'admin/input_form.html' %}
                     </div>
                     <div class="modal-footer">
                       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

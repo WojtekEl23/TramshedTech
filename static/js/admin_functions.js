@@ -1,6 +1,23 @@
 /* Global variable to hold the instance for the modal presently displayed */
 var currentModal;
 
+function addEventHandlers() {
+
+    console.log("add evnts");
+
+    let modalUpdateLocation = $("#modalUpdateLocation");
+
+    $(modalUpdateLocation).on("show.bs.modal", event => {
+        console.log("show");
+        $(modalUpdateLocation).find(".modal-body").append($("#formLocation"));
+    });
+
+    $(modalUpdateLocation).on("hide.bs.modal", event => {
+        console.log("hide");
+        $("#formCollapse").append($("#formLocation"));
+    });
+}
+
 /* Modal helper functions */
 function modalShowLocationDelete(strLocationName) {
 
@@ -55,7 +72,6 @@ function modalShowDeleteAll() {
 async function modalShowLocationUpdate(strLocationName) {
     console.log("run");
     currentModal = $("#modalUpdateLocation");
-
     location_obj = await asyncAjaxGetLocation(strLocationName);
     console.log(location_obj);
 
