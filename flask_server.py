@@ -172,7 +172,6 @@ def login():
 
             return render_template("Admin/single_page_admin.html")
         else:
-
             message = 'Incorrect username/password!'
             print(message)
             flash(message, category="error")
