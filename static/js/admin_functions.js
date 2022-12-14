@@ -2,18 +2,19 @@
 var currentModal;
 
 function addEventHandlers() {
+    /* This function is called when the document is loaded and associates events with
+    elements on the page. */
 
     console.log("add evnts");
 
     let modalUpdateLocation = $("#modalUpdateLocation");
 
-    $(modalUpdateLocation).on("show.bs.modal", event => {
-        console.log("show");
+    $(modalUpdateLocation).on("show.bs.modal", e => {
         $(modalUpdateLocation).find(".modal-body").append($("#formLocation"));
     });
 
-    $(modalUpdateLocation).on("hide.bs.modal", event => {
-        console.log("hide");
+    $(modalUpdateLocation).on("hide.bs.modal", e => {
+        clearInputForm();
         $("#formCollapse").append($("#formLocation"));
     });
 }
@@ -51,7 +52,7 @@ async function modalExecuteLocationDelete(strLocationName) {
 async function modalExecuteDeleteAll() {
     $(currentModal).find("#modalDeleteAllCancelButton").addClass("disabled");
     $(currentModal).find("#modalDeleteAllExecuteButton").addClass("disabled");
-    var result = ajaxDeleteAll();
+    var result = asyncAjaxDeleteAll();
     currentModal.modal("hide");
     if (result == 200) {
         showAlert("All locations deleted successfully!", "success");
@@ -70,12 +71,12 @@ function modalShowDeleteAll() {
 }
 
 async function modalShowLocationUpdate(strLocationName) {
-    console.log("run");
+    console.log("run show loc update");
     currentModal = $("#modalUpdateLocation");
     location_obj = await asyncAjaxGetLocation(strLocationName);
     console.log(location_obj);
 
-    let form = $(currentModal).find("form");
+    let form = $("#formLocation");
     
     $(form).find("#formLocationName").val(location_obj["name"]);
     $(form).find("#formLocationURL").val(location_obj["website"]);
@@ -84,6 +85,13 @@ async function modalShowLocationUpdate(strLocationName) {
     $(form).find("#formLocationDescription").val(location_obj["description"]);
     $(form).find("#formLocationCheckin").val(location_obj["instructions"]);
 
+    /* Limitation of our database means whole address is stored as one string. */
+    let addressSplit = location_obj["address"].split(",");
+    $(form).find("#formAddressLine1").val(addressSplit.at(1));
+    $(form).find("#formAddressLine2").val(addressSplit.at(2));
+    $(form).find("#formAddressTown").val(addressSplit.at(3));
+    $(form).find("#formLocationPostcode").val(addressSplit.at(4));
+    $(form).find("#formAddressCountry").val(addressSplit.at(5));
     
     currentModal.modal("show");
 }
@@ -181,7 +189,7 @@ function appendLocationsRow(location) {
         $(clone).find("#existingLocationsRowVisibility").append($("<i class=\"bi bi-eye-slash-fill\"></i>"));
     }
 
-    $(clone).find("#existingLocationsRowModify").attr("onclick", `modalShowLocationUpdate('${location["name"]}}');`);
+    $(clone).find("#existingLocationsRowModify").attr("onclick", `modalShowLocationUpdate('${location["name"]}');`);
     $(clone).find("#existingLocationsRowVisibility").attr("onclick", `asyncEventToggleVisibility(this, '${location["name"]}')`);
     $(clone).find("#existingLocationsRowDelete").attr("onclick", `modalShowLocationDelete('${location["name"]}')`);
     $("#existingLocationsTableBody").append(clone);
@@ -300,12 +308,14 @@ async function asyncAjaxDeleteAll() {
 async function asyncAjaxUploadLocations(locations) {
     /*  */
 
+    console.log(locations);
+
     return await $.ajax({
         url: "/locations",
         type: "POST",
         timeout:100,
-        data: JSON.stringify(locations),
-        contentType: 'application/json'}).catch(error => {
+        data: locations,
+        contentType: "application/json"}).catch(error => {
             console.error(error);
             return undefined;
         });
