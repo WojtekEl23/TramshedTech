@@ -19,6 +19,7 @@ function addEventHandlers() {
     /* When the 'update location' modal closes, move the form back to 'create location'. */
     $(modalUpdateLocation).on("hide.bs.modal", e => {
         clearInputForm();
+        $(modalUpdateLocation).find("#formLocationName").removeAttr("disabled");
         $("#formCollapse").append($("#formLocation"));
     });
 }
@@ -82,7 +83,9 @@ async function modalShowLocationUpdate(strLocationName) {
     objLocation = await asyncAjaxGetLocation(strLocationName);
 
     let form = $("#formLocation");
-    $(form).find("#formLocationName").val(objLocation["name"]);
+    let nameField = $(form).find("#formLocationName");
+    $(nameField).val(objLocation["name"]);
+    $(nameField).attr("disabled", "disabled");
     $(form).find("#formLocationURL").val(objLocation["website"]);
     $(form).find("#formLocationEmail").val(objLocation["email"]);
     $(form).find("#formLocationPhone").val(objLocation["phone"]);
@@ -96,6 +99,8 @@ async function modalShowLocationUpdate(strLocationName) {
     $(form).find("#formAddressTown").val(addressSplit.at(3));
     $(form).find("#formLocationPostcode").val(addressSplit.at(4));
     $(form).find("#formAddressCountry").val(addressSplit.at(5));
+    $(form).find("#formLocationImage1").val(objLocation["photos"].at(1));
+    refreshCardImage(1);
     
     currentModal.modal("show");
 }
