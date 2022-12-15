@@ -21,10 +21,10 @@
      </div>
   </div>
   <p class= "details">{{location.description}}</p>
-  <p class="details">{{location.phone}}</p>
-  <p class="details">{{location.address}}</p>
+  <p class="details">Address: {{location.address}}</p>
   <p class="details">Opening Hours: {{location.openinghours}}</p>
-
+  <p class="details">Number: {%if location.phone%}{{location.phone}}{%else%}{{'Not Provided'}}{%endif%}</p>
+  <p class="details">Email address: {%if location.email%}{{location.email}}{%else%}{{'Not Provided'}}{%endif%}</p>
 </div>
 <!--book now collapse-->
 <div class="book-now-box container-xxl">
@@ -93,24 +93,27 @@
   <script type="text/javascript">
 
     function initMap() {
+      const geocoder = new google.maps.Geocoder();
+      geocoder.geocode({'address': '{{location.address}}'}, function(results, status){
+        const locationLatLng = results[0].geometry.location;
+        //geocodes a marker for each location, templating friendly
 
-      const {{location.name.split(" ")[0]}} = { lat: 51.47524, lng: -3.18594 };//will need to find way of using templating for lat/lng for each location
+        const map = new google.maps.Map(document.getElementById("map-container"), {
+          zoom: 13,
+          center: locationLatLng,
+        });
 
-      const map = new google.maps.Map(document.getElementById("map-container"), {
-        zoom: 13,
-        center: {{location.name.split(" ")[0]}},
-      });
+        const marker = new google.maps.Marker({
+          position: locationLatLng,
+          map: map,
+        });
 
-      const marker = new google.maps.Marker({
-        position: {{location.name.split(" ")[0]}},
-        map: map,
-      });
-
-      const newWindow = new google.maps.InfoWindow({
-        content:"<h3>This is where we are located</h3>"
-      });
-      marker.addListener("click", function(){
-        InfoWindow.open(map, marker);
+        const newWindow = new google.maps.InfoWindow({
+          content:"<h3 style: 'text-align: center'>This is where we are located</h3>"
+        });
+        marker.addListener("click", function(){
+          newWindow.open(map, marker);
+        });
       });
     }
     window.initMap = initMap;

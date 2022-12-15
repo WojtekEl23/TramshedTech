@@ -20,9 +20,9 @@ DATABASE = "database/data/database.db"
 database = Database(DATABASE)
 database.create_tables()
 
-@app.route("/", methods=['GET', 'POST'])
-def myRedirect():
-    return redirect("/static/SpacesList.html")
+@app.route("/")
+def redirectToBrowse():
+    return redirect("/browse")
 
 @app.route("/locations", methods=["GET"])
 def GetLocations():
@@ -185,6 +185,13 @@ def login():
             flash(message, category="error")
 
     return render_template('Login.html', message=message)
+
+@app.route("/locations/search", methods=['POST'])
+def locationSearch():
+    searchLat = float(request.form['Lat'])
+    searchLng = float(request.form['Lng'])
+    return database.try_Locations_Search((searchLat,searchLng))
+
 
 if __name__ == "__main__":
     app.run(debug=True)
