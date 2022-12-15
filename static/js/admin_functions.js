@@ -43,10 +43,9 @@ async function modalExecuteLocationDelete(strLocationName) {
 
     $(currentModal).find("#modalLocationDeleteCancelButton").addClass("disabled");
     $(currentModal).find("#modalLocationDeleteExecuteButton").addClass("disabled");
-    let result = await asyncAjaxDeleteLocation(strLocationName);
-    console.log(result);
+    var result = ajaxDeleteLocation(strLocationName);
     currentModal.modal("hide");
-    if (result != undefined) {
+    if (result == 200) {
         showAlert("Location deleted successfully!", "success");
         await asyncEventTraverseLocationPages(0);
     } else {
@@ -220,7 +219,7 @@ function eventFilterKeyUp(eleTextbox) {
     $("#locationsTable tbody tr").filter(function() {
         $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
       });
-    
+
 }
 
 function appendLocationsRow(objLocation) {
@@ -540,7 +539,7 @@ function parseFile() {
     }
 
     data_parsed = JSON.parse(data)
-    
+
     if (data_parsed.length <= 0) {
         $("#modalConfirmUploadEmptyMessage").show();
         return;
@@ -602,11 +601,8 @@ function parseFile() {
 
 async function asyncEventToggleVisibility(element, strLocationName) {
     /* Event handler for visibility button activation. */
-    
-    let icon = $(element).find("i");
 
-    /* Check what icon is showing and make request for visiblity to be true or false.
-    If server cannot be contacted, a message will be displayed. */
+    var icon = $(element).find("i");
     if ($(icon).attr("class") == "bi bi-eye-fill"){
         let result = await asyncAjaxToggleLocationVisibility(strLocationName, false);
         if(result != undefined) {

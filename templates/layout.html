@@ -1,83 +1,126 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
   <head>
+    <!--Adapted from bootstrap-->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='images/android-chrome-512x512.png') }}">
-    <!--Adapted from bootstrap-->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
-      integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
-      crossorigin="anonymous">
-      <link rel="stylesheet" href="{{ url_for('static', filename='style/Styles.css') }}">
-      <script src="https://cdn.jsdelivr.net/npm/less" ></script>
-      <script src="/static/js/admin_functions.js"></script>
-      <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-      <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style/Styles.css') }}">
+    <script src="/static/js/reviewFunction.js"></script>
+    <script src="/static/js/admin_functions.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.2.min.js" integrity="sha256-2krYZKh//PcchRtd+H+VyyQoZ/e3EcrkxhM8ycwASPA=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
     <title>{% block title %}{% endblock %}</title>
   </head>
   <body>
-    <nav class="navbar navbar-light bg-light sticky-top">
-  <a class="navbar-brand" href="/">
-    <img src="{{url_for('static', filename = 'images/Tramshed-Logo-Main-Black.png')}}" width="100" height="30" alt="logo">
-  </a>
-</nav>
+    <header class="navbar sticky-top shadow-sm bg-white">
+       <nav class="container-xxl flex-wrap flex-lg-nowrap" aria-label="Main navigation">
+          <a class="navbar-brand p-0 me-0 me-lg-2" href="/browse">
+          <img src="/static/images/smallLogo.png" class="img-fluid" style="width: 50px;">
+          </a>
+          <div id="alertContainer" style="position: fixed; top:0; left:0; width:100%; z-index:99"></div>
+          <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" data-bs-scroll="true">
+             <div class="offcanvas-body p-4 pt-0 p-lg-0">
+                <ul class="navbar-nav flex-row flex-wrap ms-md-auto">
+                   <li class="nav-item col-6 col-lg-auto">
+                      <a class="nav-link py-2 px-0 px-lg-2" href="" target="_blank">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+                            <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
+                            <title>LinkedIn</title>
+                         </svg>
+                         <small class="d-lg-none ms-2">LinkedIn</small>
+                      </a>
+                   </li>
+                   <li class="nav-item col-6 col-lg-auto">
+                      <a class="nav-link py-2 px-0 px-lg-2" href="" target="_blank">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+                            <title>Facebook</title>
+                            <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                         </svg>
+                         <small class="d-lg-none ms-2">Facebook</small>
+                      </a>
+                   </li>
+                   <li class="nav-item col-6 col-lg-auto">
+                      <a class="nav-link py-2 px-0 px-lg-2" href="" target="_blank">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg" viewBox="0 0 512 416.32" role="img">
+                            <title>Twitter</title>
+                            <path fill="currentColor" d="M160.83 416.32c193.2 0 298.92-160.22 298.92-298.92 0-4.51 0-9-.2-13.52A214 214 0 0 0 512 49.38a212.93 212.93 0 0 1-60.44 16.6 105.7 105.7 0 0 0 46.3-58.19 209 209 0 0 1-66.79 25.37 105.09 105.09 0 0 0-181.73 71.91 116.12 116.12 0 0 0 2.66 24c-87.28-4.3-164.73-46.3-216.56-109.82A105.48 105.48 0 0 0 68 159.6a106.27 106.27 0 0 1-47.53-13.11v1.43a105.28 105.28 0 0 0 84.21 103.06 105.67 105.67 0 0 1-47.33 1.84 105.06 105.06 0 0 0 98.14 72.94A210.72 210.72 0 0 1 25 370.84a202.17 202.17 0 0 1-25-1.43 298.85 298.85 0 0 0 160.83 46.92"/>
+                         </svg>
+                         <small class="d-lg-none ms-2">Twitter</small>
+                      </a>
+                   </li>
+                   <li class="nav-item py-1 col-12 col-lg-auto">
+                      <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-black"></div>
+                   </li>
+                   <li class="nav-item col-6 col-lg-auto">
+                      <a class="nav-link py-2 px-0 px-lg-2" href="/Login">Admin</a>
+                   </li>
+                   <li class="nav-item col-6 col-lg-auto">
+                      <a class="nav-link py-2 px-0 px-lg-2" href="/static/SpacesList.html">Search</a>
+                   </li>
+                </ul>
+             </div>
+          </div>
+       </nav>
+    </header>
 {% block content %}
 
 {% endblock %}
 <!-- footer adapted from https://www.tramshedtech.co.uk/ -->
 <footer>
-           <div class="text-center footer-container bg-dark">
-             <div id="footer-icon">
-               <a href="/"><img src="https://cdn.tramshedtech.co.uk/static/img/home/LOGO%20Concept%201.svg" width=200px height=auto alt="Tramshed Tech Logo"></a>
-             </div>
+       <div class="text-center footer-container bg-dark">
+         <div id="footer-icon">
+           <a href="/"><img src="https://cdn.tramshedtech.co.uk/static/img/home/LOGO%20Concept%201.svg" width=200px height=auto alt="Tramshed Tech Logo"></a>
+         </div>
 
-             <div class="footer-text-thin">
-               <p style="color: white;">Sign up to our monthly Tramshed Tech <a class="yellow blue-hover" href="https://share-eu1.hsforms.com/1cg9VbQ-lSEu9h1dveuw1Ewf9dkj" target="_blank" rel="noopener">newsletter</a></p>
+         <div class="footer-text-thin">
+           <p style="color: white;">Sign up to our monthly Tramshed Tech <a class="yellow blue-hover" href="https://share-eu1.hsforms.com/1cg9VbQ-lSEu9h1dveuw1Ewf9dkj" target="_blank" rel="noopener">newsletter</a></p>
+         </div>
+         <br><br>
+         <div id="footer-text-links">
+           <div class="row justify-content-center">
+             <div class="col-12 col-xl-2 mt-3 mt-sm-3">
+               <a href="/careers/" class="footer-heading-bold blue-hover">CAREERS</a>
              </div>
-             <br><br>
-             <div id="footer-text-links">
-               <div class="row justify-content-center">
-                 <div class="col-12 col-xl-2 mt-3 mt-sm-3">
-                   <a href="/careers/" class="footer-heading-bold blue-hover">CAREERS</a>
-                 </div>
-                 <div class="col-12 col-xl-2 mt-3 mt-sm-3">
-                   <a href="/customer_policies/" class="footer-heading-bold blue-hover">CUSTOMER POLICIES</a>
-                 </div>
-                 <div class="col-12 col-xl-2 mt-3 mt-sm-3">
-                   <a href="/contact/" class="footer-heading-bold blue-hover">CONTACT</a>
-                 </div>
-               </div>
+             <div class="col-12 col-xl-2 mt-3 mt-sm-3">
+               <a href="/customer_policies/" class="footer-heading-bold blue-hover">CUSTOMER POLICIES</a>
              </div>
-             <br><br>
-             <div class="row">
-               <div class="col-md-12 col-lg-6">
-               <p class="footer-text-thin" style="color: white;">Check out our Social Media</p>
-               <div id="footer-social-media-links">
-                 <a href="https://www.linkedin.com/company/tramshed-tech" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Linkedin%20Logo.svg" alt="LinkedIn"></a>
-                 <a href="https://www.facebook.com/tramshedtech/" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Facebook%20Logo.svg" alt="Facebook"></a>
-                 <a href="https://twitter.com/TramshedTech" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Twitter%20Logo.svg" alt="Twitter"></a>
-                 <a href="https://www.instagram.com/tramshedtech/?hl=en" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Instagram%20Logo.svg" alt="Instagram"></a>
-               </div>
-               </div>
-               <div class="col-md-12 col-lg-6">
-                 <p class="footer-text-thin mt-4 mt-lg-0" style="color: white;">Download the Tramshed Tech App</p>
-                 <div id="footer-social-media-links">
+             <div class="col-12 col-xl-2 mt-3 mt-sm-3">
+               <a href="/contact/" class="footer-heading-bold blue-hover">CONTACT</a>
+             </div>
+           </div>
+         </div>
+         <br><br>
+         <div class="row">
+           <div class="col-md-12 col-lg-6">
+           <p class="footer-text-thin" style="color: white;">Check out our Social Media</p>
+           <div id="footer-social-media-links">
+             <a href="https://www.linkedin.com/company/tramshed-tech" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Linkedin%20Logo.svg" alt="LinkedIn"></a>
+             <a href="https://www.facebook.com/tramshedtech/" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Facebook%20Logo.svg" alt="Facebook"></a>
+             <a href="https://twitter.com/TramshedTech" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Twitter%20Logo.svg" alt="Twitter"></a>
+             <a href="https://www.instagram.com/tramshedtech/?hl=en" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Instagram%20Logo.svg" alt="Instagram"></a>
+           </div>
+           </div>
+           <div class="col-md-12 col-lg-6">
+             <p class="footer-text-thin mt-4 mt-lg-0" style="color: white;">Download the Tramshed Tech App</p>
+             <div id="footer-social-media-links">
 
-                     <div class="row">
-                       <div class="col-6">
-                         <a href="https://apps.apple.com/gb/app/tramshed-tech/id1496178665" style="float: right; margin-right: 20px;"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/icons/Apple%20Store.svg" alt="Apple Store" width=120px height=auto></a>
-                       </div>
-                       <div class="col-6">
-                         <a href="https://play.google.com/store/apps/details?id=com.nexudusspaces.tramshedtech&hl=en_GB&gl=US" style="float: left;"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/icons/Android%20Store.svg" alt="Google Play" width=135px height=auto></a>
-                       </div>
-                     </div>
+                 <div class="row">
+                   <div class="col-6">
+                     <a href="https://apps.apple.com/gb/app/tramshed-tech/id1496178665" style="float: right; margin-right: 20px;"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/icons/Apple%20Store.svg" alt="Apple Store" width=120px height=auto></a>
+                   </div>
+                   <div class="col-6">
+                     <a href="https://play.google.com/store/apps/details?id=com.nexudusspaces.tramshedtech&hl=en_GB&gl=US" style="float: left;"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/icons/Android%20Store.svg" alt="Google Play" width=135px height=auto></a>
                    </div>
                  </div>
                </div>
              </div>
-       </footer>
+           </div>
+         </div>
+   </footer>
   </body>
 </html>
