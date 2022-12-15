@@ -17,7 +17,7 @@
 
   <header class="navbar sticky-top shadow-sm bg-white">
            <nav class="container-xxl flex-wrap flex-lg-nowrap" aria-label="Main navigation">
-              <a class="navbar-brand p-0 me-0 me-lg-2" href="/">
+              <a class="navbar-brand p-0 me-0 me-lg-2" href="/browse">
               <img src="/static/images/smallLogo.png" class="img-fluid" style="width: 50px;">
               </a>
               <div id="alertContainer" style="position: fixed; top:0; left:0; width:100%; z-index:99"></div>
@@ -55,7 +55,10 @@
                           <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-black"></div>
                        </li>
                        <li class="nav-item col-6 col-lg-auto">
-                          <a class="nav-link py-2 px-0 px-lg-2" href="/admin">Admin</a>
+                          <a class="nav-link py-2 px-0 px-lg-2" href="/Login">Admin</a>
+                       </li>
+                       <li class="nav-item col-6 col-lg-auto">
+                          <a class="nav-link py-2 px-0 px-lg-2" href="/static/SpacesList.html">Search</a>
                        </li>
                     </ul>
                  </div>
@@ -74,6 +77,15 @@
   <main id = 'mapAndItems'>
     <div id = 'map'></div>
     <section id = 'spaces' class= 'spaces'>
+
+    <!--    <div class="sep-container"><a href="#" class="list-group-item list-group-item-action active" aria-current="true">
+  <div class="d-flex w-100 justify-content-between pe-5">
+    <h5 class="mb-1 space-heading">List group item heading</h5>
+  </div>
+  <p class="mb-1">Some placeholder content in a paragraph.</p>
+  <small>And some small print.</small>
+</a></div>-->
+
     </section>
   <main>
   <button id = 'locationSubmit' onclick = 'locationSubmission()'>Submit current location</button>
