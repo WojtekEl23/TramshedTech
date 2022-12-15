@@ -178,7 +178,7 @@ def login():
             session['username'] = username
             session['password'] = password
 
-            return render_template("Admin/single_page_admin.html")
+            return administrator_portal()
         else:
             message = 'Incorrect username/password!'
             print(message)
