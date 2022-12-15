@@ -64,7 +64,7 @@ async function modalExecuteDeleteAll() {
     if (result == undefined) {
         showAlert("Failed to delete all locations!", "danger");
     } else {
-        location.reload();
+        location.replace("/admin");
     }
 }
 
@@ -522,7 +522,7 @@ function parseFile() {
         if (result == undefined) {
             showAlert("Data could not be imported!", "danger");
         } else {
-            location.reload();
+            location.replace("/admin");
         }
 
     }
