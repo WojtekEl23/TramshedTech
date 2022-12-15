@@ -94,7 +94,7 @@ class Database:
         """
 
         command = """INSERT INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
-            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY)
+            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY, RATING)
             VALUES (?,?,?,?,?,?,?,?,1,0)"""
 
         try:
