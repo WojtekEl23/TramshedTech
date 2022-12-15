@@ -1,6 +1,10 @@
 <!doctype HTML>
 <html>
 <head>
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='images/android-chrome-512x512.png') }}">
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
@@ -63,14 +67,18 @@
   </header>
   <h2 class = 'explanationText'>Find a basic overview of our spaces here; click through to find more details on a specific one.</h2>
   <header>
-    <label class = 'explanationText'>Search for locations near an area: <input id = 'search' type = 'text'> </label>
-    <button type = 'submit' onclick = "locationSearch(document.getElementById('search').value)">Search</button>
-    <button type = 'submit' onclick = "hardReset();">Reset</button><br>
+    <div class="search-container align-items-center">
+      <label class = 'explanationText'>Search for locations near an area: <input id = 'search' type = 'text' class="form-control"> </label>
+      <button type = 'submit' onclick = "locationSearch(document.getElementById('search').value)" class="btn btn-primary search-btn">Search</button>
+      <button type = 'submit' onclick = "hardReset();" class="btn btn-secondary search-btn">Reset</button>
+    </div>
+    <br>
     <label id = 'warning' class = 'explanationText' style = "display: none;">Please enter a location.</label>
   </header>
   <main id = 'mapAndItems'>
     <section id = 'spaces' style = "display:none"></section>
     <div id = 'map'></div>
+
   </main>
   <button id = 'locationSubmit' onclick = 'locationSubmission()'>Submit current location</button>
 
@@ -232,5 +240,7 @@
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAS6MPQH30Ad4IiDaA-iHAtr6vgS552psE&callback=initMap&libraries=geometry">
   //separate script tag so that the function initMap exists when the API tries to call it; breaks otherwise
   </script>
+
   </body>
+
 </html>
