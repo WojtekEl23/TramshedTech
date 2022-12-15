@@ -59,12 +59,25 @@ body{
 .explanationText{
   margin-left: 10px;
 }
-.spaces{
+#mapAndItems{
+  display:flex;
+  width: 90%;
+  margin: auto;
+  height: 600px;
+}
+#mapAndItems > ol {
+  flex:1;
+}
+#mapAndItems > ol >li{
+  padding:0;
+  margin:0;
+}
+#spaces{
   overflow-y: scroll;
-  height: 550px;
-  width:58%;
   display: flex;
   flex-direction: column;
+  order: 1;
+  min-width: 55%;
 }
 .spaceName{
   font-size: 30px;
@@ -88,7 +101,12 @@ body{
   padding: 10px;
 
 }
-
+#map{
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  order: 2;
+}
 .login-box {
     margin-top: 25px;
     height: auto;

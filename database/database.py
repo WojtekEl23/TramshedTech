@@ -71,7 +71,7 @@ class Database:
         schema = """CREATE TABLE IF NOT EXISTS LOCATIONS
         (NAME TEXT PRIMARY KEY, ADDRESS TEXT, DESCRIPTION TEXT,
         WEBSITE TEXT, EMAIL TEXT, PHONE TEXT, OPENINGHOURS TEXT,
-        INSTRUCTIONS TEXT, VISIBILITY INTEGER, RATING INTEGER);"""
+        INSTRUCTIONS TEXT, VISIBILITY INTEGER, LATLNG TEXT, RATING INTEGER);"""
 
         self.__cursor.execute(schema)
 
@@ -194,6 +194,7 @@ class Database:
                 if distance.distance(item[9],latlng).km < 350 and i < 10:
                     i += 1
                     returns.append(item)
+
         except:
             return 'An error has occured.'
         finally:
