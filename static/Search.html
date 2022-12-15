@@ -1,0 +1,233 @@
+<!doctype HTML>
+<html>
+<head>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+    crossorigin="anonymous">
+  <link rel="stylesheet" href="style/Styles.css">
+  <link rel="icon" type="image/x-icon" href="images/TT Icon Black.svg">
+  <title>Co-working Spaces</title>
+</head>
+<body>
+  <header class="navbar sticky-top shadow-sm bg-white">
+     <nav class="container-xxl flex-wrap flex-lg-nowrap" aria-label="Main navigation">
+        <a class="navbar-brand p-0 me-0 me-lg-2" href="/">
+        <img src="/static/images/smallLogo.png" class="img-fluid" style="width: 50px;">
+        </a>
+        <div id="alertContainer" style="position: fixed; top:0; left:0; width:100%; z-index:99"></div>
+        <div class="offcanvas-lg offcanvas-end flex-grow-1" tabindex="-1" data-bs-scroll="true">
+           <div class="offcanvas-body p-4 pt-0 p-lg-0">
+              <ul class="navbar-nav flex-row flex-wrap ms-md-auto">
+                 <li class="nav-item col-6 col-lg-auto">
+                    <a class="nav-link py-2 px-0 px-lg-2" href="" target="_blank">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+                          <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
+                          <title>LinkedIn</title>
+                       </svg>
+                       <small class="d-lg-none ms-2">LinkedIn</small>
+                    </a>
+                 </li>
+                 <li class="nav-item col-6 col-lg-auto">
+                    <a class="nav-link py-2 px-0 px-lg-2" href="" target="_blank">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+                          <title>Facebook</title>
+                          <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                       </svg>
+                       <small class="d-lg-none ms-2">Facebook</small>
+                    </a>
+                 </li>
+                 <li class="nav-item col-6 col-lg-auto">
+                    <a class="nav-link py-2 px-0 px-lg-2" href="" target="_blank">
+                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="navbar-nav-svg" viewBox="0 0 512 416.32" role="img">
+                          <title>Twitter</title>
+                          <path fill="currentColor" d="M160.83 416.32c193.2 0 298.92-160.22 298.92-298.92 0-4.51 0-9-.2-13.52A214 214 0 0 0 512 49.38a212.93 212.93 0 0 1-60.44 16.6 105.7 105.7 0 0 0 46.3-58.19 209 209 0 0 1-66.79 25.37 105.09 105.09 0 0 0-181.73 71.91 116.12 116.12 0 0 0 2.66 24c-87.28-4.3-164.73-46.3-216.56-109.82A105.48 105.48 0 0 0 68 159.6a106.27 106.27 0 0 1-47.53-13.11v1.43a105.28 105.28 0 0 0 84.21 103.06 105.67 105.67 0 0 1-47.33 1.84 105.06 105.06 0 0 0 98.14 72.94A210.72 210.72 0 0 1 25 370.84a202.17 202.17 0 0 1-25-1.43 298.85 298.85 0 0 0 160.83 46.92"/>
+                       </svg>
+                       <small class="d-lg-none ms-2">Twitter</small>
+                    </a>
+                 </li>
+                 <li class="nav-item py-1 col-12 col-lg-auto">
+                    <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-black"></div>
+                 </li>
+                 <li class="nav-item col-6 col-lg-auto">
+                    <a class="nav-link py-2 px-0 px-lg-2" href="/admin">Admin</a>
+                 </li>
+              </ul>
+           </div>
+        </div>
+     </nav>
+  </header>
+  <h2 class = 'explanationText'>Find a basic overview of our spaces here; click through to find more details on a specific one.</h2>
+  <header>
+    <label class = 'explanationText'>Search for locations near an area: <input id = 'search' type = 'text'> </label>
+    <button type = 'submit' onclick = "locationSearch(document.getElementById('search').value)">Search</button>
+    <button type = 'submit' onclick = "hardReset();">Reset</button><br>
+    <label id = 'warning' class = 'explanationText' style = "display: none;">Please enter a location.</label>
+  </header>
+  <main id = 'mapAndItems'>
+    <section id = 'spaces' style = "display:none"></section>
+    <div id = 'map'></div>
+  </main>
+  <button id = 'locationSubmit' onclick = 'locationSubmission()'>Submit current location</button>
+
+  <script>
+    var spacesArray = [];
+    var positions = [];
+    var markers = [];
+    var map;
+    var infoWindow;
+    var geocoder;
+
+    function getSpaces(LatLng) {
+      markers.forEach((marker) => {
+        marker.setMap(null);
+      });
+      params = 'Lat='+LatLng.lat +"&Lng="+LatLng.lng;
+      var xhttp = new XMLHttpRequest();
+      xhttp.open('POST', '/locations/search',true)
+      xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+      xhttp.onreadystatechange = function(){
+        if (xhttp.readyState === 4) {
+          if (xhttp.status === 200) {
+            document.getElementById('spaces').innerHTML = assembleSpaceHTML(xhttp.responseText);
+          } else {
+            console.error(xhttp.statusText);
+          }
+        }
+      };
+      xhttp.send(params);
+    }
+
+    function assembleSpaceHTML(response){
+      document.getElementById('spaces').style.display = 'flex';
+      spacesHTML = "";
+      spacesArray = JSON.parse(response);
+      for (var item in spacesArray){
+        loadedSpace = spacesArray[item];
+        spacesHTML += "<li><ul class = \"sep-container\" id = \""+ loadedSpace[0] +"\">" + "<li>" + "<a class = 'spaceName' target = \"_blank\" href=\"/locations/"
+        + loadedSpace[0] + "\">" + loadedSpace[0]+ "</a></li><li>Address: " + loadedSpace[1] + "</li><li>Website: <a target = \"_blank\" href ="
+        + loadedSpace[3] + ">"+ loadedSpace[3] + "</a></li><li>Opening Hours: " + loadedSpace[6] +"</li> </ul></li>";
+        geocodeMarker(loadedSpace[0],loadedSpace[1]);
+      }
+      return spacesHTML;
+    }
+
+    //following code sections adapted from the Google Maps JS API tutorials found in the JS API Documentation
+    //https://developers.google.com/maps/documentation/javascript/tutorials
+    function initMap(){
+      map = new google.maps.Map(document.getElementById('map'), {
+        center: {lat:54,lng:-2,},
+        zoom: 5, //zoomed out this far for demonstration purposes
+      });
+
+      infoWindow = new google.maps.InfoWindow();
+      map.controls[google.maps.ControlPosition.TOP_CENTER].push(document.getElementById('locationSubmit'));
+      geocoder = new google.maps.Geocoder();
+    }
+
+    window.initMap = initMap;
+
+    function geocodeMarker(name, address){ //creates markers for each location based on geocoding
+      geocoder.geocode({'address': address}, function(results, status){
+        var check = true;
+        if (status == 'OK'){
+          var newMarker = new google.maps.Marker({
+            map: map,
+            position: results[0].geometry.location,
+            title: name,
+            optimized: false,
+          });
+          newMarker.addListener("click", () => {
+            infoWindow.close();
+            infoWindow.setContent(newMarker.getTitle());
+            infoWindow.open(newMarker.getMap(), newMarker);
+            map.panTo(newMarker.getPosition());
+          });
+          markers.push(newMarker);
+        } else {
+            alert('Geocode was not successful for the following reason: ' + status);
+        }
+      });
+    }
+
+    function locationSubmission(){
+      var currentMarker;
+      if (navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const pos = {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude,
+            };
+            map.panTo(pos);
+            currentMarker = new google.maps.Marker({
+              map:map,
+              position: pos,
+              title: 'Current Location'
+            });
+            currentMarker.addListener("click", () => {
+              infoWindow.close();
+              infoWindow.setContent(currentMarker.getTitle());
+              infoWindow.open(currentMarker.getMap(), currentMarker);
+            });
+            getSpaces(pos);
+            markers.push(currentMarker);
+          },
+          () => {
+            handleLocationError(true, infoWindow, map.getCenter());
+          },
+        );
+      } else {
+        handleLocationError(false, infoWindow, map.getCenter());
+      }
+    }
+
+    function locationSearch(searchedAddress){
+      if (searchedAddress == ''){
+        document.getElementById('warning').style.display = 'inline';
+        return;
+      }
+      geocoder.geocode({'address': searchedAddress, 'region': 'GB'}, function(results, status){
+        if (status == 'OK'){
+          document.getElementById('warning').style.display = 'none';
+          var newMarker = new google.maps.Marker({
+            map: map,
+            position: results[0].geometry.location,
+            title: searchedAddress,
+            optimized: false,
+          });
+          newMarker.addListener("click", () => {
+            infoWindow.close();
+            infoWindow.setContent(newMarker.getTitle());
+            infoWindow.open(newMarker.getMap(), newMarker);
+            map.panTo(newMarker.getPosition());
+          });
+          getSpaces({lat:results[0].geometry.location.lat(), lng:results[0].geometry.location.lng()});
+          markers.push(newMarker);
+        } else {
+            alert('Geocode was not successful for the following reason: ' + status);
+        }
+      })
+    }
+
+    //Adapted code ends here
+
+    function hardReset(){
+      markers.forEach((marker) => {
+          marker.setMap(null);
+      });
+      markers = [];
+      document.getElementById('spaces').innerHTML = '';
+      document.getElementById('spaces').style.display = 'none';
+      document.getElementById('search').value = '';
+      document.getElementById('warning').style.display = 'none';
+    }
+    //separate function to reset everything; means getSpaces and all associated functions only ever run once
+
+  </script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAS6MPQH30Ad4IiDaA-iHAtr6vgS552psE&callback=initMap&libraries=geometry">
+  //separate script tag so that the function initMap exists when the API tries to call it; breaks otherwise
+  </script>
+  </body>
+</html>
