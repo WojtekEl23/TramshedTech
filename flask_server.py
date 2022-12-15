@@ -49,11 +49,17 @@ def InsertLocations():
     # Flask parses the JSON for us, returning HTTP 400 if invalid or empty
     locations_dict_list = request.json
 
-    accumulated_errors = []
+    error_log = []
+    success_log = []
     locations_obj_list = []
 
+    print(type(locations_dict_list))
+    print(locations_dict_list)
     # For each location in the given list, create a new Location object and append to list
     for location_dict in locations_dict_list:
+
+        print(location_dict)
+
         try:
             location_obj = None
             location_obj = Location(location_dict["Name"])
@@ -71,6 +77,7 @@ def InsertLocations():
             location_obj.instructions = location_dict["Checkin_Instructions"]
 
             locations_obj_list.append(location_obj)
+            success_log.append(location_obj.name)
 
         except KeyError as exception:
 
@@ -78,18 +85,19 @@ def InsertLocations():
             if location_obj == None:
 
                 # Creates log if the location was provided without a name
-                accumulated_errors.append({"Unknown location":str(exception)})
+                error_log.append({"Unknown location":str(exception)})
             else:
 
                 # Creates log if the location was provided without any other key
-                accumulated_errors.append({location_obj.name:str(exception)})
+                error_log.append({location_obj.name:str(exception)})
 
     # If we have accumulated errors, return the error log as JSON. Else just return HTTP 200
-    if len(accumulated_errors) > 0:
-        return Response(response=json.dumps(accumulated_errors), status=500, mimetype='application/json')
-    else:
+    status_code = 500
+    if len(error_log) <= 0:
+        status_code = 201
         database.create_locations(locations_obj_list)
-        return Response(status=201)
+
+    return Response(response=json.dumps({"errors":error_log, "successes":success_log}), status=status_code, mimetype='application/json')
 
 @app.route("/locations/<location>", methods=["GET"])
 def read_location(location):

@@ -12,7 +12,7 @@
       <script src="/static/js/csvToArray.v2.1.min.js"></script>
       <script src="/static/js/admin_functions.js"></script>
    </head>
-   <body>
+   <body onload="addEventHandlers();">
       <header class="navbar sticky-top shadow-sm bg-white">
          <nav class="container-xxl flex-wrap flex-lg-nowrap" aria-label="Main navigation">
             <a class="navbar-brand p-0 me-0 me-lg-2" href="/browse">
@@ -127,7 +127,7 @@
               <form>
                 <div class="col-2 mt-2">
                   <label for="formWebsiteURL" class="mb-1">Filter by name</label>
-                  <input type="text" autocomplete="off" class="form-control form-control-sm" id="formWebsiteURL" placeholder="Start typing..." onkeyup="filterKeyUp(this)">
+                  <input type="text" autocomplete="off" class="form-control form-control-sm" id="formWebsiteURL" placeholder="Start typing..." onkeyup="eventFilterKeyUp(this)">
                 </div>
               </form>
               <table class="table table-striped mt-2 table-hover align-middle" id="locationsTable">
@@ -153,7 +153,7 @@
                       </button>
                     </td>
                     <td class="text-center">
-                      <button type="button" class="btn">
+                      <button type="button" class="btn" onclick="modalShowLocationUpdate('{{location.name}}');">
                         <i class="bi bi-pencil-fill"></i>
                       </button>
                     </td>
@@ -201,8 +201,8 @@
                 <p>No locations to display.</p>
               </div>
               {% endif %}
-
-              <div class="modal fade" id="modalLocationDelete" tabindex="-1" aria-labelledby="modalLocationDelete" style="display: none;" aria-hidden="true">
+              
+              <div class="modal fade" id="modalLocationDelete" tabindex="-1" aria-labelledby="modalLocationDelete" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                   <div class="modal-content">
                     <div class="modal-header">
@@ -218,6 +218,21 @@
                   </div>
                 </div>
               </div>
+              <div class="modal fade" id="modalUpdateLocation" tabindex="-1" aria-labelledby="exampleModalFullscreenLabel" aria-hidden="true">
+                <div class="modal-dialog modal-fullscreen">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-4">Modify location</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                  </div>
+                </div>
+              </div>   
             </div>
             <hr>
           </section>
@@ -225,9 +240,11 @@
           <section class="mb-5">
             <div>
               <h2>Add location</h2>
-              <p class="lead">Add a new location to the website.</p>
+              <p class="lead"><a data-bs-toggle="collapse" href="#formCollapse" role="button" aria-expanded="false" aria-controls="formCollapse">Add a new location</a> to the website.</p>
             </div>
-            {% include 'admin/input_form.html' %}
+            <div class="collapse" id="formCollapse">
+              {% include 'admin/input_form.html' %}
+            </div>
             <hr>
           </section>
 
