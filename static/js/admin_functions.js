@@ -59,7 +59,7 @@ async function modalExecuteDeleteAll() {
 
     $(currentModal).find("#modalDeleteAllCancelButton").addClass("disabled");
     $(currentModal).find("#modalDeleteAllExecuteButton").addClass("disabled");
-    let result = asyncAjaxDeleteAll();
+    let result = await asyncAjaxDeleteAll();
     currentModal.modal("hide");
 
     if (result == undefined) {
