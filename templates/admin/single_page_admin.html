@@ -7,7 +7,7 @@
       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
-      <script src="https://cdn.jsdelivr.net/gh/Eonasdan/tempus-dominus@master/dist/js/tempus-dominus.js" crossorigin="anonymous"></script> 
+      <script src="https://cdn.jsdelivr.net/gh/Eonasdan/tempus-dominus@master/dist/js/tempus-dominus.js" crossorigin="anonymous"></script>
       <link href="https://cdn.jsdelivr.net/gh/Eonasdan/tempus-dominus@master/dist/css/tempus-dominus.css" rel="stylesheet" crossorigin="anonymous">
       <script src="/static/js/csvToArray.v2.1.min.js"></script>
       <script src="/static/js/admin_functions.js"></script>
@@ -15,7 +15,7 @@
    <body>
       <header class="navbar sticky-top shadow-sm bg-white">
          <nav class="container-xxl flex-wrap flex-lg-nowrap" aria-label="Main navigation">
-            <a class="navbar-brand p-0 me-0 me-lg-2" href="/">
+            <a class="navbar-brand p-0 me-0 me-lg-2" href="/browse">
             <img src="/static/images/smallLogo.png" class="img-fluid" style="width: 50px;">
             </a>
             <div id="alertContainer" style="position: fixed; top:0; left:0; width:100%; z-index:99"></div>
@@ -53,7 +53,10 @@
                         <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-black"></div>
                      </li>
                      <li class="nav-item col-6 col-lg-auto">
-                        <a class="nav-link py-2 px-0 px-lg-2" href="/admin">Admin</a>
+                        <a class="nav-link py-2 px-0 px-lg-2" href="/Login">Admin</a>
+                     </li>
+                     <li class="nav-item col-6 col-lg-auto">
+                        <a class="nav-link py-2 px-0 px-lg-2" href="/static/SpacesList.html">Search</a>
                      </li>
                   </ul>
                </div>
@@ -198,7 +201,7 @@
                 <p>No locations to display.</p>
               </div>
               {% endif %}
-              
+
               <div class="modal fade" id="modalLocationDelete" tabindex="-1" aria-labelledby="modalLocationDelete" style="display: none;" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                   <div class="modal-content">
@@ -214,7 +217,7 @@
                     </div>
                   </div>
                 </div>
-              </div>      
+              </div>
             </div>
             <hr>
           </section>
@@ -256,5 +259,56 @@
           </section>
         </main>
       </div>
+      <footer>
+             <div class="text-center footer-container bg-dark" style="overflow:hidden; padding: 25px;">
+               <div id="footer-icon">
+                 <a href="/"><img src="https://cdn.tramshedtech.co.uk/static/img/home/LOGO%20Concept%201.svg" width=200px height=auto alt="Tramshed Tech Logo"></a>
+               </div>
+
+               <div class="footer-text-thin">
+                 <p style="color: white;">Sign up to our monthly Tramshed Tech <a class="yellow blue-hover" href="https://share-eu1.hsforms.com/1cg9VbQ-lSEu9h1dveuw1Ewf9dkj" target="_blank" rel="noopener">newsletter</a></p>
+               </div>
+               <br><br>
+               <div id="footer-text-links">
+                 <div class="row justify-content-center">
+                   <div class="col-12 col-xl-2 mt-3 mt-sm-3">
+                     <a href="/careers/" class="footer-heading-bold blue-hover">CAREERS</a>
+                   </div>
+                   <div class="col-12 col-xl-2 mt-3 mt-sm-3">
+                     <a href="/customer_policies/" class="footer-heading-bold blue-hover">CUSTOMER POLICIES</a>
+                   </div>
+                   <div class="col-12 col-xl-2 mt-3 mt-sm-3">
+                     <a href="/contact/" class="footer-heading-bold blue-hover">CONTACT</a>
+                   </div>
+                 </div>
+               </div>
+               <br><br>
+               <div class="row">
+                 <div class="col-md-12 col-lg-6">
+                 <p class="footer-text-thin" style="color: white;">Check out our Social Media</p>
+                 <div id="footer-social-media-links">
+                   <a href="https://www.linkedin.com/company/tramshed-tech" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Linkedin%20Logo.svg" alt="LinkedIn"></a>
+                   <a href="https://www.facebook.com/tramshedtech/" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Facebook%20Logo.svg" alt="Facebook"></a>
+                   <a href="https://twitter.com/TramshedTech" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Twitter%20Logo.svg" alt="Twitter"></a>
+                   <a href="https://www.instagram.com/tramshedtech/?hl=en" target="_blank" rel="noopener" class="footer-social-media-icon"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/home/Instagram%20Logo.svg" alt="Instagram"></a>
+                 </div>
+                 </div>
+                 <div class="col-md-12 col-lg-6">
+                   <p class="footer-text-thin mt-4 mt-lg-0" style="color: white;">Download the Tramshed Tech App</p>
+                   <div id="footer-social-media-links">
+
+                       <div class="row">
+                         <div class="col-6">
+                           <a href="https://apps.apple.com/gb/app/tramshed-tech/id1496178665" style="float: right; margin-right: 20px;"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/icons/Apple%20Store.svg" alt="Apple Store" width=120px height=auto></a>
+                         </div>
+                         <div class="col-6">
+                           <a href="https://play.google.com/store/apps/details?id=com.nexudusspaces.tramshedtech&hl=en_GB&gl=US" style="float: left;"> <img class="no-border-radius" src="https://cdn.tramshedtech.co.uk/static/img/icons/Android%20Store.svg" alt="Google Play" width=135px height=auto></a>
+                         </div>
+                       </div>
+                     </div>
+                   </div>
+                 </div>
+               </div>
+         </footer>
    </body>
 </html>
