@@ -20,9 +20,9 @@ DATABASE = "database/data/database.db"
 database = Database(DATABASE)
 database.create_tables()
 
-@app.route("/", methods=['GET', 'POST'])
-def myRedirect():
-    return redirect("/static/SpacesList.html")
+@app.route("/")
+def redirectToBrowse():
+    return redirect("/browse")
 
 @app.route("/locations", methods=["GET"])
 def GetLocations():
@@ -53,6 +53,9 @@ def InsertLocations():
     success_log = []
     locations_obj_list = []
 
+    key = "AIzaSyAS6MPQH30Ad4IiDaA-iHAtr6vgS552psE"
+    address = ""
+
     print(type(locations_dict_list))
     print(locations_dict_list)
     # For each location in the given list, create a new Location object and append to list
@@ -75,6 +78,10 @@ def InsertLocations():
             location_obj.phone = location_dict["Phone_Number"]
             location_obj.openinghours = location_dict["Opening_Hours"]
             location_obj.instructions = location_dict["Checkin_Instructions"]
+            geocode_url = "https://maps.googleapis.com/maps/api/geocode/json?address=%s&key=%s" % (address, key)
+            geocode_result = requests.get(geocode_url).json()
+            latlng = f"{geocode_result['results'][0]['geometry']['location']['lat']},{geocode_result['results'][0]['geometry']['location']['lng']}"
+            location_obj.latlng = latlng
 
             locations_obj_list.append(location_obj)
             success_log.append(location_obj.name)
@@ -185,6 +192,13 @@ def login():
             flash(message, category="error")
 
     return render_template('Login.html', message=message)
+
+@app.route("/locations/search", methods=['POST'])
+def locationSearch():
+    searchLat = float(request.form['Lat'])
+    searchLng = float(request.form['Lng'])
+    return database.try_Locations_Search((searchLat,searchLng))
+
 
 if __name__ == "__main__":
     app.run(debug=True)

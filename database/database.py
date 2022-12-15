@@ -3,6 +3,7 @@ This module contains the classes used for database interaction
 """
 
 import sqlite3
+from geopy import distance
 import json
 
 class Location:
@@ -21,6 +22,7 @@ class Location:
         self.openinghours = None
         self.instructions = None
         self.visibility = None
+        self.latlng = None
         self.rating = None
 
     # https://pynative.com/make-python-class-json-serializable/
@@ -93,15 +95,15 @@ class Database:
         :return: Nothing
         """
 
-        command = """INSERT INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
-            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY, RATING)
-            VALUES (?,?,?,?,?,?,?,?,1,0)"""
+        command = """REPLACE INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
+            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY, LATLNG, RATING)
+            VALUES (?,?,?,?,?,?,?,?,1,?,0)"""
 
         try:
             self.__cursor.execute(command, (location.name, location.address,
             location.description, location.website, location.email,
             location.phone, location.openinghours,
-            location.instructions))
+            location.instructions, location.latlng))
 
             for url in location.photos:
                 command = "INSERT INTO PHOTOS(NAME, URL) VALUES (?,?);"
@@ -181,17 +183,21 @@ class Database:
 
         return locations
 
-
-    def try_Locations_Search(self, searchQuery):
-        command = "SELECT * FROM LOCATIONS WHERE NAME LIKE ?;"
-        #while the search no longer uses this, it's necessary for the geocoding stuff I'm doing
+    def try_Locations_Search(self, latlng):
+        command = "SELECT * FROM LOCATIONS;"
+        returns = [];
         try:
-            self.__cursor.execute(command,['%'+searchQuery+'%'])
+            self.__cursor.execute(command)
             data = self.__cursor.fetchall()
+            i = 0
+            for item in data:
+                if distance.distance(item[9],latlng).km < 350 and i < 10:
+                    i += 1
+                    returns.append(item)
         except:
             return 'An error has occured.'
         finally:
-            return data
+            return returns
 
     def delete_all_locations(self):
         """
