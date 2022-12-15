@@ -95,15 +95,15 @@ class Database:
         :return: Nothing
         """
 
-        command = """INSERT INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
-            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY, RATING)
-            VALUES (?,?,?,?,?,?,?,?,1,0)"""
+        command = """REPLACE INTO LOCATIONS(NAME, ADDRESS, DESCRIPTION,
+            WEBSITE, EMAIL, PHONE, OPENINGHOURS, INSTRUCTIONS, VISIBILITY, LATLNG, RATING)
+            VALUES (?,?,?,?,?,?,?,?,1,?,0)"""
 
         try:
             self.__cursor.execute(command, (location.name, location.address,
             location.description, location.website, location.email,
             location.phone, location.openinghours,
-            location.instructions))
+            location.instructions, location.latlng))
 
             for url in location.photos:
                 command = "INSERT INTO PHOTOS(NAME, URL) VALUES (?,?);"
