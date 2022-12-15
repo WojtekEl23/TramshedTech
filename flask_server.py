@@ -53,8 +53,13 @@ def InsertLocations():
     success_log = []
     locations_obj_list = []
 
+    print(type(locations_dict_list))
+    print(locations_dict_list)
     # For each location in the given list, create a new Location object and append to list
     for location_dict in locations_dict_list:
+
+        print(location_dict)
+
         try:
             location_obj = None
             location_obj = Location(location_dict["Name"])

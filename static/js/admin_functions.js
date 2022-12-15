@@ -14,12 +14,14 @@ function addEventHandlers() {
     /* When the 'update location' modal shows, move in the form from 'create location'. */
     $(modalUpdateLocation).on("show.bs.modal", e => {
         $(modalUpdateLocation).find(".modal-body").append($("#formLocation"));
+        $(modalUpdateLocation).find("#formLocationSave").attr("onclick", "updateLocation();");
     });
 
     /* When the 'update location' modal closes, move the form back to 'create location'. */
     $(modalUpdateLocation).on("hide.bs.modal", e => {
         clearInputForm();
         $(modalUpdateLocation).find("#formLocationName").removeAttr("disabled");
+        $(modalUpdateLocation).find("#formLocationSave").attr("onclick", "submitLocation();");
         $("#formCollapse").append($("#formLocation"));
     });
 }
@@ -92,15 +94,33 @@ async function modalShowLocationUpdate(strLocationName) {
     $(form).find("#formLocationDescription").val(objLocation["description"]);
     $(form).find("#formLocationCheckin").val(objLocation["instructions"]);
 
-    /* Limitation of our database means whole address is stored as one string. */
+    /* Unfortunately, addresses can't be accurately split into the correct fields due to
+    how they're stored in the DB. */
+
     let addressSplit = objLocation["address"].split(",");
     $(form).find("#formAddressLine1").val(addressSplit.at(1));
     $(form).find("#formAddressLine2").val(addressSplit.at(2));
     $(form).find("#formAddressTown").val(addressSplit.at(3));
     $(form).find("#formLocationPostcode").val(addressSplit.at(4));
     $(form).find("#formAddressCountry").val(addressSplit.at(5));
-    $(form).find("#formLocationImage1").val(objLocation["photos"].at(1));
-    refreshCardImage(1);
+
+    if (objLocation["photos"].at(1) != undefined) {
+        enableImageCard(1);
+        $(form).find("#formLocationImage1").val(objLocation["photos"].at(1));
+        refreshCardImage(1);
+    }
+
+    if (objLocation["photos"].at(2) != undefined) {
+        enableImageCard(2);
+        $(form).find("#formLocationImage2").val(objLocation["photos"].at(2));
+        refreshCardImage(2);
+    }
+
+    if (objLocation["photos"].at(3) != undefined) {
+        enableImageCard(3);
+        $(form).find("#formLocationImage3").val(objLocation["photos"].at(3));
+        refreshCardImage(3);
+    }
     
     currentModal.modal("show");
 }
@@ -161,8 +181,8 @@ function enableImageCard(cardNumber) {
     
     let card = $(`#imageCard-${cardNumber}`);
     $(card).removeClass("opacity-50");
-    $(card).find("svg > text").remove();
-    $(card).find("div > div > input").removeAttr("disabled")
+    $(card).find("svg > text").css("display", "none");
+    $(card).find("div > div > input").removeAttr("disabled");
 }
 
 function disableImageCard(cardNumber) {
@@ -172,7 +192,9 @@ function disableImageCard(cardNumber) {
     $(card).addClass("opacity-50");
     $(card).find("div > div > input").attr("disabled", "disabled");
     $(card).find("div > div > input").val("");
-    $(card).find("img, svg").replaceWith(`<svg onclick="enableImageCard(${cardNumber});" class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="100%" height="100%" fill="#868e96"></rect><text x="35%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text></svg>`);
+    $(card).find("svg > text").css("display", "");
+    $(card).find("img").css("display", "none");
+    $(card).find("svg").css("display", "");
 }
 
 function refreshCardImage(cardNumber) {
@@ -185,7 +207,9 @@ function refreshCardImage(cardNumber) {
         return;
     }
 
-    $(card).find("svg").replaceWith(`<img src="${url}" class="card-img-top img-fluid overflow-hidden" style="max-height:9.5rem;">`)
+    $(card).find("svg").css("display", "none");
+    $(card).find("img").attr("href", url);
+    $(card).find("img").css("display", "");
 }
 
 function eventFilterKeyUp(eleTextbox) {
@@ -218,79 +242,90 @@ function appendLocationsRow(objLocation) {
     $("#existingLocationsTableBody").append(clone);
 }
 
-async function collectInputForm() {
+async function submitLocation() {
+    let formData = collectInputForm();
+    await asyncAjaxUploadLocations([formData]);
+}
+
+async function updateLocation() {
+    let formData = collectInputForm();
+    console.log(formData.Name)
+    await asyncAjaxUpdateLocation(formData);
+}
+
+function collectInputForm() {
     /* Takes every value from the form and places in a dictionary to be uploaded to the server. */
 
     let form = $("#formLocation");
 
-    let objLocation = {"Name":"", "Address":"", "Main_Photo":"", "Additional_Photos":"", "Description":"", "Website":"", "Email":"", "Phone_Number":"", "Opening_Hours":"", "Checkin_Instructions":""};
+    let objLocation = {Name:"", Address:"", Main_Photo:"", Additional_Photos:"", Description:"", Website:"", Email:"", Phone_Number:"", Opening_Hours:"", Checkin_Instructions:""};
     $(form).find("input, select, textarea").each(function() {
 
         switch($(this).attr("id")) {
 
             case "formLocationName":
-                objLocation["Name"] = $(this).val();
+                objLocation.Name = $(this).val();
                 break;
 
             case "formLocationURL":
-                objLocation["Website"] = $(this).val();
+                objLocation.Website = $(this).val();
                 break;
 
             case "formLocationOpeningTimeInput":
-                objLocation["Opening_Hours"] = `${$(this).val()} - ${form.find("#formLocationClosingTimeInput").val()}`;
+                objLocation.Opening_Hours = `${$(this).val()} - ${form.find("#formLocationClosingTimeInput").val()}`;
                 break;
 
             case "formLocationEmail":
-                objLocation["Email"] = $(this).val();
+                objLocation.Email = $(this).val();
                 break;
 
             case "formLocationPhone":
-                objLocation["Phone_Number"] = $(this).val();
+                objLocation.Phone_Number = $(this).val();
                 break;
 
             case "formAddressLine1":
-                objLocation["Address"] += $(this).val();
+                objLocation.Address += $(this).val();
                 break;
 
             case "formAddressLine2":
-                objLocation["Address"] += `, ${$(this).val()}`;
+                objLocation.Address += `, ${$(this).val()}`;
                 break;
 
             case "formAddressTown":
-                objLocation["Address"] += `, ${$(this).val()}`;
+                objLocation.Address += `, ${$(this).val()}`;
                 break;
 
             case "formLocationPostcode":
-                objLocation["Address"] += `, ${$(this).val()}`;
+                objLocation.Address += `, ${$(this).val()}`;
                 break;
 
             case "formAddressCountry":
-                objLocation["Address"] += `, ${$(this).val()}`;
+                objLocation.Address += `, ${$(this).val()}`;
                 break;
 
             case "formLocationDescription":
-                objLocation["Description"] += $(this).val();
+                objLocation.Description += $(this).val();
                 break;
 
             case "formLocationCheckin":
-                objLocation["Checkin_Instructions"] += $(this).val();
+                objLocation.Checkin_Instructions += $(this).val();
                 break;
 
             case "formLocationImage1":
-                objLocation["Main_Photo"] += $(this).val();
+                objLocation.Main_Photo += $(this).val();
                 break;
 
             case "formLocationImage2":
-                objLocation["Additional_Photos"] += `${$(this).val()},`;
+                objLocation.Additional_Photos += `${$(this).val()},`;
                 break;
 
             case "formLocationImage3":
-                objLocation["Additional_Photos"] += `${$(this).val()},`;
+                objLocation.Additional_Photos += `${$(this).val()},`;
                 break;
         }
     });
 
-    await asyncAjaxUploadLocations([objLocation]);
+    return objLocation;
 }
 
 function clearInputForm() {
@@ -299,6 +334,9 @@ function clearInputForm() {
     $("#formLocation").find("input, select, textarea").each(function() {
         $(this).val("");
     });
+
+    disableImageCard(2);
+    disableImageCard(3);
 }
 
 async function asyncAjaxDeleteLocation(strLocationName) {
@@ -379,6 +417,22 @@ async function asyncAjaxGetLocationsJson(intOffset) {
         url: `/locations?offset=${intOffset}`,
         type: "GET",
         timeout:100,
+        contentType: "application/json"}).catch(error => {
+            console.error(error);
+            return undefined;
+        });
+}
+
+async function asyncAjaxUpdateLocation(objLocation) {
+    /* Async request to update a particular location. */
+
+    console.log(objLocation.Name);
+
+    return await $.ajax({
+        url: `/locations/${objLocation.Name}`,
+        type: "POST",
+        timeout: 100,
+        data: JSON.stringify(objLocation),
         contentType: "application/json"}).catch(error => {
             console.error(error);
             return undefined;

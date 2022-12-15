@@ -108,20 +108,21 @@
                     <h5 class="card-title">Further details</h5>
                     <div>
                         <label for="formLocationDescription" class="mb-1">Description</label>
-                        <textarea type="text" class="form-control" id="formLocationDescription" placeholder="We are a modern co-working space situated within London." style="resize: none;" minlength="20" maxlength="300" required></textarea>
+                        <textarea type="text" class="form-control" id="formLocationDescription" placeholder="We are a modern co-working space situated within London." style="resize: none;" minlength="20" maxlength="500" required></textarea>
                         <div class="valid-feedback">Valid description.</div>
-                        <div class="invalid-feedback">Provide a description of your business between 20 and 300 characters.</div>
+                        <div class="invalid-feedback">Provide a description of your business between 20 and 500 characters.</div>
                     </div>
                     <div>
                         <label for="formLocationCheckin" class="mb-1 mt-3">Check-in instructions</label>
-                        <textarea type="text" class="form-control" id="formLocationCheckin" placeholder="Using your access code, please check-in using the touchscreen in reception." style="resize: none;" minlength="20" maxlength="300" required></textarea>
+                        <textarea type="text" class="form-control" id="formLocationCheckin" placeholder="Using your access code, please check-in using the touchscreen in reception." style="resize: none;" minlength="20" maxlength="500" required></textarea>
                         <div class="valid-feedback">Valid instructions.</div>
-                        <div class="invalid-feedback">Provide provide check-in instructions between 20 and 300 characters.</div>
+                        <div class="invalid-feedback">Provide provide check-in instructions between 20 and 500 characters.</div>
                     </div>
                     <div class="container mt-3">
                         <div class="row" id="imageUploadContainer">
                             <div class="col d-flex justify-content-center mb-3">
                                 <div class="card" style="width: 23rem;" id="imageCard-1">
+                                    <img class="card-img-top img-fluid overflow-hidden" style="max-height:9.5rem; display:none;">
                                     <svg class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
                                     </svg>
@@ -140,6 +141,7 @@
                             </div>
                             <div class="col d-flex justify-content-center mb-3">
                                 <div class="card opacity-50" style="width: 23rem;" id="imageCard-2">
+                                    <img class="card-img-top img-fluid overflow-hidden" style="max-height:9.5rem; display:none;">
                                     <svg onclick="enableImageCard(2);" class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
                                         <text x="35%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text>
@@ -162,6 +164,7 @@
                             </div>
                             <div class="col d-flex justify-content-center mb-3">
                                 <div class="card opacity-50" style="width: 23rem;" id="imageCard-3">
+                                    <img class="card-img-top img-fluid overflow-hidden" style="max-height:9.5rem; display:none;">
                                     <svg onclick="enableImageCard(3);" class="card-img-top" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
                                         <rect width="100%" height="100%" fill="#868e96"></rect>
                                         <text x="35%" y="58%" fill="#dee2e6" font-size="25px">Click to add</text>
@@ -195,7 +198,7 @@
                     <div class="row">
                         <div class="col d-flex justify-content-end">
                             <button class="btn btn-secondary me-2" type="button" onclick="clearInputForm();">Clear</button>
-                            <button class="btn btn-primary" type="button" onclick="collectInputForm();">Save</button>
+                            <button class="btn btn-primary" type="button" id="formLocationSave">Save</button>
                         </div>
                     </div>
                 </div>
