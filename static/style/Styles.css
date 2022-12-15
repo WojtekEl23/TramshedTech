@@ -8,7 +8,7 @@ body{
   min-width: 20%;
   min-height: 10%;
   position: relative;
-  right: 1px;
+  justify-content: center;
 }
 
 .heading{
@@ -54,6 +54,7 @@ body{
 .book-now-box{
   padding-left: 50px;
   width: auto;
+  padding-bottom: 30px;
 }
 .explanationText{
   margin-left: 10px;
@@ -313,4 +314,7 @@ h4{
 }
 .search-container{
   margin-left: 20px;
+}
+.booknow-p{
+  text-align: center;
 }

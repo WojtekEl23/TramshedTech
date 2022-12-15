@@ -17,7 +17,7 @@
        <label for="star1" title="text">1 star</label>
      </form>
      <div class="d-flex align-items-center">
-       <p class="rating-p">(rating: {{location.rating}})</p>
+       <p class="rating-p">(rating: {{location.rating}}/5)</p>
      </div>
   </div>
   <p class= "details">{{location.description}}</p>
@@ -26,46 +26,40 @@
   <p class="details">Opening Hours: {{location.openinghours}}</p>
 
 </div>
-
 <!--book now collapse-->
 <div class="book-now-box container-xxl">
   <p>
-    <a class="btn btn-primary bg-dark" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+    <button class="btn btn-primary bg-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWidthExample" aria-expanded="false" aria-controls="collapseWidthExample">
       Book Now
-    </a>
+    </button>
   </p>
-  <div class="collapse" id="collapseExample">
-    <div class="card card-body">
-      <h4>Booking instructions</h4>
-      <p><a href="mailto:contact@tramshedtech.co.uk?subject=Booking%20for%20{{location.name}}">{{location.instructions}}<a/></p>
+  <div style="min-height: 120px;">
+    <div class="collapse collapse" id="collapseWidthExample">
+      <div class="card card-body">
+        <h4>Booking instructions</h4>
+        <p class="booknow-p"><a href="mailto:contact@tramshedtech.co.uk?subject=Booking%20for%20{{location.name}}">{{location.instructions}}<a/></p>
+      </div>
     </div>
   </div>
 </div>
-<!--carousel-->
 
-<div class="col-sm  rounded ms-1 me-1 pt-3 pb-3 container">
-  <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-      <ol class="carousel-indicators">
-          <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-          <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-          <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-      </ol>
-      <div class="carousel-inner">
-        {% for key in location.photos %}
-        <div class="carousel-item {% if loop.index == 1 %}active{% endif %}">
-          <img class="d-block w-100 img-fluid" src="{{location.photos[loop.index-1]}}" alt="">
-        </div>
-        {% endfor %}
-      </div>
-      <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="sr-only">Previous</span>
-      </a>
-      <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="sr-only">Next</span>
-      </a>
+<!--carousel-->
+<div id="carouselExampleFade" class="carousel slide carousel-fade container" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% for key in location.photos %}
+    <div class="carousel-item {% if loop.index == 1 %}active{% endif %}">
+      <img class="d-block img-fluid" src="{{location.photos[loop.index-1]}}" alt="">
+    </div>
+    {% endfor %}
   </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
 </div>
 
 <!--flexbox of facilities at location-->
