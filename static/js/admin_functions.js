@@ -43,13 +43,14 @@ async function modalExecuteLocationDelete(strLocationName) {
 
     $(currentModal).find("#modalLocationDeleteCancelButton").addClass("disabled");
     $(currentModal).find("#modalLocationDeleteExecuteButton").addClass("disabled");
-    var result = ajaxDeleteLocation(strLocationName);
+    var result = asyncAjaxDeleteLocation(strLocationName);
     currentModal.modal("hide");
-    if (result == 200) {
+
+    if (result == undefined) {
+        showAlert("Failed to delete location!", "danger");
+    } else {
         showAlert("Location deleted successfully!", "success");
         await asyncEventTraverseLocationPages(0);
-    } else {
-        showAlert("Failed to delete location!", "danger");
     }
 }
 
