@@ -10,12 +10,13 @@ from flask_login import LoginManager, UserMixin, login_required, login_user, log
 from functools import wraps
 import gc
 import math
+import requests
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "wuviuvbiuwb"
 
 # Constant. Path to the database
-DATABASE = "database/data/database.db"
+DATABASE = "database/database.db"
 
 database = Database(DATABASE)
 database.create_tables()
@@ -201,4 +202,4 @@ def locationSearch():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, ssl_context='adhoc')
