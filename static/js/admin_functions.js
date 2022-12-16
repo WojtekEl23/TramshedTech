@@ -242,8 +242,8 @@ async function submitLocation() {
 
 async function updateLocation() {
     let formData = collectInputForm();
-    console.log(formData.Name)
     await asyncAjaxUpdateLocation(formData);
+    $(currentModal).modal("hide");
 }
 
 function collectInputForm() {
