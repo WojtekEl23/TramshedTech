@@ -181,7 +181,6 @@ function enableImageCard(cardNumber) {
     
     let card = $(`#imageCard-${cardNumber}`);
     $(card).removeClass("opacity-50");
-    $(card).find("svg > text").css("display", "none");
     $(card).find("div > div > input").removeAttr("disabled");
 }
 
@@ -192,9 +191,7 @@ function disableImageCard(cardNumber) {
     $(card).addClass("opacity-50");
     $(card).find("div > div > input").attr("disabled", "disabled");
     $(card).find("div > div > input").val("");
-    $(card).find("svg > text").css("display", "");
-    $(card).find("img").css("display", "none");
-    $(card).find("svg").css("display", "");
+    $(card).find("img").attr("src", "/static/images/placeholder.png");
 }
 
 function refreshCardImage(cardNumber) {
@@ -203,13 +200,9 @@ function refreshCardImage(cardNumber) {
     let card = $(`#imageCard-${cardNumber}`);
     let url = $(card).find("div > div > input").val();
 
-    if (url == "") {
-        return;
+    if (url.length > 5) {
+        $(card).find("img").attr("src", url);
     }
-
-    $(card).find("svg").css("display", "none");
-    $(card).find("img").attr("href", url);
-    $(card).find("img").css("display", "");
 }
 
 function eventFilterKeyUp(eleTextbox) {
@@ -249,8 +242,8 @@ async function submitLocation() {
 
 async function updateLocation() {
     let formData = collectInputForm();
-    console.log(formData.Name)
     await asyncAjaxUpdateLocation(formData);
+    $(currentModal).modal("hide");
 }
 
 function collectInputForm() {
