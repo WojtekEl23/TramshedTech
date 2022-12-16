@@ -262,7 +262,8 @@ class Database:
             location.openinghours = record[6]
             location.instructions = record[7]
             location.visibility = True if record[8] == 1 else False
-            location.rating = 0 if record[9] == None else record[9]
+            location.latlng = record[9]
+            location.rating = 0 if record[10] == None else record[10]
             return location
 
         except IndexError:

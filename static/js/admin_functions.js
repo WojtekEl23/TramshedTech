@@ -43,7 +43,7 @@ async function modalExecuteLocationDelete(strLocationName) {
 
     $(currentModal).find("#modalLocationDeleteCancelButton").addClass("disabled");
     $(currentModal).find("#modalLocationDeleteExecuteButton").addClass("disabled");
-    var result = asyncAjaxDeleteLocation(strLocationName);
+    let result = await asyncAjaxDeleteLocation(strLocationName);
     currentModal.modal("hide");
 
     if (result == undefined) {
@@ -369,11 +369,13 @@ async function asyncAjaxDeleteAll() {
 
 async function asyncAjaxUploadLocations(objLocations) {
     /* Async request to upload multiple locations. */
+    /* This request can take a long time to complete, hence
+    the high timeout value. */
 
     return await $.ajax({
         url: "/locations",
         type: "POST",
-        timeout:100,
+        timeout:5000,
         data: objLocations,
         contentType: "application/json"}).catch(error => {
             console.error(error);
@@ -509,6 +511,9 @@ function parseFile() {
         return;
     }
 
+    currentModal = $("#modalLocationsUpload");
+    currentModal.modal("show");
+
     $(fileInputElement).removeClass("is-invalid");
 
     let reader = new FileReader();
@@ -521,6 +526,7 @@ function parseFile() {
         let result = await asyncAjaxUploadLocations(data);
         
         if (result == undefined) {
+            currentModal.modal("hide");
             showAlert("Data could not be imported!", "danger");
         } else {
             location.replace("/admin");
