@@ -60,9 +60,6 @@ def InsertLocations():
 
     # For each location in the given list, create a new Location object and append to list
     for location_dict in locations_dict_list:
-
-        print(location_dict)
-
         try:
             location_obj = None
             location_obj = Location(location_dict["Name"])
